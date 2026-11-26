@@ -1,4 +1,4 @@
-const CACHE='objectif8b-2a11e121';
+const CACHE='objectif8b-b137f44e';
 const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-192.png", "maskable-512.png", "apple-touch-icon.png", "anton.ttf", "fira-Regular.ttf", "fira-Medium.ttf", "fira-SemiBold.ttf", "fira-Bold.ttf"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
