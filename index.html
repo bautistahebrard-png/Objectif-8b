@@ -42,7 +42,7 @@ button{cursor:pointer}
 .iconbtn{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);display:grid;place-items:center}
 .iconbtn svg{width:22px;height:22px}
 main{max-width:720px;margin:0 auto;padding:14px max(4vw,14px) 110px}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:500;border-radius:10px}
 .tabs a svg{width:23px;height:23px}
 .tabs a.on{color:var(--acc)}
@@ -167,6 +167,9 @@ details[open]>summary::after{content:"–"}
 .sheet .x{position:absolute;right:12px;top:12px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+.zone{cursor:pointer}
+:root{--zone:light-dark(#D6D0C6,#3B3B48)}.zone:hover{opacity:.85}
+.tabs a{font-size:11px}
 .empty{text-align:center;padding:26px 10px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:900px){main{padding-bottom:120px}}
@@ -176,6 +179,7 @@ details[open]>summary::after{content:"–"}
 <header class="top">
   <div class="logo">OBJECTIF <b>8B</b></div>
   <button class="btn pri" id="inst" hidden style="min-height:38px;padding:6px 12px;margin-left:auto">Installer</button><span class="sync" id="sync">Sur cet appareil</span>
+  <button class="iconbtn" id="coachbtn" aria-label="Demander au coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
   <button class="iconbtn" id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <main id="view"></main>
@@ -183,6 +187,7 @@ details[open]>summary::after{content:"–"}
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="2"/></svg>Aujourd'hui</a>
   <a href="#prog" data-v="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Programme</a>
   <a href="#chrono" data-v="chrono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Chrono</a>
+  <a href="#carnet" data-v="carnet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/></svg>Carnet</a>
   <a href="#tests" data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Tests</a>
   <a href="#suivi" data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Suivi</a>
 </nav>
@@ -212,7 +217,7 @@ const CHARGE_COL={"Lourd":"#C8553D","Lourd SNC":"#9B2226","Modéré":"#E9A23B","
 const TYPE_LABEL={T:'Tests',C:'Charge',D:'Deload',P:'Performance',X:'Transition'};
 
 /* ---------------- état ---------------- */
-const DEF={settings:{start:D.start,bw:'',sound:true,vib:true,prep:10,override:0},tests:{},reviews:{},checks:{},journal:{},ready:{},sessionStart:{},drafts:{}};
+const DEF={settings:{start:D.start,bw:'',sound:true,vib:true,prep:10,override:0,lastBackup:''},tests:{},reviews:{},checks:{},journal:{},ready:{},sessionStart:{},drafts:{},plan:{},climbs:{},pains:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 const LS='objectif8b.v1';
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S={...S,...o,settings:{...S.settings,...(o.settings||{})}}}}catch(e){}
@@ -221,7 +226,7 @@ const queue={};
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function writeDoc(ref,fn){const k=ref.path;const prev=queue[k]||Promise.resolve();queue[k]=prev.then(fn).catch(e=>{console.warn(e);if(e&&e.code==='quota_exceeded')toast('Stockage plein : exporte tes données (Réglages).')});return queue[k]}
 let profTimer=null;
-function saveProfile(){saveLocal();if(!cloud)return;clearTimeout(profTimer);profTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify({settings:S.settings,tests:S.tests,reviews:S.reviews,checks:S.checks,sessionStart:S.sessionStart,drafts:S.drafts,v:1}));writeDoc(cloud.profile,()=>cloud.profile.set(body))},700)}
+function saveProfile(){saveLocal();if(!cloud)return;clearTimeout(profTimer);profTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify({settings:S.settings,tests:S.tests,reviews:S.reviews,checks:S.checks,sessionStart:S.sessionStart,drafts:S.drafts,plan:S.plan,climbs:S.climbs,pains:S.pains,v:2}));writeDoc(cloud.profile,()=>cloud.profile.set(body))},700)}
 function saveJournal(id){saveLocal();if(!cloud)return;const ref=cloud.jcol.doc(id);const e=S.journal[id];writeDoc(ref,()=>e?ref.set(JSON.parse(JSON.stringify(e))):ref.delete())}
 function saveReady(date){saveLocal();if(!cloud)return;const ref=cloud.rcol.doc(date);const e=S.ready[date];writeDoc(ref,()=>ref.set(JSON.parse(JSON.stringify(e))))}
 function pruneChecks(){const lim=iso(addDays(today(),-21));for(const k of Object.keys(S.checks))if(k<lim)delete S.checks[k];for(const k of Object.keys(S.sessionStart))if(k<lim)delete S.sessionStart[k]}
@@ -236,7 +241,7 @@ async function initCloud(){
     const jcol=profile.collection('journal'),rcol=profile.collection('readiness');
     const [p,j,r]=await Promise.all([profile.get(),jcol.get(),rcol.get()]);
     cloud={profile,jcol,rcol};
-    if(p.exists){const o=JSON.parse(JSON.stringify(p.data()));S.settings={...DEF.settings,...(o.settings||{})};for(const k of ['tests','reviews','checks','sessionStart','drafts'])S[k]=o[k]||{}}
+    if(p.exists){const o=JSON.parse(JSON.stringify(p.data()));S.settings={...DEF.settings,...(o.settings||{})};for(const k of ['tests','reviews','checks','sessionStart','drafts','plan','climbs','pains'])S[k]=o[k]||{}}
     else if(Object.keys(S.tests).length||Object.keys(S.journal).length||Object.keys(S.ready).length)saveProfile();
     if(!j.empty){S.journal={};j.docs.forEach(d=>{S.journal[d.id]=JSON.parse(JSON.stringify(d.data()))})}else Object.keys(S.journal).forEach(saveJournal);
     if(!r.empty){S.ready={};r.docs.forEach(d=>{S.ready[d.id]=JSON.parse(JSON.stringify(d.data()))})}else Object.keys(S.ready).forEach(saveReady);
@@ -316,13 +321,13 @@ function alerts(){
   if(J.length>=2&&J.slice(0,2).every(e=>num(e.pain)>=3))A.push(['r','Douleur ≥ 3/10 deux séances de suite : pas de campus ni de suspensions ≥ 90 % pendant 1 semaine, bilan si ça persiste.']);
   const w=curWeek(),L=weekLoad(w),Lp=weekLoad(w-1);
   if(Lp>0&&L>Lp*1.15&&wtype(w-1)!=='D')A.push(['o','Charge de la semaine +'+Math.round((L/Lp-1)*100)+' % par rapport à la précédente : réduis le volume la semaine prochaine.']);
-  return A;
+  return A.concat(painAlerts());
 }
 
 /* ---------------- UI helpers ---------------- */
 let toastT=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
-function openModal(html,mount){$('#mbody').innerHTML=html;$('#modal').hidden=false;$('#modal .sheet').scrollTop=0;mount&&mount($('#mbody'))}
+function openModal(html,mount){const ob=$('#mbody');const nb=ob.cloneNode(false);ob.replaceWith(nb);nb.innerHTML=html;$('#modal').hidden=false;$('#modal .sheet').scrollTop=0;mount&&mount($('#mbody'))}
 function closeModal(){$('#modal').hidden=true;$('#mbody').innerHTML=''}
 $('#mclose').addEventListener('click',closeModal);
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
@@ -330,15 +335,89 @@ const segHTML=(name,vals,cur,labels)=>`<div class="seg" data-seg="${name}">${val
 function bindSegs(root,onChange){$$('[data-seg]',root).forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('on',x===b));onChange&&onChange(s.dataset.seg,b.dataset.val)}))}
 const segVal=(root,name)=>{const b=$(`[data-seg="${name}"] button.on`,root);return b?b.dataset.val:''};
 
+/* ---------------- planning adaptable ---------------- */
+const isRestS=s=>s[2]==='Repos';
+const PRIO={'Test':5,'Lourd':4,'Lourd SNC':3,'Modéré +':2,'Modéré SNC':2,'Modéré':2,'Léger':1,'Très léger':0};
+const HEAVY=c=>['Lourd','Lourd SNC','Test'].includes(c);
+const isJ1=s=>/jour 1/.test(s[1]);
+function baseItems(w){return weekSessions(w).map(s=>({s,orig:WEEKDAYS.find(d=>s[0].startsWith(d))})).filter(x=>x.orig&&!isRestS(x.s))}
+function plannedWeek(w){const p=S.plan[w]||{};const a=p.assign||{};const out={};const skipped=[];baseItems(w).forEach(x=>{const t=a[x.orig]??x.orig;if(t==='skip'){skipped.push(x);return}(out[t]=out[t]||[]).push(x)});return{out,skipped,off:p.off||[]}}
+function combos(arr,k){const r=[];const rec=(st,acc)=>{if(acc.length===k){r.push(acc.slice());return}for(let i=st;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return r}
+function planCost(items,days){
+  let cost=0;const ch={};
+  items.forEach((x,j)=>{const d=days[j]-WEEKDAYS.indexOf(x.orig);cost+=Math.abs(d)+(d<0?.5:0);ch[days[j]]=x.s});
+  for(let i=0;i<6;i++){const a=ch[i],b=ch[i+1];if(a&&b&&HEAVY(a[2])&&HEAVY(b[2])&&!(a[2]==='Test'&&b[2]==='Test'))cost+=2.5}
+  items.forEach((x,j)=>{if(isJ1(x.s)&&ch[days[j]-1])cost+=1});
+  let run=0;for(let i=0;i<7;i++){if(ch[i]){run++;if(run>3)cost+=1}else run=0}
+  return cost;
+}
+function autoPlan(w,off){
+  let items=baseItems(w).sort((a,b)=>WEEKDAYS.indexOf(a.orig)-WEEKDAYS.indexOf(b.orig));
+  const avail=[0,1,2,3,4,5,6].filter(i=>!off.includes(WEEKDAYS[i]));
+  const assign={};
+  while(items.length>avail.length){let k=0;items.forEach((x,i)=>{if((PRIO[x.s[2]]??1)<=(PRIO[items[k].s[2]]??1))k=i});assign[items[k].orig]='skip';items.splice(k,1)}
+  let best=null;combos(avail,items.length).forEach(c=>{const co=planCost(items,c);if(!best||co<best.co)best={co,c}});
+  if(best)items.forEach((x,j)=>{assign[x.orig]=WEEKDAYS[best.c[j]]});
+  return assign;
+}
+function planWarnings(w,assign,off){
+  const W=[];const ch={};
+  baseItems(w).forEach(x=>{const t=assign[x.orig]??x.orig;if(t==='skip'){W.push(['o',`${x.orig} (${x.s[1]}) n'est pas faite cette semaine : ne la rattrape pas.`]);return}const i=WEEKDAYS.indexOf(t);if(ch[i])W.push(['r',`Deux séances le ${t} : déplace-en une.`]);ch[i]=x.s;if(off.includes(t))W.push(['r',`${x.s[1]} est placée le ${t}, jour où tu n'es pas dispo.`])});
+  for(let i=0;i<6;i++){const a=ch[i],b=ch[i+1];if(a&&b&&HEAVY(a[2])&&HEAVY(b[2])&&!(a[2]==='Test'&&b[2]==='Test'))W.push(['o',`${WEEKDAYS[i]} et ${WEEKDAYS[i+1]} sont deux jours lourds d'affilée : garde la qualité du premier exercice, réduis le volume du second jour.`])}
+  for(const i in ch)if(isJ1(ch[i])&&ch[i-1])W.push(['o','Les tests du jour 1 suivent une séance : idéalement, place un jour de repos avant.']);
+  let run=0;for(let i=0;i<7;i++){if(ch[i]){run++;if(run===4)W.push(['o','4 jours d’entraînement d’affilée : surveille ta forme du matin.'])}else run=0}
+  return W;
+}
+function openPlanner(w){
+  const items=baseItems(w);
+  const p=JSON.parse(JSON.stringify(S.plan[w]||{}));p.off=p.off||[];p.assign=p.assign||{};
+  const draw=m=>{
+    const W=planWarnings(w,p.assign,p.off);
+    $('#plbody',m).innerHTML=`<h3>Jours où tu n'es pas dispo</h3><div class="chips">${WEEKDAYS.map(d=>`<button class="chip ${p.off.includes(d)?'on':''}" data-off="${d}">${d.slice(0,3)}<small>${fmtD(dayDate(w,d)).split(' ')[0]}</small></button>`).join('')}</div>
+     <p class="small mut">Quand tu marques un jour, les séances sont réorganisées automatiquement : ordre conservé, pas deux jours lourds d'affilée si possible, et la séance la moins prioritaire saute si la semaine est trop courte.</p>
+     <h3>Placement des séances</h3>${items.map(x=>{const t=p.assign[x.orig]??x.orig;return`<div class="field"><label for="pl_${x.orig}">${esc(x.orig)} · ${esc(x.s[1])} <span class="mut" style="font-weight:400">(${esc(x.s[2])})</span></label><select id="pl_${x.orig}" data-pl="${x.orig}">${WEEKDAYS.map(d=>`<option value="${d}" ${t===d?'selected':''}>${d} ${fmtD(dayDate(w,d))}${p.off.includes(d)?' · indispo':''}</option>`).join('')}<option value="skip" ${t==='skip'?'selected':''}>Ne pas faire cette semaine</option></select></div>`}).join('')}
+     ${W.length?W.map(a=>`<div class="alert ${a[0]==='r'?'r':''}">${esc(a[1])}</div>`).join(''):'<div class="alert" style="border-left-color:var(--rest)">Semaine cohérente.</div>'}`;
+  };
+  openModal(`<h2 style="margin-top:0">Adapter la semaine ${w}</h2><div id="plbody"></div>
+   <div class="grid2" style="margin-top:14px"><button class="btn" id="plreset">Planning d'origine</button><button class="btn pri" id="plsave">Enregistrer</button></div>`,m=>{
+    draw(m);
+    m.addEventListener('click',e=>{const c=e.target.closest('[data-off]');if(!c)return;const d=c.dataset.off;const k=p.off.indexOf(d);k<0?p.off.push(d):p.off.splice(k,1);p.assign=autoPlan(w,p.off);draw(m)});
+    m.addEventListener('change',e=>{const s=e.target.closest('[data-pl]');if(!s)return;p.assign[s.dataset.pl]=s.value;draw(m)});
+    $('#plreset',m).onclick=()=>{delete S.plan[w];saveProfile();closeModal();toast('Planning d’origine rétabli');render()};
+    $('#plsave',m).onclick=()=>{const clean={};items.forEach(x=>{const t=p.assign[x.orig];if(t&&t!==x.orig)clean[x.orig]=t});if(!p.off.length&&!Object.keys(clean).length)delete S.plan[w];else S.plan[w]={off:p.off,assign:clean};saveProfile();closeModal();toast('Semaine '+w+' adaptée');render()};
+  });
+}
+
+/* ---------------- sauvegarde ---------------- */
+const BK_KEYS=['settings','tests','reviews','journal','ready','plan','climbs','pains'];
+const backupText=()=>JSON.stringify(Object.fromEntries(BK_KEYS.map(k=>[k,S[k]])));
+function markBackup(){S.settings.lastBackup=iso(today());saveProfile()}
+function downloadBackup(){try{const b=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='objectif8b-sauvegarde-'+iso(today())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);markBackup();toast('Sauvegarde téléchargée')}catch(e){toast('Téléchargement impossible ici : utilise « Copier »')}}
+function applyImport(txt){try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.settings)throw 0;S.settings={...DEF.settings,...o.settings};for(const k of BK_KEYS.slice(1))S[k]=o[k]||{};saveProfile();Object.keys(S.journal).forEach(saveJournal);Object.keys(S.ready).forEach(saveReady);closeModal();toast('Données importées');render()}catch(e){toast('Sauvegarde invalide')}}
+function needsBackup(){
+  const has=Object.keys(S.journal).length||Object.keys(S.tests).length||Object.keys(S.climbs).length;if(!has)return false;
+  const lb=S.settings.lastBackup;const cw=curWeek();
+  if(!lb)return true;
+  if((today()-parseISO(lb))/864e5>=28)return true;
+  if(wtype(cw)==='D'&&today()>=testDays(cw)[1]&&lb<iso(weekStart(cw)))return true;
+  return false;
+}
+
 /* ---------------- vue : aujourd'hui ---------------- */
 let VW=null,VD=null;
 function dayDate(w,day){return addDays(weekStart(w),WEEKDAYS.indexOf(day))}
+function sessCard(w,day,dk,x,isToday){
+  const s=x.s;const rows=rowsFor(w,s);const ck=dk+'|'+x.orig;const checks=S.checks[ck]||[];const st=S.sessionStart[dk];
+  return`<div class="card"><div class="sesshead"><div><div class="d">${esc(day.toUpperCase())}</div><div style="font-weight:600;margin-top:4px">${esc(s[1])}</div><div class="small mut">${fmtD(dayDate(w,day))} · ${esc(s[3])}${x.orig!==day?` · <b style="color:var(--acc)">déplacée du ${esc(x.orig.toLowerCase())}</b>`:''}</div></div><span class="tag" style="background:${CHARGE_COL[s[2]]||'#6B7280'}">${esc(s[2].toUpperCase())}</span></div>
+  ${isToday?`<div class="row2" style="margin:12px 0 4px">${st?`<span class="badge acc" id="elapsed">En cours · ${Math.round((Date.now()-st)/60000)} min</span>`:`<button class="btn pri" data-act="start">Démarrer la séance</button>`}<span class="badge">${checks.length}/${rows.length} exercices</span></div>`:''}
+  <div style="margin-top:6px">${rows.map((r,i)=>{const sp=timerSpec(r);const ll=loadLine(r,w);return`<div class="ex ${checks.includes(i)?'done':''}"><button class="chk" data-act="chk" data-o="${x.orig}" data-i="${i}" aria-label="Marquer fait"></button><div><div class="exn">${esc(r[0])}</div><div class="exm"><span><b>${esc(r[1])}</b></span><span>${esc(r[2])}</span>${r[3]&&r[3]!=='—'?`<span>repos ${esc(r[3])}</span>`:''}</div>${ll?`<div class="exl">${esc(ll)}</div>`:''}${r[4]?`<div class="exnote">${esc(r[4])}</div>`:''}</div>${sp?`<button class="go" data-act="timer" data-o="${x.orig}" data-i="${i}" aria-label="Chrono"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`:'<span></span>'}</div>`}).join('')}</div>
+  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="addclimb">+ Bloc au carnet</button><button class="btn pri" data-act="finish" data-o="${x.orig}">Terminer et noter</button></div></div>`;
+}
 function renderToday(){
   const td=today();const before=td<startDate();
   const w=VW||curWeek();const day=VD||(before?'Lundi':DAYS[td.getDay()]);
   const b=blockOf(w);const t=wtype(w);const ws=weekStart(w);const dd=dayDate(w,day);const dk=iso(dd);
-  const isToday=dk===iso(td);
-  const s=sessionFor(w,day);
+  const isToday=dk===iso(td);const P=plannedWeek(w);const list=P.out[day]||[];
   const segs=D.blocks.map(x=>`<i style="width:${x.weeks.length/39*100}%;background:${x.color}"></i>`).join('');
   const nextT=TEST_WEEKS.find(x=>x>=w);
   let h='';
@@ -348,46 +427,47 @@ function renderToday(){
     <div class="wk">S${w}</div>
     <div class="k">${esc(b.macro)} · ${TYPE_LABEL[t]}</div>
     <h1>${esc(b.name.split('—')[1]||b.name)}</h1>
-    <div class="meta">Semaine ${w}/39 · ${fmtD(ws)} → ${fmtD(addDays(ws,6))} · Kilter ${esc(D.kilter[w])}</div>
+    <div class="meta">Semaine ${w}/39 · ${fmtD(ws)} → ${fmtD(addDays(ws,6))}${/\d/.test(D.kilter[w])?' · Kilter '+esc(D.kilter[w]):''}</div>
     <div class="meta" style="margin-top:2px">${esc(D.weekNotes[w]||'')}</div>
     <div class="season">${segs}</div>
     <div class="season-m"><b style="left:calc(${(w-.5)/39*100}% - 1px)"></b></div>
     ${nextT?`<div class="meta">Prochains tests : S${nextT} (${isFull(nextT)?'complets':'rapides'}), ${testDays(nextT).map(fmtD).join(' et ')}</div>`:''}
   </section>`;
-  // jours
   h+=`<div class="row2" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-act="pw" ${w<=1?'disabled':''} aria-label="Semaine précédente">‹ S${Math.max(1,w-1)}</button><b>Semaine ${w}</b><button class="btn ghost" data-act="nw" ${w>=39?'disabled':''} aria-label="Semaine suivante">S${Math.min(39,w+1)} ›</button></div>`;
-  h+=`<div class="chips" style="margin-top:6px">${WEEKDAYS.map(d=>{const x=sessionFor(w,d);const dt=dayDate(w,d);return`<button class="chip ${d===day?'on':''} ${iso(dt)===iso(td)?'today':''}" data-day="${d}">${d.slice(0,3)}<small>${x?dt.getDate():'repos'}</small></button>`}).join('')}</div>`;
-  // forme
+  h+=`<div class="chips" style="margin-top:6px">${WEEKDAYS.map(d=>{const n=(P.out[d]||[]).length;const dt=dayDate(w,d);const off=P.off.includes(d);return`<button class="chip ${d===day?'on':''} ${iso(dt)===iso(td)?'today':''}" data-day="${d}">${d.slice(0,3)}<small>${off?'indispo':(n?dt.getDate():'repos')}</small></button>`}).join('')}</div>`;
+  h+=`<button class="btn block" data-act="plan" style="margin-top:4px">${S.plan[w]?'Semaine adaptée · modifier':'Pas dispo un jour ? Adapter la semaine'}</button>`;
   if(isToday){const e=S.ready[dk];const f=feu(e);
-    if(f){const fd=feuData(f);h+=`<div class="feu" style="background:${fd[3]}"><b>${f}</b><span style="font-size:14px">${esc(fd[2])}</span><button class="btn ghost" data-act="ready" style="margin-left:auto;color:#fff;border-color:rgba(255,255,255,.5);min-height:36px;padding:4px 10px">Modifier</button></div>`}
+    if(f){const fd=feuData(f);h+=`<div class="feu" style="background:${fd[3]};margin-top:12px"><b>${f}</b><span style="font-size:14px">${esc(fd[2])}</span><button class="btn ghost" data-act="ready" style="margin-left:auto;color:#fff;border-color:rgba(255,255,255,.5);min-height:36px;padding:4px 10px">Modifier</button></div>`}
     else h+=`<div class="card"><div class="row2" style="justify-content:space-between"><div><b>Forme du jour</b><div class="small mut">30 secondes avant de grimper : décide si la séance se fait telle quelle.</div></div><button class="btn pri" data-act="ready">Remplir</button></div></div>`;
   }
-  // séance
-  if(!s){h+=`<div class="card"><div class="sesshead"><div><div class="d">${day.toUpperCase()}</div><div class="mut">${fmtD(dd)}</div></div><span class="tag" style="background:#6B7280">REPOS</span></div><p>Repos complet. Mobilité douce possible, sommeil en priorité.</p>${(()=>{const i=WEEKDAYS.indexOf(day);for(let k=i+1;k<7;k++){const n=sessionFor(w,WEEKDAYS[k]);if(n)return`<p class="small mut">Prochaine séance : <b>${WEEKDAYS[k]}</b> · ${esc(n[1])}</p>`}return''})()}</div>`}
-  else{
-    const rows=rowsFor(w,s);const checks=S.checks[dk]||[];const st=S.sessionStart[dk];
-    h+=`<div class="card"><div class="sesshead"><div><div class="d">${esc(day.toUpperCase())}</div><div style="font-weight:600;margin-top:4px">${esc(s[1])}</div><div class="small mut">${fmtD(dd)} · ${esc(s[3])}</div></div><span class="tag" style="background:${CHARGE_COL[s[2]]||'#6B7280'}">${esc(s[2].toUpperCase())}</span></div>
-    ${isToday?`<div class="row2" style="margin:12px 0 4px">${st?`<span class="badge acc" id="elapsed">En cours · ${Math.round((Date.now()-st)/60000)} min</span>`:`<button class="btn pri" data-act="start">Démarrer la séance</button>`}<span class="badge">${checks.length}/${rows.length} exercices</span></div>`:''}
-    <div style="margin-top:6px">${rows.map((r,i)=>{const sp=timerSpec(r);const ll=loadLine(r,w);return`<div class="ex ${checks.includes(i)?'done':''}"><button class="chk" data-act="chk" data-i="${i}" aria-label="Marquer fait"></button><div><div class="exn">${esc(r[0])}</div><div class="exm"><span><b>${esc(r[1])}</b></span><span>${esc(r[2])}</span>${r[3]&&r[3]!=='—'?`<span>repos ${esc(r[3])}</span>`:''}</div>${ll?`<div class="exl">${esc(ll)}</div>`:''}${r[4]?`<div class="exnote">${esc(r[4])}</div>`:''}</div>${sp?`<button class="go" data-act="timer" data-i="${i}" aria-label="Chrono"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`:'<span></span>'}</div>`}).join('')}</div>
-    <button class="btn pri block" data-act="finish" style="margin-top:12px">Terminer et noter la séance</button></div>`;
-    if(w>=2&&!/TESTS|Repos/.test(s[1]))h+=`<p class="small mut">Mardi et jeudi, les exercices dynamiques, d'engagement et « pieds collés » peuvent se faire au spray wall, avec les mêmes plafonds d'essais.</p>`;
-  }
+  if(!VW&&needsBackup())h+=`<div class="alert"><span style="flex:1">Pense à sauvegarder tes données${S.settings.lastBackup?' (dernière sauvegarde le '+fmtD(parseISO(S.settings.lastBackup))+')':''}.</span><button class="btn" data-act="backup" style="min-height:36px;padding:4px 10px">Sauvegarder</button></div>`;
+  if(!list.length){
+    const off=P.off.includes(day);
+    h+=`<div class="card"><div class="sesshead"><div><div class="d">${day.toUpperCase()}</div><div class="mut">${fmtD(dd)}</div></div><span class="tag" style="background:#6B7280">${off?'INDISPO':'REPOS'}</span></div><p>${off?'Jour indisponible : les séances ont été déplacées.':'Repos complet. Mobilité douce possible, sommeil en priorité.'}</p>${(()=>{const i=WEEKDAYS.indexOf(day);for(let k=i+1;k<7;k++){const n=P.out[WEEKDAYS[k]];if(n&&n.length)return`<p class="small mut">Prochaine séance : <b>${WEEKDAYS[k]}</b> · ${esc(n[0].s[1])}</p>`}return''})()}</div>`;
+  }else list.forEach(x=>{h+=sessCard(w,day,dk,x,isToday)});
+  if(P.skipped.length)h+=`<p class="small mut">Non faite${P.skipped.length>1?'s':''} cette semaine : ${P.skipped.map(x=>esc(x.s[1])).join(', ')}. Ne pas rattraper.</p>`;
+  if(list.length&&w>=2&&list.some(x=>!/TESTS/.test(x.s[1])))h+=`<p class="small mut">Mardi et jeudi, les exercices dynamiques, d'engagement et « pieds collés » peuvent se faire au spray wall, avec les mêmes plafonds d'essais.</p>`;
+  h+=`<button class="btn block" data-act="coach" style="margin-top:8px">Une question sur ta séance ? Demander au coach</button>`;
   const A=alerts();if(A.length)h+=`<h2>Alertes</h2>`+A.map(a=>`<div class="alert ${a[0]==='r'?'r':''}">${esc(a[1])}</div>`).join('');
   $('#view').innerHTML=h;
-  const v=$('#view');
-  v.onclick=e=>{const el=e.target.closest('[data-act],[data-day]');if(!el)return;
+  $('#view').onclick=e=>{const el=e.target.closest('[data-act],[data-day]');if(!el)return;
     if(el.dataset.day){VD=el.dataset.day;VW=w;renderToday();return}
-    const a=el.dataset.act;
+    const a=el.dataset.act;const o=el.dataset.o;
     if(a==='pw'){VW=Math.max(1,w-1);VD=day;renderToday()}
     else if(a==='nw'){VW=Math.min(39,w+1);VD=day;renderToday()}
     else if(a==='back'){VW=null;VD=null;renderToday()}
+    else if(a==='plan')openPlanner(w);
     else if(a==='ready')openReady(dk);
+    else if(a==='backup')downloadBackup();
+    else if(a==='coach')openCoach();
+    else if(a==='addclimb')openClimb(null,{date:dk});
     else if(a==='start'){S.sessionStart[dk]=Date.now();saveProfile();renderToday()}
-    else if(a==='chk'){const i=+el.dataset.i;const c=S.checks[dk]||(S.checks[dk]=[]);const k=c.indexOf(i);k<0?c.push(i):c.splice(k,1);pruneChecks();saveProfile();el.closest('.ex').classList.toggle('done');renderToday()}
-    else if(a==='timer'){const r=rowsFor(w,s)[+el.dataset.i];if(isToday&&!S.sessionStart[dk]){S.sessionStart[dk]=Date.now();saveProfile()}loadSpec(timerSpec(r),{dk,i:+el.dataset.i,w});location.hash='chrono'}
-    else if(a==='finish')openJournal({date:dk,w,day,title:s[1]});
+    else if(a==='chk'){const i=+el.dataset.i;const ck=dk+'|'+o;const c=S.checks[ck]||(S.checks[ck]=[]);const k=c.indexOf(i);k<0?c.push(i):c.splice(k,1);pruneChecks();saveProfile();renderToday()}
+    else if(a==='timer'){const r=rowsFor(w,sessionFor(w,o))[+el.dataset.i];if(isToday&&!S.sessionStart[dk]){S.sessionStart[dk]=Date.now();saveProfile()}loadSpec(timerSpec(r),{dk,i:+el.dataset.i,w,orig:o});location.hash='chrono'}
+    else if(a==='finish'){const s=sessionFor(w,o);openJournal({date:dk,w,day,title:s[1]})}
   };
 }
+
 function openReady(dk){
   const e=S.ready[dk]||{};
   openModal(`<h2 style="margin-top:0">Forme du jour</h2><p class="small mut">1 = très mauvais · 5 = excellent.</p><div class="ready-grid">${D.readiness.map((q,i)=>`<div class="rq"><label>${esc(q[0])}</label><div class="small mut">${esc(q[1])}</div>${segHTML(RK[i],[1,2,3,4,5],e[RK[i]]||'')}</div>`).join('')}</div><div id="rres" style="margin:14px 0"></div><button class="btn pri block" id="rsave">Enregistrer</button>`,m=>{
@@ -484,7 +564,7 @@ function renderChrono(){
     <option value="custom" ${!T.ctx&&sp&&sp.name==='Personnalisé'?'selected':''}>Personnalisé…</option></select>
     <button class="btn" id="cedit">Régler</button></div>`;
   if(!sp){h+=`<div class="empty"><p style="font:28px/1.1 Anton,sans-serif;color:var(--ink)">Choisis un protocole</p><p>ou lance le chrono depuis un exercice de la séance du jour (bouton ▶).</p></div>`;$('#view').innerHTML=h;bindChrono();return}
-  if(T.ctx){const ll=loadLine(rowsFor(T.ctx.w,sessionFor(T.ctx.w,DAYS[parseISO(T.ctx.dk).getDay()]))[T.ctx.i]||['','','','',''],T.ctx.w);if(ll)h+=`<div class="exl" style="display:block;margin-top:10px;text-align:center">${esc(ll)}</div>`}
+  if(T.ctx){const ll=loadLine(rowsFor(T.ctx.w,sessionFor(T.ctx.w,T.ctx.orig||DAYS[parseISO(T.ctx.dk).getDay()]))[T.ctx.i]||['','','','',''],T.ctx.w);if(ll)h+=`<div class="exl" style="display:block;margin-top:10px;text-align:center">${esc(ll)}</div>`}
   if(T.mode==='phases'){
     h+=`<div class="ringwrap"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="116" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ring" cx="130" cy="130" r="116" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="728.8" stroke-dashoffset="0"/></svg>
       <div class="ringc"><div class="ph" id="ph"></div><div class="big" id="big"></div><div class="sub" id="sub"></div></div></div>
@@ -682,6 +762,7 @@ function renderSuivi(){
   h+=`<h2>Charge hebdomadaire</h2><div class="card"><div class="bars">${loads.map((l,i)=>`<div class="${wtype(i+1)==='D'?'d':''} ${i+1===cw?'cur':''}" style="height:${l/mx*100}%" title="S${i+1} : ${l}"></div>`).join('')}</div><div class="row2 small mut" style="justify-content:space-between;margin-top:6px"><span>S1</span><span>S20</span><span>S39</span></div><div class="legend" style="margin-top:6px"><span><span class="dot" style="background:var(--acc)"></span> charge</span><span><span class="dot" style="background:var(--rest)"></span> deload</span></div></div>`;
   // forme 21 jours
   h+=`<h2>Forme · 21 derniers jours</h2><div class="card"><div style="display:flex;gap:3px;align-items:flex-end;height:70px">${[...Array(21)].map((_,i)=>{const d=iso(addDays(today(),i-20));const e=S.ready[d];const f=feu(e);const c=f?feuData(f)[3]:'var(--line)';return`<div title="${d}" style="flex:1;height:${e?e.score/25*100:8}%;background:${c};border-radius:3px"></div>`}).join('')}</div></div>`;
+  h+=painSectionHTML();
   // journal
   h+=`<div class="row2" style="justify-content:space-between;margin-top:22px"><h2 style="margin:0">Journal</h2><button class="btn" data-a="add">+ Ajouter</button></div><div class="card">${J.length?J.slice(0,60).map(e=>`<div class="jl"><div class="row2" style="justify-content:space-between"><div><b>${esc(e.title||'Séance')}</b><div class="small mut">${fmtD(parseISO(e.date))} · S${esc(e.w)} · RPE ${esc(e.rpe)} · ${esc(e.dur)} min · charge ${esc(e.load)}${e.engag?' · engag. '+esc(e.engag):''}${num(e.pain)?' · douleur '+esc(e.pain):''}</div></div><div class="row2"><button class="btn ghost" data-edit="${esc(e.id)}" style="min-height:36px;padding:4px 10px">Modifier</button><button class="btn ghost" data-del="${esc(e.id)}" style="min-height:36px;padding:4px 10px">Suppr.</button></div></div>${e.sensor?`<div class="small">Capteur : ${esc(e.sensor)}</div>`:''}${e.climbs?`<div class="small" style="white-space:pre-wrap">${esc(e.climbs)}</div>`:''}${e.hes?`<div class="small mut">Hésitation : ${esc(e.hes)}</div>`:''}${e.notes?`<div class="small mut" style="white-space:pre-wrap">${esc(e.notes)}</div>`:''}</div>`).join(''):'<div class="empty">Aucune séance notée. Termine une séance depuis « Aujourd’hui » pour la retrouver ici.</div>'}</div>`;
   // bilan de bloc
@@ -692,12 +773,147 @@ function renderSuivi(){
    <div class="field"><label for="rprio">Nouvel ordre des priorités</label><input type="text" id="rprio" value="${esc(rv.prio||'')}" placeholder="1. gainage 2. jambes 3. engagement 4. doigts"></div>
    <button class="btn pri block" data-a="rsave">Enregistrer le bilan ${revSel}</button></div>`;
   $('#view').innerHTML=h;
-  $('#view').onclick=e=>{const t=e.target.closest('[data-a],[data-edit],[data-del],[data-rb]');if(!t)return;
+  bindSegs($('#view'),(n,v)=>{if(n==='pview'){painView=v;renderSuivi()}});
+  $('#view').onclick=e=>{const z=e.target.closest('[data-z]');if(z){openPain(z.dataset.z);return}const t=e.target.closest('[data-a],[data-edit],[data-del],[data-rb]');if(!t)return;
     if(t.dataset.a==='add')openJournal({date:iso(today()),w:cw,title:''});
     else if(t.dataset.edit)openJournal(null,t.dataset.edit);
     else if(t.dataset.del){if(t.dataset.armed){delete S.journal[t.dataset.del];saveJournal(t.dataset.del);toast('Séance supprimée');renderSuivi()}else{t.dataset.armed='1';t.textContent='Confirmer';t.style.color='var(--red)'}}
     else if(t.dataset.rb){revSel=t.dataset.rb;renderSuivi()}
     else if(t.dataset.a==='rsave'){const o={date:iso(today()),prio:$('#rprio').value};$$('[data-rq]').forEach(x=>o['q'+x.dataset.rq]=x.value);S.reviews[revSel]=o;saveProfile();toast('Bilan enregistré');renderSuivi()}};
+}
+
+/* ---------------- coach (Claude) ---------------- */
+const trim=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
+function coachContext(){
+  const td=today();const w=curWeek();const b=blockOf(w);const day=DAYS[td.getDay()];const P=plannedWeek(w);const L=[];
+  L.push('Tu es mon coach d’escalade. Voici le contexte de mon programme « Objectif 8B » (Kilter Board, objectif 8b en août 2027, 5 séances/semaine).');
+  L.push(`Date : ${day} ${fmtD(td)} · semaine ${w}/39 · ${b.name} · ${TYPE_LABEL[wtype(w)]} · repère : ${D.weekNotes[w]||'—'} · Kilter visé : ${D.kilter[w]}`);
+  const list=P.out[day]||[];
+  if(list.length)list.forEach(x=>{L.push(`Séance du jour : ${x.s[1]} (${x.s[2]}, ${x.s[3]})${x.orig!==day?' — déplacée du '+x.orig.toLowerCase():''}`);rowsFor(w,x.s).forEach(r=>{const ll=loadLine(r,w);L.push(`- ${r[0]} · ${r[1]} · ${r[2]}${r[3]&&r[3]!=='—'?' · repos '+r[3]:''}${ll?' → '+ll:''}`)})});
+  else L.push('Aujourd’hui : repos.');
+  if(S.plan[w]){const pl=S.plan[w];L.push(`Semaine adaptée : indispo ${pl.off.join(', ')||'—'} ; ${Object.entries(pl.assign).map(([a,b])=>a+' → '+(b==='skip'?'non faite':b)).join(', ')}`)}
+  const e=S.ready[iso(td)];if(e)L.push(`Forme du jour : ${e.score}/25 (${feu(e)}) · sommeil ${e.sleep}/5, fatigue ${e.fatigue}/5, doigts ${e.fingers}/5, courbatures ${e.soreness}/5, motivation ${e.motivation}/5`);
+  const keys=Object.keys(S.tests).sort((a,b)=>+a.slice(1)-+b.slice(1));
+  if(keys.length){const f=[['bw','PdC'],['T1','T1 deux bras'],['T1bL','T1b G'],['T1bR','T1b D'],['T2','T2'],['T3','T3 2RM'],['T4l','FL niveau'],['T6L','Saut G'],['T6R','Saut D'],['T8','Liste témoin']];
+    L.push('Tests ('+keys.join(', ')+') : '+f.map(([k,n])=>{const v=keys.map(s=>num(S.tests[s][k])).filter(x=>x!=null);return v.length?n+' '+v.map(fmtN).join(' → '):null}).filter(Boolean).join(' ; '))}
+  const J=journalSorted().slice(0,4);if(J.length){L.push('Dernières séances :');J.forEach(j=>L.push(`- ${j.date} ${trim(j.title,40)} · RPE ${j.rpe} · ${j.dur} min${j.engag?' · engagement '+j.engag:''}${num(j.pain)?' · douleur '+j.pain+' '+trim(j.zone,20):''}${j.climbs?' · '+trim(j.climbs,90):''}${j.notes?' · '+trim(j.notes,90):''}`))}
+  const pains=Object.values(S.pains).filter(p=>(td-parseISO(p.date))/864e5<=21&&+p.int>0).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  if(pains.length)L.push('Douleurs (21 j) : '+pains.map(p=>`${zoneLabel(p.zone)} ${p.int}/10 (${p.ctx}, ${p.date})`).join(' ; '));
+  const pr=projects().filter(p=>!p.sent).slice(0,3);if(pr.length)L.push('Projets : '+pr.map(p=>`${p.name} ${p.grade} ${p.angle}° (${p.sessions} séance${p.sessions>1?'s':''}, ${p.attempts} essais${p.hp?', highpoint '+trim(p.hp,30):''})`).join(' ; '));
+  const py=pyramid();const pyl=GRADES.slice().reverse().filter(g=>py[g]).map(g=>g+' ×'+py[g]);if(pyl.length)L.push('Blocs enchaînés : '+pyl.join(', '));
+  return L.join('\n');
+}
+function openCoach(){
+  const ctx=coachContext();
+  openModal(`<h2 style="margin-top:0">Demander au coach</h2><p class="small mut">Ta question part vers Claude avec tout ton contexte : semaine, séance du jour et charges, forme, tests, dernières séances, douleurs et projets.</p>
+   <div class="field"><label for="cq">Ta question</label><textarea id="cq" placeholder="ex. Je bosse demain, je peux décaler la séance de jeudi ? / Douleur au majeur gauche, j'adapte comment ?"></textarea></div>
+   <div class="chips">${['Comment adapter ma séance du jour ?','Je suis fatigué, on allège comment ?','Analyse mes derniers tests','Conseils pour mon projet en cours'].map(q=>`<button class="chip" data-q="${esc(q)}" style="flex-direction:row">${esc(q)}</button>`).join('')}</div>
+   <details style="margin:8px 0"><summary>Voir le contexte envoyé</summary><div class="dbody"><pre style="white-space:pre-wrap;font-size:13px;margin:0">${esc(ctx)}</pre></div></details>
+   <button class="btn pri block" id="cgo">Ouvrir Claude</button>
+   <p class="small mut" style="margin-top:8px">Le message est aussi copié : si la conversation s'ouvre vide, colle-le simplement.</p>`,m=>{
+    m.addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)$('#cq',m).value=c.dataset.q});
+    $('#cgo',m).onclick=async()=>{const q=$('#cq',m).value.trim();if(!q){toast('Écris ta question');return}
+      const txt=ctx+'\n\nMa question : '+q;
+      try{await navigator.clipboard.writeText(txt)}catch(e){}
+      const url='https://claude.ai/new?q='+encodeURIComponent(txt.length>6000?txt.slice(0,6000):txt);
+      const w2=window.open(url,'_blank');closeModal();if(!w2)location.href=url;
+    };
+  });
+}
+
+/* ---------------- carnet Kilter ---------------- */
+const GRADES=['6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c','8c+'];
+const SUPPORTS=['Kilter','Spray wall','Salle','Extérieur'];
+const climbKey=c=>(String(c.name||'').trim().toLowerCase()+'|'+(c.support||'')+'|'+(c.angle||''));
+const climbsSorted=()=>Object.values(S.climbs).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+function projects(){const g={};climbsSorted().slice().reverse().forEach(c=>{const k=climbKey(c);const p=g[k]||(g[k]={name:c.name,support:c.support,angle:c.angle,grade:c.grade,sessions:0,attempts:0,sent:null,hp:'',last:c.date,witness:false});p.sessions++;p.attempts+=(+c.attempts||0);if(c.sent&&!p.sent)p.sent=c.date;if(c.hp)p.hp=c.hp;p.last=c.date;p.grade=c.grade||p.grade;if(c.witness)p.witness=true});return Object.values(g).sort((a,b)=>b.last.localeCompare(a.last))}
+function pyramid(){const r={};projects().filter(p=>p.sent).forEach(p=>{r[p.grade]=(r[p.grade]||0)+1});return r}
+function openClimb(id,pre){
+  const c=id?S.climbs[id]:{date:iso(today()),support:'Kilter',angle:40,grade:'7c',attempts:1,sent:false,project:false,...(pre||{})};
+  const names=[...new Set(Object.values(S.climbs).map(x=>x.name).filter(Boolean))];
+  openModal(`<h2 style="margin-top:0">${id?'Modifier le bloc':'Ajouter un bloc'}</h2>
+   <div class="field"><label for="cn">Nom du bloc</label><input type="text" id="cn" list="cnl" value="${esc(c.name||'')}" placeholder="nom exact du benchmark ou du bloc"><datalist id="cnl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+   <div class="field"><label>Support</label>${segHTML('sup',SUPPORTS,c.support)}</div>
+   <div class="grid2"><div class="field"><label for="ca">Angle (°)</label><input type="number" inputmode="numeric" id="ca" value="${esc(c.angle??'')}"></div><div class="field"><label for="cg">Cotation</label><select id="cg">${GRADES.map(g=>`<option ${c.grade===g?'selected':''}>${g}</option>`).join('')}</select></div>
+   <div class="field"><label for="cd">Date</label><input type="date" id="cd" value="${esc(c.date)}"></div><div class="field"><label for="ce">Essais</label><input type="number" inputmode="numeric" id="ce" value="${esc(c.attempts??1)}"></div></div>
+   <label class="toggle"><span>Enchaîné</span><input type="checkbox" id="cs" ${c.sent?'checked':''}></label>
+   <label class="toggle"><span>Projet</span><input type="checkbox" id="cp" ${c.project?'checked':''}></label>
+   <label class="toggle"><span>Bloc de la liste témoin</span><input type="checkbox" id="cw" ${c.witness?'checked':''}></label>
+   <div class="field"><label for="ch">Highpoint / section passée</label><input type="text" id="ch" value="${esc(c.hp||'')}" placeholder="ex. jusqu'à la pince du milieu, crux isolé OK"></div>
+   <div class="field"><label for="cno">Notes</label><textarea id="cno">${esc(c.notes||'')}</textarea></div>
+   <button class="btn pri block" id="csave">Enregistrer</button>${id?'<button class="btn block" id="cdel" style="margin-top:8px;color:var(--red)">Supprimer</button>':''}`,m=>{
+    bindSegs(m,(n,v)=>{if(n==='sup'&&v!=='Kilter'&&$('#ca',m).value==='40')$('#ca',m).value=''});
+    $('#cn',m).addEventListener('change',()=>{const v=$('#cn',m).value.trim().toLowerCase();const prev=climbsSorted().find(x=>String(x.name).toLowerCase()===v);if(prev&&!id){$('#ca',m).value=prev.angle??'';$('#cg',m).value=prev.grade;$('#cp',m).checked=!!prev.project;$('#cw',m).checked=!!prev.witness;$$('[data-seg="sup"] button',m).forEach(b=>b.classList.toggle('on',b.dataset.val===prev.support))}});
+    $('#csave',m).onclick=()=>{const name=$('#cn',m).value.trim();if(!name){toast('Donne un nom au bloc');return}
+      const nid=id||('c'+Date.now().toString(36));
+      S.climbs[nid]={id:nid,ts:String(Date.now()),date:$('#cd',m).value||iso(today()),name,support:segVal(m,'sup')||'Kilter',angle:num($('#ca',m).value),grade:$('#cg',m).value,attempts:num($('#ce',m).value)||0,sent:$('#cs',m).checked,project:$('#cp',m).checked,witness:$('#cw',m).checked,hp:$('#ch',m).value,notes:$('#cno',m).value};
+      saveProfile();closeModal();toast(S.climbs[nid].sent?'Enchaîné, bravo !':'Bloc noté');render()};
+    const del=$('#cdel',m);if(del)del.onclick=()=>{if(del.dataset.armed){delete S.climbs[id];saveProfile();closeModal();toast('Bloc supprimé');render()}else{del.dataset.armed='1';del.textContent='Confirmer la suppression'}};
+  });
+}
+let carnetTab='proj';
+function renderCarnet(){
+  const P=projects();const py=pyramid();
+  let h=`<div class="row2" style="justify-content:space-between;margin:6px 0 12px"><h1>Carnet</h1><button class="btn pri" data-a="add">+ Ajouter un bloc</button></div>`;
+  const tgt={};D.pyramid.forEach(r=>tgt[r[0]]=r[1]);
+  const show=GRADES.slice(6).reverse();const mx=Math.max(10,...show.map(g=>py[g]||0));
+  h+=`<div class="card"><b>Pyramide des blocs enchaînés</b><div class="small mut" style="margin-bottom:8px">Cibles pour août : 8b ×1 · 8a+ ×3-5 · 8a ×6-8 · 7c+ ×10+</div>${show.map(g=>{const n=py[g]||0;const t=tgt[g];return`<div style="display:grid;grid-template-columns:44px 1fr 64px;gap:8px;align-items:center;margin:4px 0"><b>${g}</b><div style="background:var(--card2);border-radius:6px;height:22px;overflow:hidden"><div style="width:${n/mx*100}%;height:100%;background:${['8b','8b+','8c','8c+'].includes(g)?'#9B2226':g.startsWith('8a')?'var(--acc)':'var(--rest)'}"></div></div><span class="small" style="text-align:right">${n}${t?' / '+esc(t):''}</span></div>`}).join('')}</div>`;
+  h+=segHTML('ctab',['proj','sent','hist'],carnetTab,['Projets','Enchaînés','Historique']);
+  if(carnetTab==='proj'){const L=P.filter(p=>!p.sent);h+=`<div class="card">${L.length?L.map(p=>`<div class="jl"><div class="row2" style="justify-content:space-between"><div><b>${esc(p.name)}</b> <span class="badge">${esc(p.grade)}</span>${p.witness?' <span class="badge acc">témoin</span>':''}<div class="small mut">${esc(p.support)}${p.angle?' · '+esc(p.angle)+'°':''} · ${p.sessions} séance${p.sessions>1?'s':''} · ${p.attempts} essais · dernière ${fmtD(parseISO(p.last))}</div>${p.hp?`<div class="small">Highpoint : ${esc(p.hp)}</div>`:''}${p.sessions>=3?'<div class="small" style="color:var(--prep);font-weight:600">3 séances ou plus : si le highpoint ne progresse plus, change de projet.</div>':''}</div><button class="btn" data-again="${esc(p.name)}" style="min-height:36px;padding:4px 10px">+ Séance</button></div></div>`).join(''):'<div class="empty">Aucun projet en cours. Ajoute un bloc et coche « Projet ».</div>'}</div>`}
+  else if(carnetTab==='sent'){const L=P.filter(p=>p.sent).sort((a,b)=>GRADES.indexOf(b.grade)-GRADES.indexOf(a.grade));h+=`<div class="card">${L.length?L.map(p=>`<div class="jl"><b>${esc(p.name)}</b> <span class="badge">${esc(p.grade)}</span><div class="small mut">${esc(p.support)}${p.angle?' · '+esc(p.angle)+'°':''} · enchaîné le ${fmtD(parseISO(p.sent))} · ${p.sessions} séance${p.sessions>1?'s':''}, ${p.attempts} essais</div></div>`).join(''):'<div class="empty">Pas encore de bloc enchaîné.</div>'}</div>`}
+  else{const L=climbsSorted().slice(0,80);h+=`<div class="card">${L.length?L.map(c=>`<div class="jl" data-edit="${esc(c.id)}" style="cursor:pointer"><div class="row2" style="justify-content:space-between"><div><b>${esc(c.name)}</b> <span class="badge">${esc(c.grade)}</span>${c.sent?' <span class="badge" style="color:var(--rest)">enchaîné</span>':''}<div class="small mut">${fmtD(parseISO(c.date))} · ${esc(c.support)}${c.angle?' · '+esc(c.angle)+'°':''} · ${esc(c.attempts)} essais${c.hp?' · '+esc(c.hp):''}</div></div><span class="mut">›</span></div></div>`).join(''):'<div class="empty">Aucun bloc noté.</div>'}</div>`}
+  $('#view').innerHTML=h;
+  bindSegs($('#view'),(n,v)=>{carnetTab=v;renderCarnet()});
+  $('#view').onclick=e=>{const t=e.target.closest('[data-a],[data-again],[data-edit]');if(!t)return;
+    if(t.dataset.a==='add')openClimb(null);
+    else if(t.dataset.again!==undefined){const p=P.find(x=>x.name===t.dataset.again);openClimb(null,{name:p.name,support:p.support,angle:p.angle,grade:p.grade,project:true,witness:p.witness,attempts:''})}
+    else if(t.dataset.edit)openClimb(t.dataset.edit)};
+}
+
+/* ---------------- carte des douleurs ---------------- */
+const FINGERS={index:'Index',majeur:'Majeur',annulaire:'Annulaire',auriculaire:'Auriculaire'};
+const BODY_Z={nuque:'Nuque',dos:'Haut du dos',lombaires:'Lombaires','epaule-G':'Épaule G','epaule-D':'Épaule D','coude-G':'Coude G','coude-D':'Coude D','poignet-G':'Poignet G','poignet-D':'Poignet D','hanche-G':'Hanche G','hanche-D':'Hanche D','genou-G':'Genou G','genou-D':'Genou D','cheville-G':'Cheville G','cheville-D':'Cheville D'};
+function zoneLabel(z){if(BODY_Z[z])return BODY_Z[z];const p=z.split('-');if(p[0]==='h'){const side=p[1];if(FINGERS[p[2]])return FINGERS[p[2]]+' '+side+(p[3]==='p1'?' · base (A2)':' · haut (A3-A4)');if(p[2]==='pouce')return'Pouce '+side;if(p[2]==='paume')return'Paume '+side;if(p[2]==='poignet')return'Poignet '+side+' (main)'}return z}
+function zoneLevel(z){const L=Object.values(S.pains).filter(p=>p.zone===z&&(today()-parseISO(p.date))/864e5<=21).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));return L.length?+L[0].int:null}
+const lvlCol=v=>v==null||v===0?'var(--zone)':v<=2?'#E9C46A':v<=4?'#E9A23B':'#C8553D';
+function handSVG(){
+  const hand=(c,side)=>{let g='';const order=side==='G'?['auriculaire','annulaire','majeur','index']:['index','majeur','annulaire','auriculaire'];const H={index:78,majeur:88,annulaire:80,auriculaire:62};
+    order.forEach((f,i)=>{const x=c-35+i*18;const h=H[f];const yb=112;const split=yb-h*.45;
+      [['p2',yb-h,split-(yb-h)],['p1',split,yb-split]].forEach(([seg,y,hh])=>{const z=`h-${side}-${f}-${seg}`;g+=`<rect class="zone" data-z="${z}" x="${x}" y="${y}" width="15" height="${hh-1}" rx="6" fill="${lvlCol(zoneLevel(z))}"><title>${zoneLabel(z)}</title></rect>`})});
+    const z2=`h-${side}-paume`;g+=`<rect class="zone" data-z="${z2}" x="${c-36}" y="113" width="72" height="66" rx="14" fill="${lvlCol(zoneLevel(z2))}" stroke="var(--card)" stroke-width="2"><title>${zoneLabel(z2)}</title></rect>`;
+    const tx=side==='G'?c+30:c-46;const rot=side==='G'?38:-38;const z1=`h-${side}-pouce`;g+=`<rect class="zone" data-z="${z1}" x="${tx}" y="122" width="16" height="48" rx="8" transform="rotate(${rot} ${tx+8} 170)" fill="${lvlCol(zoneLevel(z1))}" stroke="var(--card)" stroke-width="2"><title>${zoneLabel(z1)}</title></rect>`;
+    const z3=`h-${side}-poignet`;g+=`<rect class="zone" data-z="${z3}" x="${c-27}" y="181" width="54" height="20" rx="6" fill="${lvlCol(zoneLevel(z3))}"><title>${zoneLabel(z3)}</title></rect>`;
+    g+=`<text x="${c}" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Main ${side}</text>`;return g};
+  return`<svg viewBox="0 0 340 230" style="width:100%;max-width:440px;display:block;margin:0 auto">${hand(88,'G')+hand(252,'D')}</svg><p class="small mut" style="text-align:center;margin:2px 0 0">Paumes face à toi. Base du doigt = zone de la poulie A2, haut = A3-A4.</p>`;
+}
+function bodySVG(){
+  let g=`<g fill="var(--line)" stroke="none"><circle cx="110" cy="34" r="22"/><rect x="100" y="54" width="20" height="14" rx="4"/><rect x="74" y="68" width="72" height="124" rx="22"/><rect x="48" y="76" width="22" height="72" rx="11"/><rect x="150" y="76" width="22" height="72" rx="11"/><rect x="42" y="148" width="19" height="74" rx="9"/><rect x="159" y="148" width="19" height="74" rx="9"/><rect x="80" y="188" width="27" height="160" rx="13"/><rect x="113" y="188" width="27" height="160" rx="13"/></g>`;
+  const P={nuque:[110,62],dos:[110,105],lombaires:[110,168],'epaule-G':[66,82],'epaule-D':[154,82],'coude-G':[56,148],'coude-D':[164,148],'poignet-G':[51,222],'poignet-D':[169,222],'hanche-G':[92,196],'hanche-D':[128,196],'genou-G':[93,270],'genou-D':[127,270],'cheville-G':[93,340],'cheville-D':[127,340]};
+  for(const z in P){const v=zoneLevel(z);g+=`<circle class="zone" data-z="${z}" cx="${P[z][0]}" cy="${P[z][1]}" r="12" fill="${v?lvlCol(v):'var(--card)'}" stroke="${v?'var(--card)':'var(--mut)'}" stroke-width="2"><title>${BODY_Z[z]}</title></circle>`}
+  return`<svg viewBox="0 0 220 360" style="width:100%;max-width:240px;display:block;margin:0 auto">${g}</svg><p class="small mut" style="text-align:center;margin:2px 0 0">Vue de dos : ta gauche est à gauche.</p>`;
+}
+function openPain(z){
+  const hist=Object.values(S.pains).filter(p=>p.zone===z).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+  openModal(`<h2 style="margin-top:0">${esc(zoneLabel(z))}</h2>
+   <div class="field"><label>Intensité aujourd'hui (0 = plus rien)</label>${segHTML('pi',[0,1,2,3,4,5,6,7,8,9,10],'')}</div>
+   <div class="field"><label>Quand</label>${segHTML('pc',['effort','repos','raideur','après'],'effort',['À l’effort','Au repos','Raideur','Après séance'])}</div>
+   <div class="grid2"><div class="field"><label for="pd">Date</label><input type="date" id="pd" value="${iso(today())}"></div><div class="field"><label for="pn">Note</label><input type="text" id="pn" placeholder="ex. prise arquée, réglette 20 mm"></div></div>
+   <button class="btn pri block" id="psave">Enregistrer</button>
+   <h3>Historique</h3>${hist.length?hist.slice(0,15).map(p=>`<div class="jl row2" style="justify-content:space-between"><div><b style="color:${lvlCol(+p.int)==='var(--zone)'?'var(--rest)':lvlCol(+p.int)}">${esc(p.int)}/10</b> · ${fmtD(parseISO(p.date))} · ${esc(p.ctx)}${p.note?'<div class="small mut">'+esc(p.note)+'</div>':''}</div><button class="btn ghost" data-pdel="${esc(p.id)}" style="min-height:34px;padding:4px 10px">Suppr.</button></div>`).join(''):'<div class="small mut">Aucune entrée.</div>'}`,m=>{
+    bindSegs(m);
+    $('#psave',m).onclick=()=>{const v=segVal(m,'pi');if(v===''){toast('Choisis une intensité');return}const id='p'+Date.now().toString(36);S.pains[id]={id,ts:String(Date.now()),zone:z,date:$('#pd',m).value||iso(today()),int:+v,ctx:({effort:'à l’effort',repos:'au repos',raideur:'raideur','après':'après séance'})[segVal(m,'pc')]||'',note:$('#pn',m).value};saveProfile();closeModal();toast('Douleur notée');render()};
+    m.addEventListener('click',e=>{const d=e.target.closest('[data-pdel]');if(!d)return;if(d.dataset.armed){delete S.pains[d.dataset.pdel];saveProfile();openPain(z)}else{d.dataset.armed='1';d.textContent='Confirmer'}});
+  });
+}
+function painAlerts(){const A=[];const by={};Object.values(S.pains).filter(p=>(today()-parseISO(p.date))/864e5<=7&&+p.int>=3).forEach(p=>{(by[p.zone]=by[p.zone]||[]).push(p)});for(const z in by)if(by[z].length>=2)A.push(['r',`Douleur ≥ 3/10 répétée sur ${zoneLabel(z)} cette semaine : adapte (charge, prise, volume) et fais un bilan si ça persiste.`]);return A}
+let painView='mains';
+function painSectionHTML(){
+  const recent=Object.values(S.pains).filter(p=>(today()-parseISO(p.date))/864e5<=21&&+p.int>0);
+  const zones=[...new Set(recent.map(p=>p.zone))];
+  return`<h2>Carte des douleurs</h2><div class="card">${segHTML('pview',['mains','corps'],painView,['Mains & doigts','Corps'])}<div style="margin-top:12px">${painView==='mains'?handSVG():bodySVG()}</div>
+   <div class="legend" style="justify-content:center;margin-top:8px"><span><span class="dot" style="background:#E9C46A"></span> 1-2</span><span><span class="dot" style="background:#E9A23B"></span> 3-4</span><span><span class="dot" style="background:#C8553D"></span> 5+</span><span>dernière valeur sur 21 jours</span></div>
+   <p class="small mut" style="text-align:center">Touche une zone pour noter ou voir l'historique.</p>
+   ${zones.length?'<h3>Zones actives</h3>'+zones.map(z=>`<div class="jl row2" style="justify-content:space-between" data-z="${esc(z)}"><span><span class="dot" style="background:${lvlCol(zoneLevel(z))}"></span> ${esc(zoneLabel(z))}</span><b>${zoneLevel(z)??'—'}/10</b></div>`).join(''):''}</div>`;
 }
 
 /* ---------------- réglages ---------------- */
@@ -712,25 +928,25 @@ function openSettings(){
    <label class="toggle"><span>Vibrations</span><input type="checkbox" id="svi" ${s.vib?'checked':''}></label>
    <button class="btn pri block" id="ssave" style="margin-top:14px">Enregistrer</button>
    <h3 style="margin-top:22px">Données</h3>
-   <p class="small mut">Tes données sont enregistrées sur cet appareil uniquement. Télécharge une sauvegarde régulièrement (au moins à chaque bilan de bloc) : elle permet de tout restaurer sur un autre téléphone.</p>
-   <div class="grid2"><button class="btn" id="sdl">Télécharger la sauvegarde</button><button class="btn" id="sexp">Copier la sauvegarde</button></div><div class="grid2" style="margin-top:10px"><label class="btn" style="display:grid;place-items:center">Importer un fichier<input type="file" id="sfile" accept=".json,application/json" hidden></label><button class="btn" id="simp">Coller une sauvegarde</button></div>
+   <p class="small mut">${cloud?'Tes données sont enregistrées sur ton compte Claude et suivent ce lien sur tous tes appareils.':'Tes données sont enregistrées sur cet appareil uniquement. Télécharge une sauvegarde au moins à chaque bilan de bloc : elle permet de tout restaurer sur un autre téléphone.'}${s.lastBackup?' Dernière sauvegarde : '+fmtD(parseISO(s.lastBackup))+'.':''}</p>
+   <div class="grid2"><button class="btn" id="sdl">Télécharger la sauvegarde</button><button class="btn" id="sexp">Copier la sauvegarde</button></div>
+   <div class="grid2" style="margin-top:10px"><label class="btn" style="display:grid;place-items:center">Importer un fichier<input type="file" id="sfile" accept=".json,application/json" hidden></label><button class="btn" id="simp">Coller une sauvegarde</button></div>
    <div id="sarea"></div>
-   <h3 style="margin-top:22px">Réinitialiser</h3><p class="small mut">Efface tests, journal, forme et bilans. Tape EFFACER pour confirmer.</p><div class="row2"><input type="text" id="sdel" placeholder="EFFACER" style="flex:1"><button class="btn" id="sreset" style="color:var(--red)">Effacer</button></div>`,m=>{
+   <h3 style="margin-top:22px">Réinitialiser</h3><p class="small mut">Efface tests, journal, forme, carnet, douleurs et bilans. Tape EFFACER pour confirmer.</p><div class="row2"><input type="text" id="sdel" placeholder="EFFACER" style="flex:1"><button class="btn" id="sreset" style="color:var(--red)">Effacer</button></div>`,m=>{
     $('#ssave',m).onclick=()=>{s.start=$('#sst',m).value||D.start;s.bw=$('#sbw',m).value;s.override=+$('#sov',m).value;s.prep=Math.max(0,+$('#spr',m).value||0);s.sound=$('#sso',m).checked;s.vib=$('#svi',m).checked;VW=null;VD=null;saveProfile();closeModal();toast('Réglages enregistrés');render()};
-    $('#sexp',m).onclick=async()=>{const txt=JSON.stringify({settings:S.settings,tests:S.tests,reviews:S.reviews,journal:S.journal,ready:S.ready});try{await navigator.clipboard.writeText(txt);toast('Sauvegarde copiée')}catch(e){$('#sarea',m).innerHTML=`<p class="small mut">Copie manuelle :</p><textarea readonly style="min-height:120px">${esc(txt)}</textarea>`}};
-    const backup=()=>JSON.stringify({settings:S.settings,tests:S.tests,reviews:S.reviews,journal:S.journal,ready:S.ready});
-    const applyImport=txt=>{try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.settings)throw 0;S.settings={...DEF.settings,...o.settings};S.tests=o.tests||{};S.reviews=o.reviews||{};S.journal=o.journal||{};S.ready=o.ready||{};saveLocal();closeModal();toast('Données importées');render()}catch(e){toast('Sauvegarde invalide')}};
-    $('#sdl',m).onclick=()=>{const b=new Blob([backup()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='objectif8b-sauvegarde-'+iso(today())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Sauvegarde téléchargée')};
+    $('#sdl',m).onclick=downloadBackup;
     $('#sfile',m).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyImport(String(r.result));r.readAsText(f)};
-    $('#simp',m).onclick=()=>{$('#sarea',m).innerHTML=`<div class="field"><label for="simt">Colle ta sauvegarde</label><textarea id="simt" style="min-height:120px"></textarea></div><button class="btn pri block" id="simgo">Importer et remplacer</button>`;$('#simgo',m).onclick=()=>{try{const o=JSON.parse($('#simt',m).value);if(!o||typeof o!=='object'||!o.settings)throw 0;S.settings={...DEF.settings,...o.settings};S.tests=o.tests||{};S.reviews=o.reviews||{};S.journal=o.journal||{};S.ready=o.ready||{};saveProfile();Object.keys(S.journal).forEach(saveJournal);Object.keys(S.ready).forEach(saveReady);closeModal();toast('Données importées');render()}catch(e){toast('Sauvegarde invalide')}}};
+    $('#sexp',m).onclick=async()=>{const txt=backupText();try{await navigator.clipboard.writeText(txt);markBackup();toast('Sauvegarde copiée')}catch(e){$('#sarea',m).innerHTML=`<p class="small mut">Copie manuelle :</p><textarea readonly style="min-height:120px">${esc(txt)}</textarea>`}};
+    $('#simp',m).onclick=()=>{$('#sarea',m).innerHTML=`<div class="field"><label for="simt">Colle ta sauvegarde</label><textarea id="simt" style="min-height:120px"></textarea></div><button class="btn pri block" id="simgo">Importer et remplacer</button>`;$('#simgo',m).onclick=()=>applyImport($('#simt',m).value)};
     $('#sreset',m).onclick=()=>{if($('#sdel',m).value.trim()!=='EFFACER'){toast('Tape EFFACER pour confirmer');return}const ids=Object.keys(S.journal),rd=Object.keys(S.ready);S={...JSON.parse(JSON.stringify(DEF))};ids.forEach(saveJournal);if(cloud)rd.forEach(d=>writeDoc(cloud.rcol.doc(d),()=>cloud.rcol.doc(d).delete()));saveProfile();closeModal();toast('Données effacées');render()};
   });
 }
 $('#gear').addEventListener('click',openSettings);
+$('#coachbtn').addEventListener('click',openCoach);
 
 /* ---------------- routeur ---------------- */
 let curView='today';
-const VIEWS={today:renderToday,prog:renderProg,chrono:renderChrono,tests:renderTests,suivi:renderSuivi};
+const VIEWS={today:renderToday,prog:renderProg,chrono:renderChrono,carnet:renderCarnet,tests:renderTests,suivi:renderSuivi};
 function render(){const h=(location.hash||'').slice(1);curView=VIEWS[h]?h:'today';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===curView));VIEWS[curView]();}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 setInterval(()=>{if(curView==='today'){const el=$('#elapsed');const dk=iso(today());if(el&&S.sessionStart[dk])el.textContent='En cours · '+Math.round((Date.now()-S.sessionStart[dk])/60000)+' min'}},30000);
@@ -741,7 +957,7 @@ let deferredInstall=null;const ib=$('#inst');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;ib.hidden=false;$('#sync').hidden=true});
 ib.addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;ib.hidden=true;$('#sync').hidden=false});
 window.addEventListener('appinstalled',()=>{ib.hidden=true;$('#sync').hidden=false;toast('Appli installée')});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!hadCtl)return;reloaded=true;location.reload()})}
 }
 </script>
 </body>
