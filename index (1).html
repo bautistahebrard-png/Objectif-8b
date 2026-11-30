@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objectif 8B · Entraînement</title>
+<meta name="theme-color" content="#111116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Objectif 8B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;src:url(anton.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:400;src:url(fira-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:500;src:url(fira-Medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:600;src:url(fira-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:700;src:url(fira-Bold.ttf) format("truetype");font-display:swap}
+</style>
+<style>
+/* VOICE: un carnet de coach au bord du pan, direct et sportif.
+   IDEA: un chrono de poutre façon Lattice relié à la saison complète.
+   PICTURE: la séance du jour et le grand anneau du chrono.
+   COLOUR and TYPE: graphite, orange signal, sarcelle pour le repos ; Anton + Fira Sans.
+   LAYOUT: une colonne mobile, barre d'onglets en bas, 720px max. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EC,#111116);--card:light-dark(#FFFFFF,#1B1B22);--card2:light-dark(#F8F6F2,#22222B);
+--ink:light-dark(#17171D,#F1EEE9);--mut:light-dark(#6A6872,#9D9BA8);--line:light-dark(#E4DFD7,#2D2D38);
+--acc:#E8572A;--accs:light-dark(#FDE9E1,#3A2119);--rest:#2A9D8F;--prep:#E9A23B;--blue:#457B9D;--red:#C8553D;
+--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px max(4vw,14px) 10px;border-bottom:1px solid var(--line)}
+.logo{font:22px/1 Anton,sans-serif;letter-spacing:.5px}.logo b{color:var(--acc);font-weight:400}
+.top .sync{font-size:12px;color:var(--mut);margin-left:auto}
+.iconbtn{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+main{max-width:720px;margin:0 auto;padding:14px max(4vw,14px) 110px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:500;border-radius:10px}
+.tabs a svg{width:23px;height:23px}
+.tabs a.on{color:var(--acc)}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.3px;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:22px;margin:22px 0 10px}
+h3{font-size:16px;margin:14px 0 6px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;border:1px solid var(--line)}
+.hero{border-radius:var(--r);padding:18px 16px 16px;color:#fff;position:relative;overflow:hidden}
+.hero .k{font-size:12.5px;font-weight:600;opacity:.85}
+.hero h1{font-size:40px;margin:4px 0 2px}
+.hero .meta{font-size:14px;opacity:.92}
+.hero .wk{position:absolute;right:14px;top:10px;font:64px/1 Anton,sans-serif;opacity:.2}
+.season{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.2)}
+.season i{display:block;height:100%;border-right:1px solid rgba(0,0,0,.25)}
+.season-m{position:relative;height:12px}
+.season-m b{position:absolute;top:0;width:2px;height:12px;background:#fff}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.badge.acc{background:var(--accs);border-color:transparent;color:var(--acc)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;min-width:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.chip small{font-weight:400;font-size:11px;color:var(--mut)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on small{color:inherit;opacity:.7}
+.chip.today{box-shadow:inset 0 -3px 0 var(--acc)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card2);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:14px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sesshead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sesshead .d{font:28px/1 Anton,sans-serif}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;color:#fff;white-space:nowrap}
+.ex{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.chk{width:32px;height:32px;border-radius:9px;border:2px solid var(--line);background:transparent;margin-top:2px;display:grid;place-items:center}
+.ex.done .chk{background:var(--rest);border-color:var(--rest)}
+.ex.done .chk::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.ex.done .exn{text-decoration:line-through;opacity:.6}
+.exn{font-weight:600;line-height:1.3}
+.exm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mut);margin-top:3px}
+.exm span{white-space:nowrap}.exm b{color:var(--ink);font-weight:600}
+.exl{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--acc);background:var(--accs);padding:5px 9px;border-radius:8px;display:inline-block}
+.exnote{font-size:13px;color:var(--mut);margin-top:4px;font-style:italic}
+.go{width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center}
+.go svg{width:20px;height:20px}
+.ready-grid{display:grid;gap:10px}
+.rq{display:grid;grid-template-columns:1fr;gap:4px}
+.rq label{font-size:14px;font-weight:600}
+.rq .seg button{min-height:38px}
+.feu{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;color:#fff}
+.feu b{font:22px/1 Anton,sans-serif;letter-spacing:.5px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card2);border-left:4px solid var(--prep);margin:8px 0;font-size:14px}
+.alert.r{border-left-color:var(--red)}
+/* chrono */
+.ringwrap{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:8px auto 4px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14%}
+.ph{font-weight:700;font-size:15px;letter-spacing:.3px}
+.big{font:clamp(64px,22vw,104px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--mut);font-weight:500}
+.nextup{text-align:center;font-size:14px;color:var(--mut);min-height:22px}
+.ctrls{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin:14px 0 8px}
+.ctrls .btn{min-height:56px;font-size:16px}
+.ctrls .main{font-size:18px}
+.plan{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin:14px 0 4px}
+.plan i{display:block;height:100%;opacity:.35}
+.plan i.past{opacity:1}
+.cnum{font:clamp(70px,24vw,110px)/1 Anton,sans-serif;text-align:center}
+.cnum small{font-size:.4em;color:var(--mut)}
+/* forms */
+.field{display:grid;gap:4px;margin:10px 0}
+.field label{font-size:14px;font-weight:600}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:16px}
+textarea{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
+.toggle input{width:22px;height:22px;accent-color:var(--acc)}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.tight{font-size:13.5px}table.tight th,table.tight td{padding:7px 5px}
+.pos{color:var(--rest);font-weight:600}.neg{color:var(--red);font-weight:600}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mut);font-weight:400}
+details[open]>summary::after{content:"–"}
+.dbody{padding:0 0 12px;font-size:15px}
+.dbody p{margin:6px 0}
+.dbody ul{margin:4px 0;padding-left:20px}
+.dbody li{margin:3px 0}
+.wk-row{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.wk-row.cur{background:var(--accs)}
+.wk-row .s{font:20px/1 Anton,sans-serif}
+.bhead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#fff;margin-top:16px}
+.bhead b{font:18px/1 Anton,sans-serif;letter-spacing:.3px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.bars div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.bars div.d{background:var(--rest)}
+.bars div.cur{outline:2px solid var(--ink)}
+.emph{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:6px 0}
+.emph i{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff;font-style:normal;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)}
+.jl{padding:12px 0;border-top:1px solid var(--line)}
+.jl:first-child{border-top:0}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px max(4vw,16px) calc(24px + env(safe-area-inset-bottom));position:relative}
+.sheet .x{position:absolute;right:12px;top:12px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.zone{cursor:pointer}
+:root{--zone:light-dark(#D6D0C6,#3B3B48)}.zone:hover{opacity:.85}
+.tabs a{font-size:11px}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:900px){main{padding-bottom:120px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">OBJECTIF <b>8B</b></div>
+  <button class="btn pri" id="inst" hidden style="min-height:38px;padding:6px 12px;margin-left:auto">Installer</button><span class="sync" id="sync">Sur cet appareil</span>
+  <button class="iconbtn" id="coachbtn" aria-label="Demander au coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
+  <button class="iconbtn" id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<main id="view"></main>
+<nav class="tabs" id="tabs">
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="2"/></svg>Aujourd'hui</a>
+  <a href="#prog" data-v="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Programme</a>
+  <a href="#chrono" data-v="chrono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Chrono</a>
+  <a href="#carnet" data-v="carnet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/></svg>Carnet</a>
+  <a href="#tests" data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Tests</a>
+  <a href="#suivi" data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Suivi</a>
+</nav>
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="iconbtn x" id="mclose" aria-label="Fermer">✕</button><div id="mbody"></div></div></div>
+<div id="toast"></div>
+<script>const DATA={"start": "2026-11-30", "blocks": [{"id": "T0", "name": "Semaine 0 — Tests initiaux", "short": "Tests", "weeks": [1], "macro": "Macro 1 · Construire", "color": "#6C757D"}, {"id": "B1", "name": "Bloc 1 — Réintroduction", "short": "Réintro", "weeks": [2, 3, 4, 5], "macro": "Macro 1 · Construire", "color": "#2A9D8F"}, {"id": "B2", "name": "Bloc 2 — Force max 1", "short": "Force 1", "weeks": [6, 7, 8, 9, 10], "macro": "Macro 1 · Construire", "color": "#264653"}, {"id": "B3", "name": "Bloc 3 — Force → Puissance", "short": "F→P", "weeks": [11, 12, 13, 14, 15], "macro": "Macro 1 · Construire", "color": "#457B9D"}, {"id": "B4", "name": "Bloc 4 — Puissance & transfert", "short": "Puiss. 1", "weeks": [16, 17, 18, 19, 20], "macro": "Macro 1 · Construire", "color": "#E9A23B"}, {"id": "B5", "name": "Bloc 5 — Force max 2", "short": "Force 2", "weeks": [21, 22, 23, 24, 25], "macro": "Macro 2 · Transformer", "color": "#1D3557"}, {"id": "B6", "name": "Bloc 6 — Puissance spécifique", "short": "Puiss. 2", "weeks": [26, 27, 28, 29, 30], "macro": "Macro 2 · Transformer", "color": "#E76F51"}, {"id": "B7", "name": "Bloc 7 — Performance / Projet", "short": "Perf.", "weeks": [31, 32, 33, 34, 35], "macro": "Macro 2 · Performer", "color": "#C8553D"}, {"id": "B8", "name": "Bloc 8 — Fenêtre de performance", "short": "Fenêtre", "weeks": [36, 37, 38, 39], "macro": "Macro 2 · Performer", "color": "#9B2226"}], "weekType": {"1": "T", "2": "C", "3": "C", "4": "C", "5": "D", "6": "C", "7": "C", "8": "C", "9": "C", "10": "D", "11": "C", "12": "C", "13": "C", "14": "C", "15": "D", "16": "C", "17": "C", "18": "C", "19": "C", "20": "D", "21": "C", "22": "C", "23": "C", "24": "C", "25": "D", "26": "C", "27": "C", "28": "C", "29": "C", "30": "D", "31": "C", "32": "C", "33": "C", "34": "C", "35": "D", "36": "P", "37": "P", "38": "P", "39": "X"}, "testsFull": [1, 10, 20, 30, 39], "testsQuick": [5, 15, 25, 35], "weekNotes": {"1": "Tests complets + choix de la liste témoin", "2": "RPE 6-7 · volume 80 %", "3": "RPE 7-8 · volume 90 %", "4": "RPE 8 · volume 100 % · Noël", "5": "Deload · tests rapides · Nouvel An", "6": "1 bras 85 %", "7": "1 bras 88 %", "8": "1 bras 90 %", "9": "1 bras 92 %", "10": "Deload · tests complets", "11": "1 bras 90 %", "12": "1 bras 93 %", "13": "1 bras 91 %", "14": "1 bras 95 %", "15": "Deload · tests rapides", "16": "Intro campus · limite 8a+/8b", "17": "Puissance ↑", "18": "Puissance ↑", "19": "Pic de puissance", "20": "Deload · tests complets · BILAN MACRO 1", "21": "7 s à 95 %", "22": "7 s à 97 %", "23": "7 s à 96 %", "24": "7 s à 100 %", "25": "Deload · tests rapides", "26": "Campus 1-4-7", "27": "Campus 1-5-8", "28": "Spécifique 8b", "29": "Pic spécifique", "30": "Deload · tests complets", "31": "Annexes -50 %", "32": "Projet 8b", "33": "Projet 8b", "34": "Projet 8b", "35": "Mini-deload · tests rapides", "36": "Fenêtre perf.", "37": "Fenêtre perf.", "38": "Fenêtre perf.", "39": "Tests finaux · bilan · transition"}, "kilter": {"1": "Test", "2": "7c+/8a", "3": "7c+/8a", "4": "8a", "5": "—", "6": "8a/8a+", "7": "8a/8a+", "8": "8a+", "9": "8a+", "10": "—", "11": "8a+", "12": "8a+", "13": "8a+", "14": "8a+", "15": "—", "16": "8a+/8b", "17": "8a+/8b", "18": "8b", "19": "8b", "20": "—", "21": "8a+/8b", "22": "8b", "23": "8b", "24": "8b", "25": "—", "26": "8b", "27": "8b", "28": "8b", "29": "8b", "30": "—", "31": "8b", "32": "8b", "33": "8b", "34": "8b", "35": "—", "36": "8b", "37": "8b", "38": "8b", "39": "Test"}, "emphHead": ["Doigts", "Gainage", "Jambes", "Engagement", "Grimpe limite"], "emph": {"B1": [20, 25, 20, 10, 25], "B2": [25, 25, 20, 10, 20], "B3": [20, 20, 20, 15, 25], "B4": [15, 15, 20, 15, 35], "B5": [25, 20, 20, 10, 25], "B6": [15, 15, 15, 15, 40], "B7": [10, 10, 5, 20, 55], "B8": [5, 5, 5, 25, 60]}, "philo": ["Ce programme couvre 39 semaines, du \u003cb>lundi 30 novembre 2026\u003c/b> au \u003cb>dimanche 29 août 2027\u003c/b>. Il vise un objectif principal : \u003cb>enchaîner du 8b sur Kilter Board\u003c/b> (40-45°, blocs benchmark), en construisant les bases physiques et mentales qui permettront ensuite de viser le 8c.", "Il suit la logique des préparations de haut niveau : des objectifs emboîtés (saison → macrocycle → bloc → semaine → séance), une périodisation par blocs de 4-5 semaines avec une qualité dominante, des tests standardisés à intervalles fixes et des règles de décision écrites à l'avance. Chaque séance a une raison d'exister ; si un exercice ne sert aucun objectif du bloc en cours, il sort du programme.", "Il part de ta hiérarchie de faiblesses (1. gainage, 2. explosivité des jambes, 3. confiance / engagement, 4. force des doigts) \u003cb>mais ne la considère pas comme figée\u003c/b> : elle sera vérifiée par les tests de la semaine 0 puis réévaluée à chaque bilan. Au-delà du 8b, la force des doigts redevient prioritaire même si elle n'est pas ta faiblesse relative, parce que l'exigence absolue sur petites prises explose.", "Enfin, il est construit pour \u003cb>éviter la surcharge\u003c/b> qui t'a fait repartir de zéro : deux jours lourds pour les doigts par semaine, un deload toutes les 4 à 5 semaines, un système de feux vert / orange / rouge chaque matin, et des plafonds d'essais sur chaque séance au max."], "rules": [["La qualité avant la quantité", "Dès que la qualité d'exécution baisse (vitesse, précision, position), l'exercice s'arrête. Un essai médiocre n'entraîne rien d'utile."], ["Deux jours doigts lourds, pas plus", "Lundi et jeudi. Le reste de la semaine, les doigts travaillent à intensité modérée ou sur bonnes prises."], ["Le premier exercice est un capteur", "La perf sur le premier exercice de la séance (hangs ou premier essai au max) indique ton état. Si elle chute, tu allèges."], ["Tout essai commencé va jusqu'à la chute", "Règle des 100 %. Seule exception : une douleur. C'est le cœur du travail d'engagement."], ["Une variable à la fois", "Quand quelque chose ne marche pas, on ne change qu'un paramètre. Sinon impossible de savoir ce qui a fonctionné."], ["Les tests décident, pas l'humeur", "Les priorités changent au bilan de bloc, sur la base des chiffres, jamais au milieu d'un bloc parce qu'une séance s'est mal passée."], ["Le deload n'est pas optionnel", "C'est pendant le deload que la fatigue se dissipe et que la progression devient visible. On ne le saute pas parce qu'on se sent bien."], ["Douleur ≥ 3/10 = on adapte", "Douleur articulaire ou tendineuse : 0-2 on continue, 3-4 on adapte, 5 ou plus on arrête et on fait un bilan."], ["Le journal est rempli à chaque séance", "Deux minutes après chaque séance. Sans données, il n'y a pas de pilotage possible."], ["Le sommeil est une séance", "8 à 9 h par nuit. Aucun exercice de ce programme ne compense une dette de sommeil."]], "notation": [["% T1b", "Pourcentage de la \u003cb>charge nette\u003c/b> tenue à un bras au test T1b (PdC + lest − assistance). Exemple : max 62 kg, PdC 70 kg. À 85 % = 52,7 kg, donc assistance = 17,3 kg. Calcul fait pour chaque bras."], ["% T1 / T2", "Pourcentage de la \u003cb>charge totale\u003c/b> (poids de corps + lest) tenue au test T1 ou T2. Exemple : PdC 70 kg + lest max 30 kg = 100 kg. À 85 %, la charge totale est 85 kg, donc lest = 15 kg. Si le résultat est négatif, utilise une assistance (poulie + contrepoids)."], ["% 1RM (tractions)", "Pourcentage de la charge totale maximale estimée en traction (PdC + lest). 1RM estimé = charge totale au test T3 (2 répétitions) ÷ 0,95."], ["RPE", "Effort perçu de 1 à 10. RPE 8 = il te resterait environ 2 répétitions ou 2-3 s de suspension. RPE 10 = échec."], ["RIR", "Répétitions en réserve. RIR 2 = tu t'arrêtes en sachant que tu pourrais en faire 2 de plus."], ["Marge (hangs)", "Secondes que tu pourrais encore tenir à la fin de la série. Max hangs = 10 s avec 3 s de marge : charge tenable environ 13 s."], ["Limite", "Blocs à ton niveau max ou au-dessus, qui demandent plusieurs séances. Essais comptés et plafonnés."], ["Sous limite", "Blocs 1 à 2 cotations sous ton max, que tu peux enchaîner mais qui restent durs."], ["Cotations", "Cotations bloc Kilter (benchmarks, notation identique à la tienne : 7c, 8a, 8b…). Angle de référence : 40°."]], "weekStructure": [["Lundi", "Doigts max + limite", "Lourd", "Après 1 jour de repos : le jour le plus frais pour le stimulus le plus exigeant (doigts + projet)."], ["Mardi", "Jambes, puissance, engagement", "Lourd (système nerveux)", "Explosivité et dynamique sur bonnes prises : le système nerveux travaille fort, les doigts peu."], ["Mercredi", "Repos complet", "—", "Coupure obligatoire avant le second bloc de 3 jours."], ["Jeudi", "Tension + limite petites prises", "Lourd", "Second stimulus doigts de la semaine (48-72 h après lundi) couplé au gainage lourd et à la tension sur le mur."], ["Vendredi", "Volume, lecture, engagement", "Léger", "Grimpe variée sous ton niveau, flash, chutes, mobilité. Récupération active entre deux jours chargés."], ["Samedi", "Puissance-résistance + antagonistes", "Modéré", "Répétitions sous limite, essais de projet si frais, prévention épaules/coudes."], ["Dimanche", "Repos complet", "—", "Récupération avant le lundi lourd."]], "warmup": [["Général", "5 min", "Corde, vélo ou montées de genoux, puis mobilité articulaire (hanches, épaules, poignets)."], ["Épaules", "4 min", "Rotations externes à l'élastique 2 × 10, scapular pulls suspendu 2 × 8, Y-T-W 1 × 8."], ["Doigts", "6 min", "Suspensions progressives sur 20 mm : 3 × 10 s à environ 40 %, 60 %, 80 % du max, 1 min de repos. Fermetures de poing / extenseurs entre les séries."], ["Grimpe progressive", "10-12 min", "6 à 10 blocs sur Kilter de 6b à (max − 2 cotations), en augmentant l'angle et la taille des mouvements progressivement."], ["Spécifique", "3-5 min", "2-3 mouvements clés du projet ou de l'exercice principal, à 80-90 %."]], "testConditions": ["Jour 1 toujours après un jour de repos complet, jour 2 le lendemain. Même heure de la journée à chaque fois (± 2 h).", "Même échauffement standard, même poutre, même prise (20 mm, même réglette notée), même magnésie.", "Pesée le matin du test, à jeun, même balance. La charge totale (PdC + lest) est la donnée de référence.", "Pas de caféine supplémentaire par rapport à tes habitudes. Note le sommeil de la nuit précédente.", "Filme les tests de traction, front lever et saut : la vidéo sert d'arbitre pour valider la tentative.", "Ordre fixe : jour 1 = T1 → T1b → T2 → T3 → T7 → T4 → T5. Jour 2 = T6 → T8 → T9. Ne pas changer l'ordre d'un test à l'autre."], "tests": [["T1", "Suspension max demi-arqué", "Force des doigts (référence)", "Réglette 20 mm, bras tendus, épaules engagées, demi-arqué strict. Monte la charge par paliers (environ +5 kg, puis +2 kg près du max), 3 min de repos, 5 tentatives maximum. Tenue validée : 10 s sans changer de prise.", "Charge totale (kg) et ratio charge totale / PdC"], ["T1b", "Suspension un bras assistée", "Force des doigts unilatérale (exercice principal)", "Même réglette 20 mm, demi-arqué, poulie + contrepoids. Réduis l'assistance par paliers (2 kg puis 1 kg), 3 min de repos par bras, 4 tentatives maximum par bras. Tenue validée : 10 s sans rotation marquée ni changement de prise. Charge nette = PdC + lest − assistance.", "Charge nette (kg) par bras, asymétrie (%)"], ["T2", "Suspension max trois doigts tendus", "Force en prise ouverte (pinces, plats)", "Même protocole que T1, en trois doigts tendus (drag), sur la même réglette.", "Charge totale (kg)"], ["T3", "Traction lestée 2RM", "Force de traction", "Départ bras tendus, menton au-dessus de la barre, sans kipping. Montée par paliers, 3 min de repos, 4 tentatives maximum sur la charge finale. 1RM estimé = charge totale ÷ 0,95.", "Charge totale (kg), 1RM estimé"], ["T7", "Blocage un bras à 90°", "Force de blocage", "Sur une prise bacs, coude à 90°, chronomètre jusqu'à ce que l'angle s'ouvre au-delà de 120°. Une tentative par bras, 3 min de repos.", "Durée (s) par bras"], ["T4", "Front lever", "Gainage suspendu", "Échelle : 1 = tuck, 2 = advanced tuck, 3 = une jambe, 4 = straddle, 5 = complet. Niveau max tenu ≥ 5 s avec dos et bassin à l'horizontale, puis durée max à ce niveau. Validation à la vidéo.", "Niveau + durée (s)"], ["T5", "Dragon flag", "Gainage dynamique", "Sur banc, descente de 3 s jusqu'à quelques centimètres du banc et remontée, corps gainé, sans casser aux hanches. Maximum de répétitions conformes.", "Répétitions"], ["T6", "Saut unipodal sans élan", "Explosivité des jambes", "Départ sur une jambe, genou fléchi à environ 90°, pause de 2 s, puis saut vertical maximal. Mesure via une application de saut (type My Jump) ou par marque de magnésie au mur (allonge debout soustraite). 3 essais par jambe, meilleur retenu.", "Hauteur (cm) par jambe, asymétrie (%)"], ["T8", "Liste témoin Kilter", "Performance spécifique", "Liste de 10 benchmarks à 40° choisie en semaine 0 et \u003cb>inchangée jusqu'en août\u003c/b> : 2 × 7c, 2 × 7c+, 2 × 8a, 2 × 8a+, 2 × 8b. Séance de 2 h, essais libres. Points par bloc enchaîné : 7c = 1, 7c+ = 2, 8a = 3, 8a+ = 4, 8b = 5 (score max 30).", "Score /30 + nombre d'essais par bloc enchaîné"], ["T9", "Test flash / engagement", "Engagement et lecture", "5 benchmarks jamais essayés à (max − 2 cotations), 40°, un seul essai chacun, 2 min de lecture. Un essai est « engagé » s'il est mené jusqu'à la chute ou au sommet, sans hésitation de plus de 2 s ni désescalade.", "Flashs /5 + essais engagés /5"]], "testTargets": [["T1b · Un bras assisté", "+ 6 à 10 %", "+ 12 à 18 %"], ["T1 · Suspension deux bras", "+ 5 à 8 %", "+ 10 à 15 %"], ["T2 · Trois doigts tendus", "+ 5 à 8 %", "+ 10 à 15 %"], ["T3 · Traction 2RM", "+ 4 à 6 %", "+ 6 à 10 %"], ["T7 · Blocage 90°", "+ 15 %", "+ 25 à 30 %"], ["T4 · Front lever", "+ 1 niveau", "+ 2 niveaux (ou complet)"], ["T5 · Dragon flag", "+ 30 %", "+ 60 %"], ["T6 · Saut unipodal", "+ 5 %", "+ 8 à 10 %, asymétrie ≤ 10 %"], ["T8 · Liste témoin", "≥ 18 / 30", "≥ 25 / 30, un 8b enchaîné"], ["T9 · Flash / engagement", "4 / 5 engagés", "5 / 5 engagés"]], "detail": {"B1": {"dates": "7 déc. 2026 → 3 janv. 2027 · S2-S5", "goal": "Réhabituer tendons et système nerveux à l'intensité sans surcharge, calibrer toutes les charges sur les tests de la semaine 0 et installer les routines (échauffement, journal quotidien, routine pré-essai).", "progression": [["S2", "Charge", "RPE 6-7 · volume 80 % · 1 bras 75 %"], ["S3", "Charge", "RPE 7-8 · volume 90 % · 1 bras 80 %"], ["S4", "Charge", "RPE 8 · volume 100 % · 1 bras 85 % (Noël : déplacer une séance si besoin)"], ["S5", "Deload", "Volume -40 % · tests rapides (T1, T1b, T4, T6) vendredi"]], "kpi": ["Retrouver le 8a sur la liste témoin ou en séance.", "Aucune douleur aux doigts supérieure à 2/10.", "Journal quotidien rempli au moins 90 % des jours.", "Routine pré-essai utilisée sur chaque essai au max."], "sessions": [["Lundi", "Doigts max + limite", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm · demi-arqué", "4 × 10 s / bras", "75 → 85 % T1b", "90 s entre bras", "alterné G/D, 3-4 s de marge"], ["Max hangs deux bras 20 mm (contrôle)", "1 × 10 s", "80 % T1", "3 min", "vérifie la force de fond"], ["Kilter 40° · limite", "45-60 min · ≤ 20 essais", "7c+ / 8a", "3-5 min", "routine pré-essai à chaque essai"], ["Front lever (niveau test − 1)", "4 × 6-8 s", "RIR 2", "2 min", "bassin en rétroversion"], ["Dragon flag négatif", "3 × 3", "descente 4 s", "2 min", "corps gainé, pas de cassure"], ["Hollow body", "3 × 30 s", "—", "1 min", "lombaires collées au sol"]]], ["Mardi", "Jambes, puissance, engagement", "Lourd SNC", "2 h", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Fente bulgare", "3 × 6 / jambe", "RPE 7", "2 min", "descente 2 s"], ["Step-up haut (box à hauteur de genou)", "3 × 5 / jambe", "modéré", "90 s", "seule la jambe haute pousse"], ["Saut unipodal sur box, départ bas + pause 2 s", "3 × 3 / jambe", "technique", "2 min", "réception silencieuse"], ["Kilter 40° · dynamique bonnes prises", "30-40 min", "7a / 7b+", "2-3 min", "« jambe d'abord » + non-réajustement"], ["Tractions lestées · vitesse", "4 × 4", "75-80 % 1RM", "3 min", "concentrique le plus vite possible"], ["Pallof press", "3 × 10 / côté", "modéré", "1 min", "anti-rotation"]]], ["Jeudi", "Tension + limite petites prises", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 30-35° · pieds collés", "4 blocs × 3", "7a+ / 7b+", "2 min", "un pied qui décroche = essai nul"], ["Kilter 35-40° · limite petites prises", "30-40 min · ≤ 15 essais", "7c+ / 8a", "3-5 min", "réglettes, pieds précaires"], ["Relevés de jambes suspendus (toes to bar)", "3 × 6", "PdC", "2 min", "sans balancement"], ["Ab wheel (genoux → debout)", "3 × 5", "RIR 2", "2 min", "dos neutre"], ["Compression pike assise", "3 × 10", "—", "1 min", "fléchisseurs de hanche actifs"]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "2 h", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "60-75 min", "7a+ / 7c", "libre", "précision et silence des pieds"], ["Protocole flash", "3-4 tentatives", "7c+", "4 min", "1 seul essai par bloc"], ["Chutes volontaires", "5 min", "progressif", "—", "voir programme mental"], ["Mobilité hanches", "20 min", "—", "—", "pancake, grenouille, pieds hauts"], ["Planche latérale", "3 × 30 s / côté", "—", "45 s", ""]]], ["Samedi", "Puissance-résistance + antagonistes", "Modéré", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · répétitions sous limite", "3 blocs × 3 passages", "7c", "3 min", "même bloc enchaîné 3 fois"], ["Essais projet (si état vert)", "2-3 essais", "8a", "4 min", ""], ["Dips", "3 × 8", "RIR 2", "90 s", ""], ["Pompes en déficit", "3 × 10", "RIR 2", "90 s", ""], ["Face pulls", "3 × 15", "léger", "1 min", ""], ["Rotation externe élastique", "2 × 15 / bras", "léger", "45 s", ""], ["Extenseurs des doigts (élastique)", "2 × 20", "léger", "30 s", ""]]]]}, "B2": {"dates": "4 janv. → 7 févr. 2027 · S6-S10", "goal": "Construire la force maximale : doigts (deux types de prise), gainage lourd, force des jambes et traction. Le volume de grimpe au max reste modéré pour laisser la place au travail de force.", "progression": [["S6", "Charge", "Hangs 85 % · tractions 85 % · bulgare RPE 8"], ["S7", "Charge", "Hangs 88 % · tractions 87 %"], ["S8", "Charge", "Hangs 90 % · tractions 88 %"], ["S9", "Charge", "Hangs 92 % · tractions 90 % · semaine la plus dure"], ["S10", "Deload", "Volume -40 % · tests complets vendredi et samedi"]], "kpi": ["T1b : + 3 à 5 % par rapport à la semaine 0.", "T4 : niveau supérieur tenu au moins 3 s.", "Premier 8a+ en séance ou sur la liste témoin.", "Bulgare : charge +10 % à reps égales."], "sessions": [["Lundi", "Doigts max + limite", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm · demi-arqué", "4 × 10 s / bras", "85 → 92 % T1b", "90 s entre bras", "alterné G/D, 3 s de marge"], ["Max hangs trois doigts tendus 20 mm", "2 × 10 s", "85 → 90 % T2", "3 min", "deux bras"], ["Kilter 40-45° · limite", "60-75 min · ≤ 25 essais", "8a / 8a+", "3-5 min", "2-3 projets en rotation"], ["Front lever (niveau test)", "5 × 6-8 s", "RIR 1-2", "2-3 min", ""], ["Négatifs de front lever", "3 × 3", "descente 5 s", "2 min", ""], ["Dragon flag", "4 × 4", "contrôlé", "2 min", ""]]], ["Mardi", "Jambes, puissance, engagement", "Lourd SNC", "2 h 15", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Fente bulgare lourde", "4 × 4-5 / jambe", "RPE 8", "3 min", "haltères ou barre"], ["Contraste : saut unipodal pause 2 s", "4 × 3 / jambe", "max", "après chaque série", "30-60 s après la fente"], ["Kilter 45° · dynamique bonnes prises", "30-40 min", "7b / 7c", "3 min", "jetés, deadpoints, 100 %"], ["Tractions lestées", "5 × 3", "85 → 90 % 1RM", "3 min", ""], ["Blocage un bras 90°", "3 × 5 s / bras", "max (assisté si besoin)", "2 min", ""], ["Toe-hook pulls au mur 45°", "3 × 5 / jambe", "—", "1 min", "tirer avec la pointe, hanche au mur"]]], ["Jeudi", "Tension + limite petites prises", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 30-35° · pieds collés", "4 blocs × 3", "7c / 7c+", "2-3 min", "un pied qui décroche = essai nul"], ["Kilter 40° · limite petites prises", "40 min · ≤ 15 essais", "8a", "3-5 min", ""], ["Relevés de jambes lestés", "4 × 5", "+ 2-5 kg", "2 min", "chevilles lestées"], ["Ab wheel debout", "4 × 3-5", "RIR 1-2", "2 min", "genoux si qualité perdue"], ["Compression pike assise", "3 × 12", "—", "1 min", ""]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "2 h", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "60 min", "7a+ / 7c", "libre", "précision des pieds"], ["Protocole flash", "4-6 tentatives", "7c+ / 8a", "4 min", "engagement total"], ["Chutes volontaires", "5 min", "progressif", "—", ""], ["Mobilité hanches", "20 min", "—", "—", ""], ["Gainage léger : planche latérale + hollow", "2 × 30 s chacun", "—", "45 s", ""]]], ["Samedi", "Puissance-résistance + antagonistes", "Modéré", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · répétitions sous limite", "4 blocs × 3 passages", "7c+", "3 min", ""], ["Essais projet (si état vert)", "3 essais", "8a+", "4 min", ""], ["Dips lestés légers", "4 × 6", "RIR 2", "2 min", ""], ["Pompes en déficit", "3 × 10", "RIR 2", "90 s", ""], ["Face pulls + rotation externe", "3 × 15 / 2 × 15", "léger", "1 min", ""], ["Extenseurs des doigts", "2 × 20", "léger", "30 s", ""]]]]}, "B3": {"dates": "8 févr. → 14 mars 2027 · S11-S15", "goal": "Convertir la force en puissance : intensité maximale sur les doigts avec moins de volume, introduction des suspensions à un bras, contraste lourd / explosif pour les jambes, tractions à vitesse maximale.", "progression": [["S11", "Charge", "Hangs 90 % · vague"], ["S12", "Charge", "1 bras 93 %"], ["S13", "Charge", "Hangs 91 % (semaine plus légère)"], ["S14", "Charge", "Hangs 95 % · pic du bloc"], ["S15", "Deload", "Volume -40 % · tests rapides (T1, T1b, T4, T6)"]], "kpi": ["T1b : + 5 % par rapport à la semaine 0.", "Deux 8a+ enchaînés au total.", "T6 : + 3 % au test rapide.", "Campus barres larges sans aucune douleur."], "sessions": [["Lundi", "Doigts max + limite", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm · demi-arqué", "4 × 10 s / bras", "90-95 % T1b (vague)", "90 s entre bras", "2-3 s de marge"], ["Max hangs deux bras 20 mm (contrôle)", "1 × 10 s", "92 % T1", "3 min", ""], ["Kilter 45° · limite", "60-75 min · ≤ 25 essais", "8a+", "3-5 min", ""], ["Front lever (niveau test + 1)", "4 × 5-8 s", "RIR 1", "3 min", ""], ["Front lever raises (tuck → horizontal)", "3 × 3", "contrôlé", "2 min", ""]]], ["Mardi", "Jambes, puissance, engagement", "Lourd SNC", "2 h 15", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Contraste : bulgare lourde + saut unipodal", "3 × (3 + 3) / jambe", "RPE 8-9 puis max", "3 min", "saut 30 s après la fente"], ["Seated box jump", "4 × 3", "max", "2 min", "départ assis, sans élan"], ["Kilter 45-50° · jetés depuis le pied", "40 min", "7b+ / 7c+", "3 min", "« jambe d'abord »"], ["Tractions explosives", "5 × 3", "70-75 % 1RM, vitesse max", "3 min", "stop si la vitesse chute"], ["Pallof press lourd", "3 × 8 / côté", "lourd", "90 s", ""]]], ["Jeudi", "Tension + limite petites prises", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · tension au max", "50 min · ≤ 20 essais", "8a / 8a+", "3-5 min", "pieds précaires, compression"], ["Cut & catch", "3 blocs × 3", "7b+", "2 min", "rattraper le pied en \u003c 1 s"], ["Relevés de jambes lestés", "4 × 5", "+ 5 kg", "2 min", ""], ["Ab wheel debout", "4 × 5", "RIR 1", "2 min", ""], ["Compression pike assise", "3 × 12", "—", "1 min", ""]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "2 h", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "60 min", "7b / 7c", "libre", ""], ["Protocole flash", "4 tentatives", "8a", "4 min", ""], ["Chutes volontaires", "5 min", "progressif", "—", ""], ["Mobilité hanches", "20 min", "—", "—", ""]]], ["Samedi", "Puissance-résistance + antagonistes", "Modéré", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · répétitions sous limite", "3 blocs × 3 passages", "7c+ / 8a", "3 min", ""], ["Campus barres larges (si 0 douleur)", "4-6 échelles 1-3-5", "explosif", "3 min", "arrêt au moindre signal"], ["Dips lestés", "4 × 5", "RIR 2", "2 min", ""], ["Face pulls + rotation externe", "3 × 15 / 2 × 15", "léger", "1 min", ""], ["Extenseurs des doigts", "2 × 20", "léger", "30 s", ""]]]]}, "B4": {"dates": "15 mars → 18 avr. 2027 · S16-S20", "goal": "Transférer la force acquise sur le Kilter : plus de temps au max à 45-50°, puissance de contact (campus), pliométrie réactive. Les doigts et les jambes passent en entretien pour libérer de l'énergie pour la grimpe.", "progression": [["S16", "Charge", "Intro campus 1-4-7 · limite 8a+/8b"], ["S17", "Charge", "Puissance ↑ · +1 série campus"], ["S18", "Charge", "Puissance ↑ · premiers essais 8b"], ["S19", "Charge", "Pic de puissance"], ["S20", "Deload", "Tests complets · BILAN MACRO 1 (voir chapitre pilotage)"]], "kpi": ["Liste témoin ≥ 18/30.", "Trois 8a+ enchaînés au total, premières sections de 8b.", "T1b : + 5 à 8 %, T4 : + 1 niveau, T6 : + 5 % par rapport à la semaine 0.", "Test flash : au moins 4 essais engagés sur 5."], "sessions": [["Lundi", "Doigts entretien + limite", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm (entretien)", "3 × 10 s / bras", "90 % T1b", "90 s entre bras", ""], ["Kilter 45-50° · limite", "75 min · ≤ 30 essais", "8a+ / 8b", "3-5 min", ""], ["Front lever (niveau test)", "4 × max", "max", "3 min", ""]]], ["Mardi", "Pliométrie, puissance, engagement", "Lourd SNC", "2 h 15", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Sauts unipodaux réactifs enchaînés", "4 × 4 / jambe", "max", "2 min", "contact au sol court"], ["Fente sautée", "3 × 6", "max", "2 min", ""], ["Fente bulgare (entretien)", "2 × 3 / jambe", "RPE 8", "3 min", ""], ["Kilter 45-50° · grands jetés, coordination", "45 min", "7c / 8a", "3 min", "≤ 4 essais par mouvement, 100 %"], ["Campus échelles 1-4-7 (barres moyennes)", "5-6 séries", "max", "3 min", "stop au premier signal doigts"], ["Tractions explosives", "4 × 3", "70 % 1RM", "3 min", ""]]], ["Jeudi", "Tension + limite style faible", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 45° · tension, style faible", "60 min · ≤ 20 essais", "8a+", "3-5 min", "angle ou type de prise le moins maîtrisé"], ["Dragon flag", "4 × 5", "contrôlé", "2 min", ""], ["Relevés de jambes lestés", "4 × 5", "+ 5 kg", "2 min", ""], ["Négatifs de front lever", "3 × 3", "descente 5 s", "2 min", ""]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "1 h 45", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "45-60 min", "7b / 7c", "libre", ""], ["Protocole flash", "3-4 tentatives", "8a", "4 min", ""], ["Chutes + mobilité", "25 min", "—", "—", ""]]], ["Samedi", "Projet puissance + antagonistes", "Modéré +", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Session projet (puissance)", "60 min · ≤ 20 essais", "8a+ / 8b", "4-5 min", ""], ["Kilter 40° · répétitions sous limite", "2 blocs × 3 passages", "7c+ / 8a", "3 min", ""], ["Dips + face pulls + rotation externe", "3 séries chacun", "RIR 2", "1-2 min", ""], ["Extenseurs des doigts", "2 × 20", "léger", "30 s", ""]]]]}, "B5": {"dates": "19 avr. → 23 mai 2027 · S21-S25", "goal": "Deuxième vague de force, plus intense que la première : nouveau stimulus sur les doigts (7 s plus lourd), suspensions à un bras plus chargées, force maximale des jambes et de la traction. Objectif : relever le plafond avant la phase spécifique.", "progression": [["S21", "Charge", "1 bras 7 s à 95 % du max 10 s"], ["S22", "Charge", "7 s à 97 %"], ["S23", "Charge", "7 s à 96 % (semaine plus légère)"], ["S24", "Charge", "7 s à 100 % · pic du bloc"], ["S25", "Deload", "Volume -40 % · tests rapides"]], "kpi": ["T1b : + 8 à 10 % par rapport à la semaine 0.", "Tractions 5 × 2 à 95 % sans perte de vitesse.", "Premier 8b travaillé en sections complètes.", "T4 : nouveau niveau tenu au moins 3 s."], "sessions": [["Lundi", "Doigts max + limite", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm · 7 s", "5 × 7 s / bras", "95 → 100 % T1b", "90 s entre bras", "nouveau stimulus : 7 s plus lourd"], ["Max hangs trois doigts tendus 20 mm", "2 × 10 s", "90 % T2", "3 min", "deux bras"], ["Kilter 45° · limite", "60-75 min · ≤ 25 essais", "8a+ / 8b", "3-5 min", ""], ["Front lever (niveau test + 1)", "5 × 5-8 s", "RIR 1", "3 min", ""], ["Dragon flag lesté léger", "4 × 3", "+ 1-2 kg", "2 min", ""]]], ["Mardi", "Jambes, puissance, engagement", "Lourd SNC", "2 h 15", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Fente bulgare lourde + contraste saut", "5 × (3 + 3) / jambe", "RPE 9 puis max", "3 min", ""], ["Kilter 45° · dynamique", "30 min", "7c / 8a", "3 min", ""], ["Tractions lestées", "5 × 2", "90-95 % 1RM", "3-4 min", ""], ["Blocage un bras 120° puis 90°", "3 × 5 s / bras", "max", "2 min", ""]]], ["Jeudi", "Tension + limite petites prises", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 35-40° · tension petites prises", "50 min · ≤ 20 essais", "8a+ / 8b", "3-5 min", ""], ["No-hangs (recrutement), option si état vert", "6 × 5 s / main", "effort max", "1 min", "soulevé de charge sur bloc 20 mm"], ["Relevés de jambes lestés", "4 × 5", "+ 5-7 kg", "2 min", ""], ["Ab wheel debout", "4 × 5", "RIR 1", "2 min", ""]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "2 h", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "60 min", "7b / 7c+", "libre", ""], ["Protocole flash", "4 tentatives", "8a / 8a+", "4 min", ""], ["Chutes + mobilité", "25 min", "—", "—", ""]]], ["Samedi", "Puissance-résistance + antagonistes", "Modéré", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · répétitions sous limite", "4 blocs × 3 passages", "8a", "3 min", ""], ["Dips lestés", "4 × 5", "RIR 2", "2 min", ""], ["Face pulls + rotation externe", "3 × 15 / 2 × 15", "léger", "1 min", ""], ["Extenseurs des doigts", "2 × 20", "léger", "30 s", ""]]]]}, "B6": {"dates": "24 mai → 27 juin 2027 · S26-S30", "goal": "Rendre la force spécifique au 8b : reproduire les mouvements clés des projets, puissance de contact (campus avancé), tension dans le style des projets visés. Le travail général passe en entretien.", "progression": [["S26", "Charge", "Campus 1-4-7 · choix des 2-3 projets 8b"], ["S27", "Charge", "Campus 1-5-8"], ["S28", "Charge", "Spécifique 8b"], ["S29", "Charge", "Pic spécifique"], ["S30", "Deload", "Tests complets · bilan avant la phase performance"]], "kpi": ["Liste témoin ≥ 22/30.", "Un 8b en 2-3 sections maximum.", "T1b : + 10 % par rapport à la semaine 0.", "Test flash : 5 essais engagés sur 5."], "sessions": [["Lundi", "Doigts entretien + limite 8b", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm (entretien)", "3 × 10 s / bras", "92 % T1b", "90 s entre bras", ""], ["Kilter 45-50° · limite 8b", "75 min · ≤ 30 essais", "8b", "3-5 min", "projets principaux"], ["Front lever max + raises", "3 × max + 3 × 3", "max", "3 min", ""]]], ["Mardi", "Puissance spécifique", "Lourd SNC", "2 h 15", [["Échauffement standard + mobilité hanches", "30 min", "progressif", "—", ""], ["Sauts réactifs + seated box jump", "3 × 4 + 3 × 3", "max", "2 min", ""], ["Kilter · mouvements clés des projets 8b", "45 min", "isolés à 100 %", "3 min", "reproduire les cruxs"], ["Campus 1-4-7 → 1-5-8", "6 séries", "max", "3 min", ""], ["Tractions explosives lestées", "4 × 3", "+ 5-10 kg", "3 min", ""]]], ["Jeudi", "Tension style projet", "Lourd", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40-45° · tension style projet", "60 min · ≤ 20 essais", "8a+ / 8b", "3-5 min", ""], ["Dragon flag + relevés lestés", "4 × 5 chacun", "lourd", "2 min", ""], ["Compression pike", "3 × 12", "—", "1 min", ""]]], ["Vendredi", "Volume, lecture, engagement", "Léger", "1 h 45", [["Échauffement léger", "15 min", "facile", "—", ""], ["Salle classique · autres profils", "45-60 min", "7b / 7c+", "libre", ""], ["Protocole flash", "3-4 tentatives", "8a / 8a+", "4 min", ""], ["Chutes + mobilité", "25 min", "—", "—", ""]]], ["Samedi", "Projet + puissance-résistance", "Modéré +", "2 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Session projet", "60 min · ≤ 20 essais", "8b", "4-5 min", ""], ["Kilter 40° · répétitions sous limite", "3 blocs × 3 passages", "8a", "3 min", ""], ["Antagonistes (dips, face pulls, RE, extenseurs)", "2-3 séries", "RIR 2", "1-2 min", ""]]]]}, "B7": {"dates": "28 juin → 1 août 2027 · S31-S35", "goal": "Performer : la grimpe au max devient la priorité absolue. Les annexes sont réduites de moitié pour maintenir les acquis avec le minimum de fatigue. Tout est organisé autour du projet 8b principal.", "progression": [["S31", "Charge", "Annexes -50 % · projet principal fixé"], ["S32", "Charge", "Projet 8b"], ["S33", "Charge", "Projet 8b"], ["S34", "Charge", "Projet 8b · tentatives à vue des enchaînements"], ["S35", "Deload", "Mini-deload (-30 %) · tests rapides"]], "kpi": ["Highpoint du projet principal noté chaque séance et en progression.", "Toutes les sections du projet faites isolément.", "Aucune baisse des tests rapides (± 2 %)."], "sessions": [["Lundi", "Projet 8b principal", "Lourd", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm (entretien)", "2 × 10 s / bras", "90 % T1b", "90 s entre bras", ""], ["Projet 8b principal", "75-90 min · ≤ 30 essais", "8b", "4-5 min", "highpoint noté"], ["Front lever", "3 × max", "max", "3 min", ""]]], ["Mardi", "Puissance courte", "Modéré SNC", "1 h 45", [["Échauffement standard", "25 min", "progressif", "—", ""], ["Sauts unipodaux (entretien)", "3 × 3 / jambe", "max", "2 min", ""], ["Kilter · dynamique courte", "30 min", "7c / 8a", "3 min", ""], ["Tractions explosives", "3 × 3", "70 % 1RM", "3 min", ""]]], ["Jeudi", "Projet secondaire / tension", "Lourd", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Projet secondaire ou tension style projet", "60-75 min · ≤ 20 essais", "8a+ / 8b", "4 min", ""], ["Dragon flag + relevés lestés", "3 × 5 chacun", "lourd", "2 min", ""]]], ["Vendredi", "Récupération active", "Léger", "1 h 15", [["Grimpe facile, autres profils", "45-60 min", "6c / 7b", "libre", ""], ["Flash", "2-3 tentatives", "7c+ / 8a", "4 min", ""], ["Mobilité", "20 min", "—", "—", ""]]], ["Samedi", "Projet + 4×4 courts", "Modéré +", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Projet 8b", "60 min · ≤ 20 essais", "8b", "4-5 min", ""], ["4×4 courts (seulement si le projet a > 8 mouvements)", "4 blocs × 4", "7b", "4 min entre séries", "sinon répétitions sous limite"], ["Antagonistes réduits", "2 séries", "RIR 3", "1 min", ""]]]]}, "B8": {"dates": "2 août → 29 août 2027 · S36-S39", "goal": "Fenêtre de performance : fraîcheur maximale, intensité maximale, volume minimal. Quatre séances clés par semaine, une cinquième optionnelle et très légère. Aucun nouvel exercice. Semaine 39 : tests finaux, bilan de saison et transition.", "progression": [["S36", "Perf.", "4 séances + 1 optionnelle · projet"], ["S37", "Perf.", "4 séances + 1 optionnelle · projet"], ["S38", "Perf.", "4 séances · dernières tentatives"], ["S39", "Transition", "Tests complets mardi et jeudi · bilan · grimpe plaisir"]], "kpi": ["Objectif A : 8b enchaîné.", "Tests finaux : voir objectifs de saison.", "Bilan écrit rédigé avant le 31 août."], "sessions": [["Lundi", "Projet", "Lourd", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm (S36-S37 seulement)", "2 × 10 s / bras", "90 % T1b", "90 s entre bras", ""], ["Projet 8b", "60-90 min · ≤ 25 essais", "8b", "5 min", "repos longs, fraîcheur"]]], ["Mardi", "Puissance courte", "Modéré", "1 h 30", [["Échauffement standard", "25 min", "progressif", "—", ""], ["Kilter · dynamique courte", "30 min", "7c / 8a", "3 min", ""], ["Gainage : front lever + dragon flag", "3 séries chacun", "RIR 2", "2 min", ""]]], ["Jeudi", "Projet", "Lourd", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Projet 8b", "60-90 min · ≤ 25 essais", "8b", "5 min", ""]]], ["Vendredi", "Optionnel", "Très léger", "45 min", [["Mobilité + grimpe très facile", "45 min", "≤ 7a", "—", "à sauter si fatigue"]]], ["Samedi", "Projet", "Lourd", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Projet 8b", "60-90 min · ≤ 25 essais", "8b", "5 min", ""], ["Antagonistes réduits", "2 séries", "RIR 3", "1 min", ""]]]]}}, "deload": [["Lundi", "Rappel léger", "Léger", "1 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Un bras assisté 20 mm", "2 × 10 s / bras", "80 % T1b", "90 s entre bras", "maintien du stimulus"], ["Kilter 40° · grimpe fluide", "45 min", "7b / 7c", "libre", "aucun essai au max"], ["Gainage", "2 exercices × 2 séries", "RIR 3", "2 min", ""]]], ["Mardi", "Rappel puissance", "Léger", "1 h 15", [["Échauffement standard", "25 min", "progressif", "—", ""], ["Fente bulgare + sauts", "2 × 3 chacun", "léger", "2 min", ""], ["Kilter · dynamique facile", "30 min", "7a / 7b", "2 min", ""], ["Tractions", "3 × 3", "70 %", "3 min", ""]]], ["Jeudi", "Repos ou mobilité", "Repos", "30 min", [["Mobilité complète", "30 min", "—", "—", "optionnel"]]], ["Vendredi", "TESTS · jour 1", "Test", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Tests complets : T1 → T1b → T2 → T3 → T7 → T4 → T5", "voir protocoles", "max", "3 min", ""], ["Tests rapides : T1 → T1b → T4", "voir protocoles", "max", "3 min", "semaines 5, 15, 25, 35"]]], ["Samedi", "TESTS · jour 2", "Test", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Tests complets : T6 → T8 → T9", "voir protocoles", "max", "—", ""], ["Tests rapides : T6 → T8 (8a+ et 8b seulement)", "voir protocoles", "max", "—", "semaines 5, 15, 25, 35"]]]], "week0": [["Lundi 30 nov.", "Familiarisation", "Léger", "1 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Répétition des protocoles T1 / T3 à 70-80 %", "3-4 paliers", "sous-max", "3 min", "apprendre les paliers, sans aller au max"], ["Kilter 40° · grimpe libre", "45 min", "7b / 7c+", "libre", "repérer la liste témoin"]]], ["Mardi 1er déc.", "Repos", "Repos", "—", [["Repos complet", "—", "—", "—", "les tests demandent de la fraîcheur"]]], ["Mercredi 2 déc.", "TESTS · jour 1", "Test", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["T1 → T1b → T2 → T3 → T7 → T4 → T5", "voir protocoles", "max", "3 min", ""]]], ["Jeudi 3 déc.", "TESTS · jour 2", "Test", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["T6 → T8 → T9", "voir protocoles", "max", "—", "figer la liste témoin"]]], ["Vendredi", "Repos ou mobilité", "Repos", "30 min", [["Mobilité complète", "30 min", "—", "—", "optionnel"]]], ["Samedi", "Volume léger + calcul des charges", "Léger", "1 h 45", [["Salle classique ou Kilter · grimpe plaisir", "60 min", "7a / 7c", "libre", ""], ["Mobilité", "20 min", "—", "—", ""], ["Calcul de toutes les charges du bloc 1", "15 min", "—", "—", "remplir l'annexe A"]]]], "week39": [["Lundi", "Rappel léger", "Léger", "1 h 15", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["Kilter 40° · grimpe fluide", "45 min", "7b / 7c", "libre", "aucun essai au max"]]], ["Mardi", "TESTS FINAUX · jour 1", "Test", "2 h", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["T1 → T1b → T2 → T3 → T7 → T4 → T5", "voir protocoles", "max", "3 min", ""]]], ["Jeudi", "TESTS FINAUX · jour 2", "Test", "2 h 30", [["Échauffement standard", "25-30 min", "progressif", "—", "voir chapitre 2"], ["T6 → T8 → T9", "voir protocoles", "max", "—", ""]]], ["Vendredi", "Bilan de saison", "Repos", "45 min", [["Bilan écrit de la saison", "45 min", "—", "—", "tests, pyramide, engagement, prochaine saison"]]], ["Samedi", "Grimpe plaisir", "Léger", "libre", [["Grimpe libre, extérieur si possible", "libre", "plaisir", "libre", "transition"]]]], "library": [["Doigts", [["Un bras assisté 20 mm (exercice principal)", "Force maximale des fléchisseurs, unilatérale ; transfert aux blocages sur petites prises.", "Réglette 20 mm en demi-arqué strict, une main, l'autre libre. Assistance par poulie + contrepoids (charge nette = PdC + lest − assistance). Épaule active, coude très légèrement fléchi, pas de rotation du corps. Alterné G/D avec 90 s entre les bras : chaque bras récupère 3 min. 10 s (7 s en bloc 5) avec la marge prescrite.", "Réduire l'assistance de 1 kg quand toutes les séries sont réussies avec la marge, 2 kg par semaine au maximum. Rotation du corps ou perte du demi-arqué = palier précédent."], ["Max hangs deux bras", "Contrôle de la force de fond et travail en trois doigts tendus.", "Réglette 20 mm, bras tendus mais pas passifs, prise fixe du début à la fin, 10 s avec la marge prescrite.", "+1-2 kg quand toutes les séries sont réussies avec la marge. Ne jamais réduire la marge à 0."], ["No-hangs (recrutement)", "Stimulus de force à faible fatigue globale.", "Bloc ou poignée avec réglette 20 mm, chargé, soulevé depuis le sol à une main. Effort maximal de 5 s, la charge peut à peine décoller.", "Option uniquement si état vert. Monter la charge quand la charge décolle facilement."], ["Campus", "Puissance de contact, vitesse de recrutement.", "Barres larges d'abord, puis moyennes. Échelles 1-3-5 → 1-4-7 → 1-5-8. Mouvements explosifs, réception main ouverte ou demi-arquée, jamais en arqué fermé.", "Seulement après 4 semaines de hangs sans douleur. Arrêt immédiat au moindre signal doigts. Jamais en fin de séance fatigué."]]], ["Traction & blocage", [["Tractions lestées", "Force maximale de traction.", "Départ bras tendus, menton au-dessus de la barre, sans élan. Charge prescrite en % du 1RM estimé.", "+1-2,5 kg quand toutes les séries sont faites à vitesse constante."], ["Tractions explosives", "Puissance de traction (vitesse).", "70-75 % du 1RM, phase concentrique la plus rapide possible, descente contrôlée.", "Stopper la série dès que la vitesse baisse visiblement. Ajouter de la charge, pas des répétitions."], ["Blocage un bras", "Force isométrique à angle fermé, transfert aux mouvements longs.", "Prise bacs, angle maintenu (90° ou 120°). Assistance avec l'autre main sur une sangle si besoin.", "Réduire l'assistance avant d'allonger la durée."]]], ["Gainage", [["Front lever (progressions)", "Gainage suspendu, chaîne antérieure, lien bras-bassin.", "Échelle tuck → advanced tuck → une jambe → straddle → complet. Bras tendus, omoplates abaissées, bassin en rétroversion, corps à l'horizontale.", "Passer au niveau suivant quand 5 × 8 s sont tenus proprement."], ["Négatifs / raises de front lever", "Force excentrique et dynamique en front lever.", "Négatif : depuis la barre (ou position inversée), descente de 5 s en position de front lever. Raise : de suspension à l'horizontale, bras tendus.", "Allonger la descente, puis passer au niveau de progression suivant."], ["Dragon flag", "Gainage antérieur total en levier long.", "Sur banc, mains derrière la tête tenant le banc, corps droit des épaules aux pieds. Descente lente, sans cassure aux hanches.", "Négatifs → répétitions complètes → lest léger aux chevilles."], ["Ab wheel", "Anti-extension lombaire.", "Des genoux puis debout. Dos neutre, bassin en rétroversion, aller aussi loin que la position le permet.", "Genoux → rampe inclinée → debout. Augmenter l'amplitude avant les répétitions."], ["Relevés de jambes suspendus", "Fléchisseurs de hanche et compression, clé des pieds hauts et des crochets.", "Suspendu, jambes tendues jusqu'à la barre, sans balancement, descente contrôlée.", "Poids de corps → chevilles lestées (+2 à +7 kg)."], ["Pallof press", "Anti-rotation (stabilité sur mouvements désaxés).", "Élastique ou poulie latérale, bras tendus devant la poitrine, résister à la rotation.", "Augmenter la résistance ou la durée de tenue en extension."], ["Compression pike assise", "Force active des fléchisseurs de hanche en position fermée.", "Assis jambes tendues, mains au sol à côté des genoux, soulever les deux jambes du sol.", "Augmenter la durée ou la hauteur de levée."], ["Toe-hook pulls", "Tension chaîne antérieure sur le mur.", "Sur le Kilter à 45°, crochet de pointe sur une prise, mains sur deux prises : tirer avec la pointe pour rapprocher la hanche du mur, tenir 2 s.", "Prises de main plus petites, prise de pied plus lointaine."]]], ["Jambes", [["Fente bulgare", "Force unilatérale, base de l'explosivité.", "Pied arrière sur banc, descente contrôlée de 2 s, genou avant dans l'axe, poussée dans le talon.", "Augmenter la charge quand toutes les répétitions sont propres au RPE prescrit."], ["Step-up haut", "Force de poussée depuis un pied haut (transfert direct au mur).", "Box à hauteur de genou ou plus, monter sans impulsion du pied au sol.", "Box plus haute, puis charge."], ["Saut unipodal, départ bas + pause", "Explosivité sans élan, comme au mur.", "Sur une jambe, genou à 90°, pause de 2 s, saut maximal sur une box, réception sur deux pieds silencieuse.", "Box plus haute. Ne pas augmenter le volume."], ["Seated box jump", "Puissance concentrique pure (sans cycle étirement-détente).", "Assis sur un banc, pieds au sol, sauter directement sur une box sans balancement des bras ni élan.", "Box plus haute."], ["Sauts réactifs / fente sautée", "Raideur et vitesse de contact (blocs 4 et 6).", "Contacts au sol courts, sauts enchaînés, qualité maximale.", "Augmenter la hauteur avant le nombre de contacts."]]], ["Exercices sur le Kilter", [["Pieds collés", "Tension spécifique et précision.", "Blocs 1-2 cotations sous ton max à 30-35° ; un pied qui décroche = essai nul. Chaque pose de pied est regardée jusqu'au contact.", "Monter la cotation, puis l'angle."], ["Cut & catch", "Récupérer la tension après une perte de pieds.", "Sur un mouvement donné, lâcher volontairement les pieds puis les reposer en moins d'une seconde sur la prise d'origine.", "Prises de main plus petites, prises de pied plus petites."], ["« Jambe d'abord »", "Faire partir les mouvements dynamiques depuis les jambes.", "Sur les jetés et deadpoints, la poussée de jambe démarre avant la traction ; vérifie à la vidéo.", "Mouvements plus longs, prises d'arrivée plus mauvaises."], ["Non-réajustement", "Précision de saisie et engagement.", "Sur les blocs dynamiques, la main d'arrivée ne se réajuste pas : prise telle qu'elle est saisie ou chute.", "Appliquer sur des blocs de plus en plus durs."], ["Répétitions sous limite", "Puissance répétée, capacité à refaire des mouvements durs.", "Un bloc 1-2 cotations sous ton max, enchaîné 3 fois avec 3 min de repos, puis bloc suivant.", "Bloc plus dur ou repos plus court (jamais moins de 2 min)."], ["4×4 courts", "Résistance de force pour les blocs longs.", "4 blocs de 6-10 mouvements enchaînés 4 fois, 4 min entre les séries. Seulement en bloc 7, si le projet est long.", "Blocs plus durs."]]], ["Antagonistes & mobilité", [["Dips, pompes en déficit", "Équilibre pousser / tirer, stabilité des épaules.", "Amplitude complète, contrôle.", "Lest léger."], ["Face pulls, rotation externe", "Coiffe des rotateurs, posture.", "Coudes hauts, rotation externe en fin de mouvement.", "Résistance légère, volume modéré."], ["Extenseurs des doigts", "Équilibre fléchisseurs / extenseurs, prévention des coudes.", "Élastique autour des doigts, ouverture complète.", "Élastique plus fort."], ["Mobilité de hanche", "Pieds hauts, talons, grenouille au mur.", "Pancake, grenouille, fente basse, pieds hauts au mur tenus 20 s.", "Amplitude, puis force active en fin d'amplitude."]]]], "kilterAngles": [["25-35°", "Doigts, précision des pieds, tension sur petites prises", "Jeudi (pieds collés), échauffement"], ["40°", "Angle de référence : tests, liste témoin, cotations", "Lundi, samedi, tests"], ["45-50°", "Puissance, tension en dévers, mouvements dynamiques", "Mardi, lundi (blocs 3+), projets"]], "kilterRules": ["Ne choisir que des blocs \u003cb>benchmark\u003c/b> (ou classiques avec beaucoup de répétitions) : les cotations des blocs peu répétés sont trop instables pour piloter.", "Noter chaque bloc travaillé par son nom et son angle dans le journal : la liste des blocs enchaînés est ta pyramide.", "Avoir 2 à 3 projets en rotation, de styles différents. Après 3 séances sans aucune progression (highpoint, sections), on change de projet.", "Découper les projets : sections isolées → liaisons de 2 sections → depuis le départ. Noter le highpoint à chaque séance.", "Varier les blocs sous limite toutes les 2-3 séances pour éviter de surcharger les mêmes prises et la même peau.", "Pyramide cible avant de viser une cotation : environ 3 à 5 blocs enchaînés dans la cotation juste en dessous."], "spray": ["\u003cb>Répartition : environ 70 % Kilter, 30 % spray wall.\u003c/b> Le Kilter reste le support principal : c'est là que se jouent la limite, les projets et la mesure.", "\u003cb>Lundi, samedi et tests : toujours au Kilter\u003c/b> (cotations fiables, liste témoin, benchmarks).", "\u003cb>Mardi et jeudi : spray wall possible\u003c/b> pour les exercices dynamiques, l'engagement, les « pieds collés » et la tension. Mêmes plafonds d'essais, mêmes repos, même intensité que sur le Kilter.", "\u003cb>Crée tes blocs avant la séance\u003c/b>, à partir de ta liste de faiblesses (pieds pourris, compression, poussée depuis un pied haut, jetés désaxés) : jamais au feeling sur place, sinon tu crées ce qui t'arrange.", "Note les blocs créés (photo + nom) et réutilise-les : un bloc répété permet de mesurer une progression même sans cotation."], "pyramid": [["8b", "1", "objectif août"], ["8a+", "3-5", "base nécessaire pour le 8b"], ["8a", "6-8", "à consolider en macro 1"], ["7c+", "10+", "socle"]], "mental": [["Routine pré-essai (20 s)", ["Lecture du bloc entier, visualisation de chaque mouvement avec la poussée des jambes.", "Deux respirations lentes (inspiration 4 s, expiration 6 s).", "Un mot-clé d'engagement, toujours le même (ex. « Pousse » ou « Va »).", "Départ immédiat : aucun délai après le mot-clé."]], ["Règle des 100 %", ["Tout essai commencé est mené jusqu'à la chute ou au sommet. Seule exception : une douleur.", "Sur les mouvements dynamiques : pas de réajustement, pas de « faux départ ».", "Chaque essai non engagé est noté dans le journal avec ce qui a provoqué l'hésitation."]], ["Chutes volontaires (vendredi, 5 min)", ["Semaines 1-4 : chutes depuis des prises basses, réception contrôlée, différentes positions.", "Semaines 5-12 : chutes depuis le haut du mur, en position désaxée.", "À partir de la semaine 13 : chutes en cours de mouvement dynamique (lâcher à la réception)."]], ["Exposition progressive", ["Faire une liste de 10 mouvements qui te font hésiter (jetés désaxés, rétablissements hauts, sauts avec réception sur une main…), classés du moins au plus impressionnant.", "En travailler 1 à 2 par séance du mardi, en partant du bas de la liste.", "Passer au suivant quand le mouvement est engagé 3 fois sans hésitation."]], ["Protocole flash (vendredi)", ["2 min de lecture maximum, routine pré-essai, un seul essai, engagement total.", "Noter : flash oui / non, essai engagé oui / non, moment d'hésitation s'il y en a eu."]], ["Journal d'engagement", ["Après chaque séance au max : note d'engagement de 1 à 10.", "Un moment où tu as hésité, et ce que tu feras différemment au prochain essai.", "Tendance relue à chaque bilan de bloc."]]], "readiness": [["Sommeil", "1 = moins de 6 h ou très mauvais · 5 = 8 h et plus, réparateur"], ["Fatigue générale", "1 = épuisé · 5 = pleine forme"], ["Doigts", "1 = douleur · 3 = raideur · 5 = rien à signaler"], ["Courbatures", "1 = fortes, gênantes · 5 = aucune"], ["Motivation", "1 = aucune envie · 5 = très motivé"]], "traffic": [["VERT", "Score ≥ 20 / 25 et doigts ≥ 3", "Séance prévue telle quelle.", "#2A9D8F"], ["ORANGE", "Score 15-19 ou doigts = 3 avec raideur", "Garder le premier exercice à l'intensité prévue, couper 30 % du volume du reste, supprimer les options.", "#E9A23B"], ["ROUGE", "Score ≤ 14, ou doigts ≤ 2, ou maladie", "Pas de doigts lourds : séance mobilité / gainage léger, ou repos. Deux jours rouges consécutifs = deload anticipé.", "#C8553D"]], "decision": [["Un test stagne deux blocs de suite", "Changer le stimulus (exercice, durée, type de prise) plutôt que d'ajouter du volume."], ["Les tests progressent mais pas la grimpe", "Problème de transfert : ajouter de la spécificité (plus de temps au max, mouvements de projet), réduire le travail général."], ["La grimpe progresse mais pas les tests", "Normal en phase spécifique. En phase de force, vérifier le respect des charges et la récupération."], ["Perf du premier exercice en baisse de plus de 5 % sur 2 séances", "Fatigue accumulée : passer la semaine en orange ou avancer le deload."], ["Douleur doigts ≥ 3/10 deux séances de suite", "Supprimer campus et hangs ≥ 90 % pendant 1 semaine, bilan clinique si ça persiste."], ["Une faiblesse atteint sa cible de saison", "La passer en entretien (1 séance / semaine, volume minimal) et donner sa place à la faiblesse suivante."], ["Charge hebdomadaire en hausse de plus de 15 %", "Hors retour de deload : réduire le volume de la semaine suivante."], ["Engagement ≤ 5/10 sur 3 séances", "Ajouter une séance d'exposition progressive au vendredi, réduire la difficulté des projets d'une cotation pendant 1 semaine."]], "review": ["Les tests ont-ils progressé ? Lesquels, de combien ?", "La performance sur le Kilter a-t-elle progressé (liste témoin, blocs enchaînés, highpoints) ?", "Sur quels mouvements est-ce que j'échoue le plus ? Le facteur limitant est-il toujours le même ?", "Ai-je suivi le plan ? (pourcentage de séances réalisées comme prévu)", "Quels signaux de fatigue ou de douleur sont apparus ?", "Quel est le score d'engagement moyen, et sa tendance ?", "Décision : continuer tel quel / changer une variable / modifier l'ordre des priorités. Une seule décision principale."], "macroReview": ["Refaire le classement des faiblesses à partir des tests complets de la semaine 20.", "Filmer 3 séances de projet et les faire analyser (coach ou grimpeur plus fort) : placement, lecture, engagement.", "Vérifier la pyramide Kilter : au moins 3 × 8a+ avant de viser le 8b en macro 2.", "Ajuster les blocs 5 et 6 : si les doigts ont moins progressé que le reste, ajouter une 2e séance de hangs en bloc 5 ; si le gainage est encore loin de la cible, le garder lourd 2 fois par semaine jusqu'au bloc 6."], "recovery": [["Sommeil", "8 à 9 h par nuit, horaires réguliers. Sieste de 20 min possible les jours lourds. Le sommeil de la nuit avant chaque test est noté."], ["Apport énergétique", "Pas de restriction pendant les blocs de force (2 et 5) : une sous-alimentation freine directement les gains de force et la récupération des tendons."], ["Protéines", "Environ 1,6 à 2 g/kg/jour, réparties en 4 prises, dont une dans les 2 h après la séance."], ["Glucides", "Autour des séances lourdes (avant et après) pour maintenir la qualité des essais au max."], ["Créatine", "3-5 g par jour en continu (supplément le mieux documenté pour la force et la puissance)."], ["Collagène + vitamine C", "15 g environ 45-60 min avant les séances doigts : intérêt possible pour les tendons, preuves encore modestes."], ["Hydratation & peau", "Hydratation régulière ; ponçage léger des callosités, crème réparatrice le soir, pas de séance de limite avec une peau ouverte."]], "prevention": [["Doigts (poulies)", "Échauffement doigts complet à chaque séance. Signaux d'arrêt immédiat : claquement, douleur localisée à la base d'un doigt, douleur à la fermeture de la main. Pas de campus ni d'arqué fermé en fin de séance."], ["Échelle de douleur", "0-2 : on continue. 3-4 : on adapte (charge, prise, volume). ≥ 5 : on arrête l'exercice et on fait un bilan."], ["Épaules", "Antagonistes et rotation externe chaque samedi, scapular pulls à chaque échauffement. Attention aux blocages profonds et aux mouvements en compression épaule haute."], ["Coudes", "Extenseurs des doigts 2 fois par semaine. Douleur au coude = réduire tractions lestées et campus en priorité."], ["Genoux & hanches", "Montée progressive de la pliométrie, réceptions silencieuses. Talons et pieds hauts : mobilité régulière plutôt que forcer en séance."]], "planB": [["Séance raccourcie (60 min)", "Échauffement de 20 min + le premier exercice principal de la séance, sans les annexes. Le premier exercice est toujours le plus important."], ["Semaine dégradée (travail, déplacement)", "Garder lundi et jeudi, transformer le reste en mobilité / gainage. Ne pas rattraper les séances manquées."], ["Maladie", "Pas d'entraînement avec de la fièvre. Reprise sur 3 séances : 50 % → 75 % → 100 % du volume, intensité plafonnée à 85 % sur la première."], ["Sans Kilter (voyage)", "Poutre portable : hangs du bloc en cours. Salle de bloc : limite sur le mur le plus raide, en appliquant les mêmes plafonds d'essais."], ["Douleur doigt", "Hangs à 60-70 % sans douleur, prise ouverte, et travail jambes / gainage complet. Bilan clinique si ça persiste plus de 7 jours."]], "fingerPct": {"2": 75, "3": 80, "4": 85, "6": 85, "7": 88, "8": 90, "9": 92, "11": 90, "12": 93, "13": 91, "14": 95, "21": 95, "22": 97, "23": 96, "24": 100}};</script>
+<script>
+{
+const D=DATA;
+const DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const WEEKDAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseISO=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtD=d=>d.getDate()+' '+MOIS[d.getMonth()];
+const r05=x=>Math.round(x*2)/2;
+const fmtN=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isNaN(x)?null:x};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60);return m?m+':'+pad(s%60):String(s)};
+const CHARGE_COL={"Lourd":"#C8553D","Lourd SNC":"#9B2226","Modéré":"#E9A23B","Modéré +":"#E76F51","Modéré SNC":"#E76F51","Léger":"#2A9D8F","Très léger":"#2A9D8F","Test":"#457B9D","Repos":"#6B7280"};
+const TYPE_LABEL={T:'Tests',C:'Charge',D:'Deload',P:'Performance',X:'Transition'};
+
+/* ---------------- état ---------------- */
+const DEF={settings:{start:D.start,bw:'',sound:true,vib:true,prep:10,override:0,lastBackup:''},tests:{},reviews:{},checks:{},journal:{},ready:{},sessionStart:{},drafts:{},plan:{},climbs:{},pains:{},injury:{}};
+let S=JSON.parse(JSON.stringify(DEF));
+const LS='objectif8b.v1';
+try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S={...S,...o,settings:{...S.settings,...(o.settings||{})}}}}catch(e){}
+let cloud=null;
+const queue={};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function writeDoc(ref,fn){const k=ref.path;const prev=queue[k]||Promise.resolve();queue[k]=prev.then(fn).catch(e=>{console.warn(e);if(e&&e.code==='quota_exceeded')toast('Stockage plein : exporte tes données (Réglages).')});return queue[k]}
+let profTimer=null;
+function saveProfile(){saveLocal();if(!cloud)return;clearTimeout(profTimer);profTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify({settings:S.settings,tests:S.tests,reviews:S.reviews,checks:S.checks,sessionStart:S.sessionStart,drafts:S.drafts,plan:S.plan,climbs:S.climbs,pains:S.pains,injury:S.injury,v:3}));writeDoc(cloud.profile,()=>cloud.profile.set(body))},700)}
+function saveJournal(id){saveLocal();if(!cloud)return;const ref=cloud.jcol.doc(id);const e=S.journal[id];writeDoc(ref,()=>e?ref.set(JSON.parse(JSON.stringify(e))):ref.delete())}
+function saveReady(date){saveLocal();if(!cloud)return;const ref=cloud.rcol.doc(date);const e=S.ready[date];writeDoc(ref,()=>ref.set(JSON.parse(JSON.stringify(e))))}
+function pruneChecks(){const lim=iso(addDays(today(),-21));for(const k of Object.keys(S.checks))if(k<lim)delete S.checks[k];for(const k of Object.keys(S.sessionStart))if(k<lim)delete S.sessionStart[k]}
+async function initCloud(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const timeout=new Promise(r=>setTimeout(()=>r([null,null]),10000));
+    const [db,user]=await Promise.race([Promise.all([window.claude.use('db'),window.claude.use('user')]),timeout]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const profile=db.doc('data/users/'+uid+'/profile');
+    const jcol=profile.collection('journal'),rcol=profile.collection('readiness');
+    const [p,j,r]=await Promise.all([profile.get(),jcol.get(),rcol.get()]);
+    cloud={profile,jcol,rcol};
+    if(p.exists){const o=JSON.parse(JSON.stringify(p.data()));S.settings={...DEF.settings,...(o.settings||{})};for(const k of ['tests','reviews','checks','sessionStart','drafts','plan','climbs','pains','injury'])S[k]=o[k]||{}}
+    else if(Object.keys(S.tests).length||Object.keys(S.journal).length||Object.keys(S.ready).length)saveProfile();
+    if(!j.empty){S.journal={};j.docs.forEach(d=>{S.journal[d.id]=JSON.parse(JSON.stringify(d.data()))})}else Object.keys(S.journal).forEach(saveJournal);
+    if(!r.empty){S.ready={};r.docs.forEach(d=>{S.ready[d.id]=JSON.parse(JSON.stringify(d.data()))})}else Object.keys(S.ready).forEach(saveReady);
+    saveLocal();$('#sync').textContent='Synchronisé';render();
+  }catch(e){console.warn(e);cloud=null}
+}
+
+/* ---------------- calendrier ---------------- */
+const startDate=()=>parseISO(S.settings.start||D.start);
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const weekOfDate=d=>Math.floor(Math.round((d-startDate())/864e5)/7)+1;
+const curWeek=()=>S.settings.override?+S.settings.override:Math.min(39,Math.max(1,weekOfDate(today())));
+const weekStart=w=>addDays(startDate(),(w-1)*7);
+const blockOf=w=>D.blocks.find(b=>b.weeks.includes(w));
+const wtype=w=>D.weekType[w];
+const isFull=w=>D.testsFull.includes(w),isQuick=w=>D.testsQuick.includes(w);
+function weekSessions(w){if(w===1)return D.week0;if(w===39)return D.week39;if(wtype(w)==='D')return D.deload;return D.detail[blockOf(w).id].sessions}
+const sessionFor=(w,day)=>weekSessions(w).find(s=>s[0].startsWith(day))||null;
+function rowsFor(w,s){return s[4].filter(r=>!(r[0].startsWith('Tests complets')&&!isFull(w))&&!(r[0].startsWith('Tests rapides')&&!isQuick(w)))}
+function testDays(w){const s=weekStart(w);if(w===1)return[addDays(s,2),addDays(s,3)];if(w===39)return[addDays(s,1),addDays(s,3)];return[addDays(s,4),addDays(s,5)]}
+const TEST_WEEKS=[...D.testsFull,...D.testsQuick].sort((a,b)=>a-b);
+
+/* ---------------- parsing des lignes ---------------- */
+function parseRest(t){t=t||'';if(/enchaîn|après chaque/.test(t))return 30;let m=t.match(/(\d+)(?:\s*-\s*(\d+))?\s*min/);if(m)return +m[1]*60;m=t.match(/(\d+)\s*s\b/);if(m)return +m[1];return 0}
+function timerSpec(r){
+  const name=r[0],vol=r[1],rest=r[3];const R=parseRest(rest);
+  let m=vol.match(/(\d+)\s*×\s*(\d+)(?:\s*-\s*(\d+))?\s*s\b(?:\s*\/\s*(bras|côté|main|jambe))?/);
+  if(m){const alt=!!m[4];const restAlt=/entre bras/.test(rest)?R:(alt?Math.max(20,Math.round(R/2)):R);
+    return{kind:'hang',name,reps:+m[1],work:+(m[3]||m[2]),restRep:R||120,alt,restAlt,altLabel:m[4]||'bras',sets:1,restSet:0}}
+  m=vol.match(/≤\s*(\d+)\s*essais/)||vol.match(/(\d+)(?:\s*-\s*(\d+))?\s*(?:essais|tentatives)/);
+  if(m)return{kind:'counter',name,cap:+(m[2]||m[1]),rest:R||180,label:'Essai'};
+  m=vol.match(/(\d+)\s*blocs?\s*×\s*(\d+)/);
+  if(m)return{kind:'counter',name,cap:+m[1]*+m[2],rest:R||180,label:'Passage'};
+  m=vol.match(/(\d+)(?:\s*-\s*(\d+))?\s*(?:séries|échelles)/);
+  if(m)return{kind:'counter',name,cap:+(m[2]||m[1]),rest:R||120,label:'Série'};
+  m=vol.match(/(\d+)(?:\s*-\s*(\d+))?\s*×/);
+  if(m)return{kind:'counter',name,cap:+(m[2]||m[1]),rest:R||90,label:'Série'};
+  m=vol.match(/(\d+)(?:\s*-\s*(\d+))?\s*min/);
+  if(m)return{kind:'duration',name,min:+(m[2]||m[1])};
+  return null;
+}
+function latestTest(f){let v=null;Object.keys(S.tests).sort((a,b)=>+a.slice(1)-+b.slice(1)).forEach(k=>{const x=num(S.tests[k][f]);if(x!=null)v=x});return v}
+const bw=()=>num(S.settings.bw)??latestTest('bw');
+function pctFor(inten,w){
+  const i=inten.indexOf('%');if(i<0)return null;
+  const nums=(inten.slice(0,i).match(/\d+/g)||[]).map(Number);if(!nums.length)return null;
+  const lo=nums[0],hi=nums[nums.length-1];if(lo===hi)return lo;
+  const fp=D.fingerPct[w];if(fp&&fp>=Math.min(lo,hi)&&fp<=Math.max(lo,hi))return fp;
+  const cw=blockOf(w).weeks.filter(x=>['C','P'].includes(wtype(x)));const k=cw.indexOf(w);
+  if(k<0||cw.length<2)return lo;return Math.round(lo+(hi-lo)*k/(cw.length-1));
+}
+function loadLine(r,w){
+  const inten=r[2];const p=pctFor(inten,w);if(p==null)return null;
+  let ref=null;if(/T1b/.test(inten))ref='T1b';else if(/T2/.test(inten))ref='T2';else if(/T1\b/.test(inten))ref='T1';else if(/1RM/.test(inten))ref='1RM';else return null;
+  const B=bw();if(!B)return p+' % · renseigne ton poids de corps (Tests)';
+  if(ref==='T1b'){const L=latestTest('T1bL'),R=latestTest('T1bR');if(L==null&&R==null)return p+' % de T1b · fais le test T1b pour calculer';
+    const f=m=>{if(m==null)return'—';const t=m*p/100,d=B-t;return d>=0?'assist. '+fmtN(r05(d))+' kg':'lest +'+fmtN(r05(-d))+' kg'};
+    return p+' % · G : '+f(L)+' · D : '+f(R)}
+  const T3=latestTest('T3');const max=ref==='1RM'?(T3!=null?T3/0.95:null):latestTest(ref);
+  if(max==null)return p+' % · fais le test '+(ref==='1RM'?'T3':ref)+' pour calculer';
+  const t=max*p/100,d=t-B;return p+' % · '+(d>=0?'lest +'+fmtN(r05(d)):'assist. '+fmtN(r05(-d)))+' kg (total '+fmtN(r05(t))+' kg)';
+}
+
+/* ---------------- forme du jour ---------------- */
+const RK=['sleep','fatigue','fingers','soreness','motivation'];
+function feu(e){if(!e)return null;const sc=RK.reduce((a,k)=>a+(+e[k]||0),0);if(sc<=14||(+e.fingers)<=2)return'ROUGE';if(sc>=20&&(+e.fingers)>=3)return'VERT';return'ORANGE'}
+const feuData=n=>D.traffic.find(t=>t[0]===n);
+
+/* ---------------- journal & charge ---------------- */
+const journalSorted=()=>Object.values(S.journal).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+const weekLoad=w=>Object.values(S.journal).filter(e=>+e.w===w).reduce((a,e)=>a+(+e.load||0),0);
+function alerts(){
+  const A=[];const d0=iso(today()),d1=iso(addDays(today(),-1));
+  if(feu(S.ready[d0])==='ROUGE'&&feu(S.ready[d1])==='ROUGE')A.push(['r','Deux jours rouges de suite : avance le deload.']);
+  const J=journalSorted();
+  if(J.length>=3&&J.slice(0,3).every(e=>num(e.engag)!=null&&num(e.engag)<=5))A.push(['o','Engagement ≤ 5/10 sur 3 séances : ajoute de l’exposition progressive vendredi et baisse les projets d’une cotation pendant 1 semaine.']);
+  if(J.length>=2&&J.slice(0,2).every(e=>num(e.pain)>=3))A.push(['r','Douleur ≥ 3/10 deux séances de suite : pas de campus ni de suspensions ≥ 90 % pendant 1 semaine, bilan si ça persiste.']);
+  const w=curWeek(),L=weekLoad(w),Lp=weekLoad(w-1);
+  if(Lp>0&&L>Lp*1.15&&wtype(w-1)!=='D')A.push(['o','Charge de la semaine +'+Math.round((L/Lp-1)*100)+' % par rapport à la précédente : réduis le volume la semaine prochaine.']);
+  return A.concat(painAlerts());
+}
+
+/* ---------------- UI helpers ---------------- */
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function openModal(html,mount){const ob=$('#mbody');const nb=ob.cloneNode(false);ob.replaceWith(nb);nb.innerHTML=html;$('#modal').hidden=false;$('#modal .sheet').scrollTop=0;mount&&mount($('#mbody'))}
+function closeModal(){$('#modal').hidden=true;$('#mbody').innerHTML=''}
+$('#mclose').addEventListener('click',closeModal);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+const segHTML=(name,vals,cur,labels)=>`<div class="seg" data-seg="${name}">${vals.map((v,i)=>`<button type="button" data-val="${v}" class="${String(cur)===String(v)?'on':''}">${labels?labels[i]:v}</button>`).join('')}</div>`;
+function bindSegs(root,onChange){$$('[data-seg]',root).forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.classList.toggle('on',x===b));onChange&&onChange(s.dataset.seg,b.dataset.val)}))}
+const segVal=(root,name)=>{const b=$(`[data-seg="${name}"] button.on`,root);return b?b.dataset.val:''};
+
+/* ---------------- planning adaptable ---------------- */
+const isRestS=s=>s[2]==='Repos';
+const PRIO={'Test':5,'Lourd':4,'Lourd SNC':3,'Modéré +':2,'Modéré SNC':2,'Modéré':2,'Léger':1,'Très léger':0};
+const HEAVY=c=>['Lourd','Lourd SNC','Test'].includes(c);
+const isJ1=s=>/jour 1/.test(s[1]);
+function baseItems(w){return weekSessions(w).map(s=>({s,orig:WEEKDAYS.find(d=>s[0].startsWith(d))})).filter(x=>x.orig&&!isRestS(x.s))}
+function plannedWeek(w){const p=S.plan[w]||{};const a=p.assign||{};const out={};const skipped=[];baseItems(w).forEach(x=>{const t=a[x.orig]??x.orig;if(t==='skip'){skipped.push(x);return}(out[t]=out[t]||[]).push(x)});return{out,skipped,off:p.off||[]}}
+function combos(arr,k){const r=[];const rec=(st,acc)=>{if(acc.length===k){r.push(acc.slice());return}for(let i=st;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return r}
+function planCost(items,days){
+  let cost=0;const ch={};
+  items.forEach((x,j)=>{const d=days[j]-WEEKDAYS.indexOf(x.orig);cost+=Math.abs(d)+(d<0?.5:0);ch[days[j]]=x.s});
+  for(let i=0;i<6;i++){const a=ch[i],b=ch[i+1];if(a&&b&&HEAVY(a[2])&&HEAVY(b[2])&&!(a[2]==='Test'&&b[2]==='Test'))cost+=2.5}
+  items.forEach((x,j)=>{if(isJ1(x.s)&&ch[days[j]-1])cost+=1});
+  let run=0;for(let i=0;i<7;i++){if(ch[i]){run++;if(run>3)cost+=1}else run=0}
+  return cost;
+}
+function autoPlan(w,off){
+  let items=baseItems(w).sort((a,b)=>WEEKDAYS.indexOf(a.orig)-WEEKDAYS.indexOf(b.orig));
+  const avail=[0,1,2,3,4,5,6].filter(i=>!off.includes(WEEKDAYS[i]));
+  const assign={};
+  while(items.length>avail.length){let k=0;items.forEach((x,i)=>{if((PRIO[x.s[2]]??1)<=(PRIO[items[k].s[2]]??1))k=i});assign[items[k].orig]='skip';items.splice(k,1)}
+  let best=null;combos(avail,items.length).forEach(c=>{const co=planCost(items,c);if(!best||co<best.co)best={co,c}});
+  if(best)items.forEach((x,j)=>{assign[x.orig]=WEEKDAYS[best.c[j]]});
+  return assign;
+}
+function planWarnings(w,assign,off){
+  const W=[];const ch={};
+  baseItems(w).forEach(x=>{const t=assign[x.orig]??x.orig;if(t==='skip'){W.push(['o',`${x.orig} (${x.s[1]}) n'est pas faite cette semaine : ne la rattrape pas.`]);return}const i=WEEKDAYS.indexOf(t);if(ch[i])W.push(['r',`Deux séances le ${t} : déplace-en une.`]);ch[i]=x.s;if(off.includes(t))W.push(['r',`${x.s[1]} est placée le ${t}, jour où tu n'es pas dispo.`])});
+  for(let i=0;i<6;i++){const a=ch[i],b=ch[i+1];if(a&&b&&HEAVY(a[2])&&HEAVY(b[2])&&!(a[2]==='Test'&&b[2]==='Test'))W.push(['o',`${WEEKDAYS[i]} et ${WEEKDAYS[i+1]} sont deux jours lourds d'affilée : garde la qualité du premier exercice, réduis le volume du second jour.`])}
+  for(const i in ch)if(isJ1(ch[i])&&ch[i-1])W.push(['o','Les tests du jour 1 suivent une séance : idéalement, place un jour de repos avant.']);
+  let run=0;for(let i=0;i<7;i++){if(ch[i]){run++;if(run===4)W.push(['o','4 jours d’entraînement d’affilée : surveille ta forme du matin.'])}else run=0}
+  return W;
+}
+function openPlanner(w){
+  const items=baseItems(w);
+  const p=JSON.parse(JSON.stringify(S.plan[w]||{}));p.off=p.off||[];p.assign=p.assign||{};
+  const draw=m=>{
+    const W=planWarnings(w,p.assign,p.off);
+    $('#plbody',m).innerHTML=`<h3>Jours où tu n'es pas dispo</h3><div class="chips">${WEEKDAYS.map(d=>`<button class="chip ${p.off.includes(d)?'on':''}" data-off="${d}">${d.slice(0,3)}<small>${fmtD(dayDate(w,d)).split(' ')[0]}</small></button>`).join('')}</div>
+     <p class="small mut">Quand tu marques un jour, les séances sont réorganisées automatiquement : ordre conservé, pas deux jours lourds d'affilée si possible, et la séance la moins prioritaire saute si la semaine est trop courte.</p>
+     <h3>Placement des séances</h3>${items.map(x=>{const t=p.assign[x.orig]??x.orig;return`<div class="field"><label for="pl_${x.orig}">${esc(x.orig)} · ${esc(x.s[1])} <span class="mut" style="font-weight:400">(${esc(x.s[2])})</span></label><select id="pl_${x.orig}" data-pl="${x.orig}">${WEEKDAYS.map(d=>`<option value="${d}" ${t===d?'selected':''}>${d} ${fmtD(dayDate(w,d))}${p.off.includes(d)?' · indispo':''}</option>`).join('')}<option value="skip" ${t==='skip'?'selected':''}>Ne pas faire cette semaine</option></select></div>`}).join('')}
+     ${W.length?W.map(a=>`<div class="alert ${a[0]==='r'?'r':''}">${esc(a[1])}</div>`).join(''):'<div class="alert" style="border-left-color:var(--rest)">Semaine cohérente.</div>'}`;
+  };
+  openModal(`<h2 style="margin-top:0">Adapter la semaine ${w}</h2><div id="plbody"></div>
+   <div class="grid2" style="margin-top:14px"><button class="btn" id="plreset">Planning d'origine</button><button class="btn pri" id="plsave">Enregistrer</button></div>`,m=>{
+    draw(m);
+    m.addEventListener('click',e=>{const c=e.target.closest('[data-off]');if(!c)return;const d=c.dataset.off;const k=p.off.indexOf(d);k<0?p.off.push(d):p.off.splice(k,1);p.assign=autoPlan(w,p.off);draw(m)});
+    m.addEventListener('change',e=>{const s=e.target.closest('[data-pl]');if(!s)return;p.assign[s.dataset.pl]=s.value;draw(m)});
+    $('#plreset',m).onclick=()=>{delete S.plan[w];saveProfile();closeModal();toast('Planning d’origine rétabli');render()};
+    $('#plsave',m).onclick=()=>{const clean={};items.forEach(x=>{const t=p.assign[x.orig];if(t&&t!==x.orig)clean[x.orig]=t});if(!p.off.length&&!Object.keys(clean).length)delete S.plan[w];else S.plan[w]={off:p.off,assign:clean};saveProfile();closeModal();toast('Semaine '+w+' adaptée');render()};
+  });
+}
+
+/* ---------------- sauvegarde ---------------- */
+const BK_KEYS=['settings','tests','reviews','journal','ready','plan','climbs','pains','injury'];
+const backupText=()=>JSON.stringify(Object.fromEntries(BK_KEYS.map(k=>[k,S[k]])));
+function markBackup(){S.settings.lastBackup=iso(today());saveProfile()}
+function downloadBackup(){try{const b=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='objectif8b-sauvegarde-'+iso(today())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);markBackup();toast('Sauvegarde téléchargée')}catch(e){toast('Téléchargement impossible ici : utilise « Copier »')}}
+function applyImport(txt){try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.settings)throw 0;S.settings={...DEF.settings,...o.settings};for(const k of BK_KEYS.slice(1))S[k]=o[k]||{};saveProfile();Object.keys(S.journal).forEach(saveJournal);Object.keys(S.ready).forEach(saveReady);closeModal();toast('Données importées');render()}catch(e){toast('Sauvegarde invalide')}}
+function needsBackup(){
+  const has=Object.keys(S.journal).length||Object.keys(S.tests).length||Object.keys(S.climbs).length;if(!has)return false;
+  const lb=S.settings.lastBackup;const cw=curWeek();
+  if(!lb)return true;
+  if((today()-parseISO(lb))/864e5>=28)return true;
+  if(wtype(cw)==='D'&&today()>=testDays(cw)[1]&&lb<iso(weekStart(cw)))return true;
+  return false;
+}
+
+/* ---------------- vue : aujourd'hui ---------------- */
+let VW=null,VD=null;
+function dayDate(w,day){return addDays(weekStart(w),WEEKDAYS.indexOf(day))}
+function sessCard(w,day,dk,x,isToday){
+  const s=x.s;const rows=rowsFor(w,s);const ck=dk+'|'+x.orig;const checks=S.checks[ck]||[];const st=S.sessionStart[dk];
+  return`<div class="card"><div class="sesshead"><div><div class="d">${esc(day.toUpperCase())}</div><div style="font-weight:600;margin-top:4px">${esc(s[1])}</div><div class="small mut">${fmtD(dayDate(w,day))} · ${esc(s[3])}${x.orig!==day?` · <b style="color:var(--acc)">déplacée du ${esc(x.orig.toLowerCase())}</b>`:''}</div></div><span class="tag" style="background:${CHARGE_COL[s[2]]||'#6B7280'}">${esc(s[2].toUpperCase())}</span></div>
+  ${isToday?`<div class="row2" style="margin:12px 0 4px">${st?`<span class="badge acc" id="elapsed">En cours · ${Math.round((Date.now()-st)/60000)} min</span>`:`<button class="btn pri" data-act="start">Démarrer la séance</button>`}<span class="badge">${checks.length}/${rows.length} exercices</span></div>`:''}
+  <div style="margin-top:6px">${rows.map((r,i)=>{const sp=timerSpec(r);const inj=injRowNote(r,w,dayDate(w,day));let ll=inj&&inj.noload?null:loadLine(r,w);if(ll&&inj&&inj.side)ll=injSide()==='G'?ll.replace(/G : [^·]*· /,''):ll.replace(/ · D : .*$/,'');return`<div class="ex ${checks.includes(i)?'done':''}" ${inj&&inj.drop?'style="opacity:.55"':''}><button class="chk" data-act="chk" data-o="${x.orig}" data-i="${i}" aria-label="Marquer fait"></button><div><div class="exn">${esc(r[0])}</div><div class="exm"><span><b>${esc(r[1])}</b></span><span>${esc(r[2])}</span>${r[3]&&r[3]!=='—'?`<span>repos ${esc(r[3])}</span>`:''}</div>${ll?`<div class="exl">${esc(ll)}</div>`:''}${inj?`<div class="small" style="margin-top:5px;color:var(--prep);font-weight:600">${esc(inj.note)}</div>`:''}${r[4]?`<div class="exnote">${esc(r[4])}</div>`:''}</div>${sp?`<button class="go" data-act="timer" data-o="${x.orig}" data-i="${i}" aria-label="Chrono"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`:'<span></span>'}</div>`}).join('')}</div>
+  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="addclimb">+ Bloc au carnet</button><button class="btn pri" data-act="finish" data-o="${x.orig}">Terminer et noter</button></div></div>`;
+}
+function renderToday(){
+  const td=today();const before=td<startDate();
+  const w=VW||curWeek();const day=VD||(before?'Lundi':DAYS[td.getDay()]);
+  const b=blockOf(w);const t=wtype(w);const ws=weekStart(w);const dd=dayDate(w,day);const dk=iso(dd);
+  const isToday=dk===iso(td);const P=plannedWeek(w);const list=P.out[day]||[];
+  const segs=D.blocks.map(x=>`<i style="width:${x.weeks.length/39*100}%;background:${x.color}"></i>`).join('');
+  const nextT=TEST_WEEKS.find(x=>x>=w);
+  let h='';
+  if(before){const n=Math.round((startDate()-td)/864e5);h+=`<div class="alert"><span>Le programme démarre le <b>lundi ${fmtD(startDate())}</b>, dans ${n} jour${n>1?'s':''}. En attendant, voici la semaine 0.</span></div>`}
+  if(VW&&VW!==curWeek())h+=`<div class="alert"><span>Aperçu de la semaine ${w}. <button class="btn ghost" data-act="back" style="min-height:34px;padding:4px 10px">Revenir à aujourd'hui</button></span></div>`;
+  h+=`<section class="hero" style="background:${b.color}">
+    <div class="wk">S${w}</div>
+    <div class="k">${esc(b.macro)} · ${TYPE_LABEL[t]}</div>
+    <h1>${esc(b.name.split('—')[1]||b.name)}</h1>
+    <div class="meta">Semaine ${w}/39 · ${fmtD(ws)} → ${fmtD(addDays(ws,6))}${/\d/.test(D.kilter[w])?' · Kilter '+esc(D.kilter[w]):''}</div>
+    <div class="meta" style="margin-top:2px">${esc(D.weekNotes[w]||'')}</div>
+    <div class="season">${segs}</div>
+    <div class="season-m"><b style="left:calc(${(w-.5)/39*100}% - 1px)"></b></div>
+    ${nextT?`<div class="meta">Prochains tests : S${nextT} (${isFull(nextT)?'complets':'rapides'}), ${testDays(nextT).map(fmtD).join(' et ')}</div>`:''}
+  </section>`;
+  h+=`<div class="row2" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-act="pw" ${w<=1?'disabled':''} aria-label="Semaine précédente">‹ S${Math.max(1,w-1)}</button><b>Semaine ${w}</b><button class="btn ghost" data-act="nw" ${w>=39?'disabled':''} aria-label="Semaine suivante">S${Math.min(39,w+1)} ›</button></div>`;
+  h+=`<div class="chips" style="margin-top:6px">${WEEKDAYS.map(d=>{const n=(P.out[d]||[]).length;const dt=dayDate(w,d);const off=P.off.includes(d);return`<button class="chip ${d===day?'on':''} ${iso(dt)===iso(td)?'today':''}" data-day="${d}">${d.slice(0,3)}<small>${off?'indispo':(n?dt.getDate():'repos')}</small></button>`}).join('')}</div>`;
+  h+=`<button class="btn block" data-act="plan" style="margin-top:4px">${S.plan[w]?'Semaine adaptée · modifier':'Pas dispo un jour ? Adapter la semaine'}</button>`;
+  if(isToday){const e=S.ready[dk];const f=feu(e);
+    if(f){const fd=feuData(f);h+=`<div class="feu" style="background:${fd[3]};margin-top:12px"><b>${f}</b><span style="font-size:14px">${esc(fd[2])}</span><button class="btn ghost" data-act="ready" style="margin-left:auto;color:#fff;border-color:rgba(255,255,255,.5);min-height:36px;padding:4px 10px">Modifier</button></div>`}
+    else h+=`<div class="card"><div class="row2" style="justify-content:space-between"><div><b>Forme du jour</b><div class="small mut">30 secondes avant de grimper : décide si la séance se fait telle quelle.</div></div><button class="btn pri" data-act="ready">Remplir</button></div></div>`;
+  }
+  if(!VW&&needsBackup())h+=`<div class="alert"><span style="flex:1">Pense à sauvegarder tes données${S.settings.lastBackup?' (dernière sauvegarde le '+fmtD(parseISO(S.settings.lastBackup))+')':''}.</span><button class="btn" data-act="backup" style="min-height:36px;padding:4px 10px">Sauvegarder</button></div>`;
+  h+=injuryCardHTML(dd);
+  if(!list.length){
+    const off=P.off.includes(day);
+    h+=`<div class="card"><div class="sesshead"><div><div class="d">${day.toUpperCase()}</div><div class="mut">${fmtD(dd)}</div></div><span class="tag" style="background:#6B7280">${off?'INDISPO':'REPOS'}</span></div><p>${off?'Jour indisponible : les séances ont été déplacées.':'Repos complet. Mobilité douce possible, sommeil en priorité.'}</p>${(()=>{const i=WEEKDAYS.indexOf(day);for(let k=i+1;k<7;k++){const n=P.out[WEEKDAYS[k]];if(n&&n.length)return`<p class="small mut">Prochaine séance : <b>${WEEKDAYS[k]}</b> · ${esc(n[0].s[1])}</p>`}return''})()}</div>`;
+  }else list.forEach(x=>{h+=sessCard(w,day,dk,x,isToday)});
+  if(P.skipped.length)h+=`<p class="small mut">Non faite${P.skipped.length>1?'s':''} cette semaine : ${P.skipped.map(x=>esc(x.s[1])).join(', ')}. Ne pas rattraper.</p>`;
+  if(list.length&&w>=2&&list.some(x=>!/TESTS/.test(x.s[1])))h+=`<p class="small mut">Mardi et jeudi, les exercices dynamiques, d'engagement et « pieds collés » peuvent se faire au spray wall, avec les mêmes plafonds d'essais.</p>`;
+  h+=`<button class="btn block" data-act="coach" style="margin-top:8px">Une question sur ta séance ? Demander au coach</button>`;
+  const A=alerts();if(A.length)h+=`<h2>Alertes</h2>`+A.map(a=>`<div class="alert ${a[0]==='r'?'r':''}">${esc(a[1])}</div>`).join('');
+  $('#view').innerHTML=h;
+  $('#view').onclick=e=>{const ij=e.target.closest('[data-inj]');if(ij){injHandle(ij.dataset.inj);return}const el=e.target.closest('[data-act],[data-day]');if(!el)return;
+    if(el.dataset.day){VD=el.dataset.day;VW=w;renderToday();return}
+    const a=el.dataset.act;const o=el.dataset.o;
+    if(a==='pw'){VW=Math.max(1,w-1);VD=day;renderToday()}
+    else if(a==='nw'){VW=Math.min(39,w+1);VD=day;renderToday()}
+    else if(a==='back'){VW=null;VD=null;renderToday()}
+    else if(a==='plan')openPlanner(w);
+    else if(a==='ready')openReady(dk);
+    else if(a==='backup')downloadBackup();
+    else if(a==='coach')openCoach();
+    else if(a==='addclimb')openClimb(null,{date:dk});
+    else if(a==='start'){S.sessionStart[dk]=Date.now();saveProfile();renderToday()}
+    else if(a==='chk'){const i=+el.dataset.i;const ck=dk+'|'+o;const c=S.checks[ck]||(S.checks[ck]=[]);const k=c.indexOf(i);k<0?c.push(i):c.splice(k,1);pruneChecks();saveProfile();renderToday()}
+    else if(a==='timer'){const r=rowsFor(w,sessionFor(w,o))[+el.dataset.i];if(isToday&&!S.sessionStart[dk]){S.sessionStart[dk]=Date.now();saveProfile()}loadSpec(timerSpec(r),{dk,i:+el.dataset.i,w,orig:o});location.hash='chrono'}
+    else if(a==='finish'){const s=sessionFor(w,o);openJournal({date:dk,w,day,title:s[1]})}
+  };
+}
+
+function openReady(dk){
+  const e=S.ready[dk]||{};
+  openModal(`<h2 style="margin-top:0">Forme du jour</h2><p class="small mut">1 = très mauvais · 5 = excellent.</p><div class="ready-grid">${D.readiness.map((q,i)=>`<div class="rq"><label>${esc(q[0])}</label><div class="small mut">${esc(q[1])}</div>${segHTML(RK[i],[1,2,3,4,5],e[RK[i]]||'')}</div>`).join('')}</div><div id="rres" style="margin:14px 0"></div><button class="btn pri block" id="rsave">Enregistrer</button>`,m=>{
+    const upd=()=>{const o={};RK.forEach(k=>o[k]=+segVal(m,k)||0);if(RK.some(k=>!o[k])){$('#rres',m).innerHTML='';return o}const f=feu(o),fd=feuData(f);const sc=RK.reduce((a,k)=>a+o[k],0);$('#rres',m).innerHTML=`<div class="feu" style="background:${fd[3]}"><b>${f}</b><span style="font-size:14px">${sc}/25 · ${esc(fd[2])}</span></div>`;return o};
+    bindSegs(m,upd);upd();
+    $('#rsave',m).onclick=()=>{const o=upd();if(RK.some(k=>!o[k])){toast('Réponds aux 5 questions');return}o.score=RK.reduce((a,k)=>a+o[k],0);S.ready[dk]=o;saveReady(dk);closeModal();render()};
+  });
+}
+function openJournal(pre,id){
+  const e=id?S.journal[id]:{...pre};
+  const st=S.sessionStart[pre?.date||''];const dur=e.dur||(st?Math.round((Date.now()-st)/60000):'');
+  const draft=(S.drafts[e.date]||'');
+  openModal(`<h2 style="margin-top:0">${id?'Modifier la séance':'Noter la séance'}</h2>
+  <div class="grid2"><div class="field"><label for="jd">Date</label><input type="date" id="jd" value="${esc(e.date||iso(today()))}"></div><div class="field"><label for="jt">Séance</label><input type="text" id="jt" value="${esc(e.title||'')}"></div></div>
+  <div class="field"><label>Effort perçu de la séance (RPE)</label>${segHTML('rpe',[1,2,3,4,5,6,7,8,9,10],e.rpe||'')}</div>
+  <div class="grid2"><div class="field"><label for="jdur">Durée (min)</label><input type="number" inputmode="numeric" id="jdur" value="${esc(dur)}"></div><div class="field"><label>Charge (RPE × min)</label><div id="jload" style="font:28px/44px Anton,sans-serif">—</div></div></div>
+  <div class="field"><label for="js">Capteur : résultat du 1er exercice</label><input type="text" id="js" placeholder="ex. assist. 14 kg G / 15 kg D, 3 s de marge" value="${esc(e.sensor||'')}"></div>
+  <div class="field"><label for="jc">Blocs essayés / enchaînés, highpoint</label><textarea id="jc" placeholder="Nom du bloc, angle, cotation, E = enchaîné">${esc(e.climbs||draft)}</textarea></div>
+  <div class="field"><label>Engagement (1-10)</label>${segHTML('engag',[1,2,3,4,5,6,7,8,9,10],e.engag||'')}</div>
+  <div class="field"><label for="jh">Un moment d'hésitation, et ce que tu feras au prochain essai</label><input type="text" id="jh" value="${esc(e.hes||'')}"></div>
+  <div class="grid2"><div class="field"><label for="jp">Douleur (0-10)</label><input type="number" inputmode="numeric" min="0" max="10" id="jp" value="${esc(e.pain??0)}"></div><div class="field"><label for="jz">Zone</label><input type="text" id="jz" placeholder="ex. A2 majeur G" value="${esc(e.zone||'')}"></div></div>
+  <div class="field"><label for="jn">Notes</label><textarea id="jn">${esc(e.notes||'')}</textarea></div>
+  <button class="btn pri block" id="jsave">Enregistrer</button>`,m=>{
+    const upd=()=>{const r=+segVal(m,'rpe'),d=num($('#jdur',m).value);$('#jload',m).textContent=r&&d?Math.round(r*d):'—'};
+    bindSegs(m,upd);$('#jdur',m).addEventListener('input',upd);upd();
+    $('#jsave',m).onclick=()=>{
+      const rpe=+segVal(m,'rpe'),d=num($('#jdur',m).value);if(!rpe||!d){toast('Indique le RPE et la durée');return}
+      const date=$('#jd',m).value||iso(today());const nid=id||('j'+date.replace(/-/g,'')+'-'+Date.now().toString(36));
+      const wk=Math.min(39,Math.max(1,weekOfDate(parseISO(date))));
+      S.journal[nid]={id:nid,date,ts:String(Date.now()),w:wk,day:e.day||DAYS[parseISO(date).getDay()],title:$('#jt',m).value,rpe,dur:d,load:Math.round(rpe*d),sensor:$('#js',m).value,climbs:$('#jc',m).value,engag:+segVal(m,'engag')||null,hes:$('#jh',m).value,pain:num($('#jp',m).value)??0,zone:$('#jz',m).value,notes:$('#jn',m).value};
+      if(!id){delete S.sessionStart[date];delete S.drafts[date];saveProfile()}
+      saveJournal(nid);closeModal();toast('Séance enregistrée');render();
+    };
+  });
+}
+
+/* ---------------- chrono ---------------- */
+const T={spec:null,ctx:null,mode:'idle',phases:[],i:0,left:0,running:false,last:0,count:0,cd:0,cdTotal:0,cdRun:false,done:false};
+let AC=null,wake=null;
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function beep(f,d){if(!S.settings.sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const t=AC.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function vib(p){if(S.settings.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function reqWake(){try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function relWake(){try{wake&&wake.release()}catch(e){}wake=null}
+const PH_COL={prep:'var(--prep)',work:'var(--acc)',rest:'var(--rest)',set:'var(--blue)',run:'var(--acc)'};
+const PH_LAB={prep:'PRÉPARATION',work:'',rest:'REPOS',set:'REPOS SÉRIE',run:'EN COURS'};
+function isHang(n){return/bras assisté|max hangs|suspension|un bras/i.test(n)}
+function buildPhases(sp){
+  const P=[];P.push({t:'prep',d:+S.settings.prep||10,l:'Préparation',s:'Mets-toi en place'});
+  const lab=sp.altLabel||'bras';const fem=lab==='main'||lab==='jambe';const verb=isHang(sp.name)?'Suspension':'Tenue';
+  for(let s=0;s<sp.sets;s++){for(let r=0;r<sp.reps;r++){const tag='Rép '+(r+1)+'/'+sp.reps+(sp.sets>1?' · série '+(s+1)+'/'+sp.sets:'');
+    if(sp.alt){P.push({t:'work',d:sp.work,l:cap(lab)+' gauche',s:tag});P.push({t:'rest',d:sp.restAlt,l:'Repos',s:'Change de '+lab});P.push({t:'work',d:sp.work,l:cap(lab)+' droit'+(fem?'e':''),s:tag});if(r<sp.reps-1)P.push({t:'rest',d:sp.restRep,l:'Repos',s:'Avant la rép '+(r+2)})}
+    else{P.push({t:'work',d:sp.work,l:verb,s:tag});if(r<sp.reps-1)P.push({t:'rest',d:sp.restRep,l:'Repos',s:'Avant la rép '+(r+2)})}}
+    if(s<sp.sets-1&&sp.restSet)P.push({t:'set',d:sp.restSet,l:'Repos série',s:'Avant la série '+(s+2)})}
+  return P;
+}
+function loadSpec(sp,ctx){
+  stopAll();T.spec=sp;T.ctx=ctx||null;T.done=false;T.count=0;T.cd=0;T.cdRun=false;
+  if(!sp){T.mode='idle';return}
+  if(sp.kind==='hang'){T.mode='phases';T.phases=buildPhases(sp)}
+  else if(sp.kind==='duration'){T.mode='phases';T.phases=[{t:'run',d:sp.min*60,l:'En cours',s:sp.min+' min'}]}
+  else if(sp.kind==='rest'){T.mode='phases';T.phases=[{t:'rest',d:sp.sec,l:'Repos',s:mmss(sp.sec)}]}
+  else{T.mode='counter';T.cdTotal=sp.rest}
+  T.i=0;T.left=T.phases[0]?T.phases[0].d:0;
+}
+function stopAll(){T.running=false;T.cdRun=false;relWake()}
+let tickH=null;
+function tick(){
+  const now=performance.now();const dt=(now-T.last)/1000;T.last=now;
+  if(T.mode==='phases'&&T.running){const prev=T.left;T.left-=dt;const ps=Math.ceil(prev),ns=Math.ceil(T.left);if(ns<ps&&ns>=1&&ns<=3)beep(700,.12);
+    while(T.running&&T.left<=0)nextPhase()}
+  if(T.mode==='counter'&&T.cdRun){const prev=T.cd;T.cd-=dt;const ps=Math.ceil(prev),ns=Math.ceil(T.cd);if(ns<ps&&ns>=1&&ns<=3)beep(700,.12);if(T.cd<=0){T.cd=0;T.cdRun=false;beep(990,.4);vib([300,100,300]);relWake()}}
+  if(curView==='chrono')drawChrono(false);
+}
+function ensureTick(){if(!tickH){T.last=performance.now();tickH=setInterval(tick,100)}}
+function nextPhase(){T.i++;if(T.i>=T.phases.length){T.running=false;T.done=true;T.left=0;beep(990,.15);setTimeout(()=>beep(990,.15),230);setTimeout(()=>beep(1320,.5),460);vib([200,100,200,100,500]);relWake();if(curView==='chrono')drawChrono(true);return}
+  const p=T.phases[T.i];T.left+=p.d;if(p.t==='work'||p.t==='run'){beep(1046,.35);vib(350)}else{beep(523,.3);vib(120)}if(curView==='chrono')drawChrono(true)}
+const PRESETS=[
+  ['p1',{kind:'hang',name:'Un bras assisté 20 mm · 10 s',reps:4,work:10,restRep:90,alt:true,restAlt:90,altLabel:'bras',sets:1,restSet:0}],
+  ['p2',{kind:'hang',name:'Un bras assisté 20 mm · 7 s',reps:5,work:7,restRep:90,alt:true,restAlt:90,altLabel:'bras',sets:1,restSet:0}],
+  ['p3',{kind:'hang',name:'Max hangs deux bras · 10 s',reps:3,work:10,restRep:180,alt:false,restAlt:0,altLabel:'bras',sets:1,restSet:0}],
+  ['p4',{kind:'hang',name:'Front lever · 5 × 8 s',reps:5,work:8,restRep:150,alt:false,restAlt:0,altLabel:'bras',sets:1,restSet:0}],
+  ['p5',{kind:'counter',name:'Limite · 20 essais',cap:20,rest:240,label:'Essai'}],
+  ['p6',{kind:'counter',name:'Répétitions sous limite · 4 × 3',cap:12,rest:180,label:'Passage'}],
+  ['p7',{kind:'rest',name:'Repos 2 min',sec:120}],['p8',{kind:'rest',name:'Repos 3 min',sec:180}],['p9',{kind:'rest',name:'Repos 4 min',sec:240}],['p10',{kind:'rest',name:'Repos 5 min',sec:300}],
+];
+let customSpec={kind:'hang',name:'Personnalisé',reps:6,work:7,restRep:180,alt:false,restAlt:60,altLabel:'bras',sets:1,restSet:0};
+function renderChrono(){
+  const sp=T.spec;
+  let h=`<div class="row2" style="gap:8px"><select id="preset" aria-label="Protocole" style="flex:1">
+    ${T.ctx||(sp&&!PRESETS.some(p=>p[1].name===sp.name)&&sp.name!=='Personnalisé')?`<option value="cur" selected>${T.ctx?'Exercice de la séance':'En cours'} : ${esc(sp?sp.name:'')}</option>`:''}
+    ${!sp?'<option value="" selected>Choisir un protocole…</option>':''}
+    ${PRESETS.map(p=>`<option value="${p[0]}" ${!T.ctx&&sp&&sp.name===p[1].name?'selected':''}>${esc(p[1].name)}</option>`).join('')}
+    <option value="custom" ${!T.ctx&&sp&&sp.name==='Personnalisé'?'selected':''}>Personnalisé…</option></select>
+    <button class="btn" id="cedit">Régler</button></div>`;
+  if(!sp){h+=`<div class="empty"><p style="font:28px/1.1 Anton,sans-serif;color:var(--ink)">Choisis un protocole</p><p>ou lance le chrono depuis un exercice de la séance du jour (bouton ▶).</p></div>`;$('#view').innerHTML=h;bindChrono();return}
+  if(T.ctx){const ll=loadLine(rowsFor(T.ctx.w,sessionFor(T.ctx.w,T.ctx.orig||DAYS[parseISO(T.ctx.dk).getDay()]))[T.ctx.i]||['','','','',''],T.ctx.w);if(ll)h+=`<div class="exl" style="display:block;margin-top:10px;text-align:center">${esc(ll)}</div>`}
+  if(T.mode==='phases'){
+    h+=`<div class="ringwrap"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="116" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ring" cx="130" cy="130" r="116" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="728.8" stroke-dashoffset="0"/></svg>
+      <div class="ringc"><div class="ph" id="ph"></div><div class="big" id="big"></div><div class="sub" id="sub"></div></div></div>
+      <div class="nextup" id="nextup"></div>
+      <div class="ctrls"><button class="btn" data-c="m10">−10 s</button><button class="btn pri main" data-c="go" id="gobtn">Démarrer</button><button class="btn" data-c="p10">+10 s</button></div>
+      <div class="grid2"><button class="btn" data-c="skip">Passer</button><button class="btn" data-c="reset">Recommencer</button></div>
+      <div class="plan" id="plan">${T.phases.map(p=>`<i style="flex:${Math.max(p.d,3)};background:${PH_COL[p.t]}"></i>`).join('')}</div>
+      <div class="small mut" style="text-align:center" id="planlab"></div>`;
+  }else{
+    h+=`<div class="cnum" id="cnum" style="margin-top:14px"></div><div style="text-align:center;font-weight:600" id="clab"></div>
+      <div class="ringwrap" style="width:min(60vw,220px)"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="116" fill="none" stroke="var(--line)" stroke-width="16"/><circle id="ring" cx="130" cy="130" r="116" fill="none" stroke="var(--rest)" stroke-width="16" stroke-linecap="round" stroke-dasharray="728.8" stroke-dashoffset="728.8"/></svg>
+      <div class="ringc"><div class="ph" id="ph" style="color:var(--rest)">REPOS</div><div class="big" id="big" style="font-size:56px"></div></div></div>
+      <button class="btn pri block" data-c="did" style="min-height:60px;font-size:18px" id="didbtn"></button>
+      <div class="grid2" style="margin-top:10px"><button class="btn" data-c="undo">−1</button><button class="btn" data-c="r30">Repos +30 s</button></div>
+      <div class="grid2" style="margin-top:10px"><button class="btn" data-c="endrest">Fin du repos</button><button class="btn" data-c="reset">Remettre à zéro</button></div>
+      ${T.ctx?`<div class="field" style="margin-top:14px"><label for="hp">Highpoint / blocs (repris dans le journal)</label><textarea id="hp">${esc(S.drafts[T.ctx.dk]||'')}</textarea></div>`:''}`;
+  }
+  h+=`<p class="small mut" style="margin-top:16px">Bips sur les 3 dernières secondes de chaque phase, bip long au départ. Garde l'écran allumé pendant la série.</p>`;
+  $('#view').innerHTML=h;bindChrono();drawChrono(true);
+}
+function bindChrono(){
+  $('#preset').onchange=e=>{const v=e.target.value;if(v==='cur')return;if(v==='custom'){loadSpec({...customSpec});}else{const p=PRESETS.find(x=>x[0]===v);if(p)loadSpec(JSON.parse(JSON.stringify(p[1])))}renderChrono()};
+  $('#cedit').onclick=openTimerEdit;
+  $('#view').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;audio();ensureTick();
+    if(c==='go'){if(T.done){loadSpec(T.spec,T.ctx);renderChrono();return}T.running=!T.running;T.last=performance.now();if(T.running){reqWake();if(T.i===0&&T.left===T.phases[0].d)beep(880,.08)}else relWake()}
+    else if(c==='m10'){T.left=Math.max(1,T.left-10)}
+    else if(c==='p10'){T.left+=10}
+    else if(c==='skip'){if(T.mode==='phases'&&!T.done){T.left=0;const was=T.running;T.running=true;nextPhase();T.running=was&&!T.done}}
+    else if(c==='reset'){loadSpec(T.spec,T.ctx);renderChrono();return}
+    else if(c==='did'){if(T.count<T.spec.cap){T.count++;T.cd=T.spec.rest;T.cdTotal=T.spec.rest;T.cdRun=true;T.last=performance.now();reqWake();beep(523,.25);vib(100)}}
+    else if(c==='undo'){T.count=Math.max(0,T.count-1)}
+    else if(c==='r30'){T.cd+=30;T.cdTotal=Math.max(T.cdTotal,T.cd)}
+    else if(c==='endrest'){T.cd=0;T.cdRun=false;relWake()}
+    drawChrono(true)};
+  const hp=$('#hp');if(hp)hp.oninput=()=>{S.drafts[T.ctx.dk]=hp.value;saveProfile()};
+}
+function drawChrono(full){
+  const ring=$('#ring');if(!ring)return;
+  if(T.mode==='phases'){
+    const p=T.phases[Math.min(T.i,T.phases.length-1)];const col=T.done?'var(--rest)':PH_COL[p.t];
+    ring.style.stroke=col;ring.setAttribute('stroke-dashoffset',String(728.8*(1-(T.done?1:Math.max(0,T.left)/p.d))));
+    $('#big').textContent=T.done?'FINI':mmss(T.left);$('#big').style.color=T.done?'var(--rest)':'';
+    $('#ph').textContent=T.done?'SÉRIE TERMINÉE':(p.t==='work'?p.l.toUpperCase():PH_LAB[p.t]);$('#ph').style.color=col;
+    $('#sub').textContent=T.done?T.spec.name:p.s;
+    const n=T.phases[T.i+1];$('#nextup').textContent=T.done?'Coche l’exercice dans la séance du jour':(n?'Ensuite : '+n.l+' · '+(n.d<60?n.d+' s':mmss(n.d)):'Dernière phase');
+    $('#gobtn').textContent=T.done?'Relancer':(T.running?'Pause':(T.i===0&&T.left===T.phases[0].d?'Démarrer':'Reprendre'));
+    $('#gobtn').style.background=T.running?'var(--ink)':'';$('#gobtn').style.borderColor=T.running?'var(--ink)':'';$('#gobtn').style.color=T.running?'var(--bg)':'';
+    if(full){$$('#plan i').forEach((el,k)=>el.classList.toggle('past',k<=T.i));const works=T.phases.filter(x=>x.t==='work').length,done=T.phases.slice(0,T.i+(T.done?1:0)).filter(x=>x.t==='work').length;$('#planlab').textContent=works?done+' / '+works+' répétitions terminées':''}
+  }else{
+    const sp=T.spec;$('#cnum').innerHTML=T.count+'<small>/'+sp.cap+'</small>';
+    $('#clab').textContent=(sp.label==='Essai'?'Essais':sp.label==='Passage'?'Passages':'Séries')+(T.count>=sp.cap?' · plafond atteint, passe à la suite':'');
+    ring.setAttribute('stroke-dashoffset',String(728.8*(1-(T.cdTotal?Math.max(0,T.cd)/T.cdTotal:0))));
+    $('#big').textContent=T.cdRun||T.cd>0?mmss(T.cd):'—';
+    $('#ph').textContent=T.cdRun?'REPOS':(T.count?'PRÊT':'—');
+    const did=$('#didbtn');did.disabled=T.count>=sp.cap;did.textContent=T.count>=sp.cap?'Plafond atteint':(sp.label+' '+(T.count+1)+' fait → repos '+mmss(sp.rest));
+  }
+}
+function openTimerEdit(){
+  const sp=T.spec&&T.spec.kind==='hang'?T.spec:customSpec;const isC=T.spec&&T.spec.kind==='counter';const c=isC?T.spec:null;
+  openModal(`<h2 style="margin-top:0">Régler le chrono</h2>
+  ${isC?`<div class="grid2"><div class="field"><label for="tc">Plafond</label><input type="number" id="tc" value="${c.cap}"></div><div class="field"><label for="tr">Repos (s)</label><input type="number" id="tr" value="${c.rest}"></div></div>`:
+  `<div class="grid2">
+   <div class="field"><label for="tp">Préparation (s)</label><input type="number" id="tp" value="${S.settings.prep}"></div>
+   <div class="field"><label for="tw">Travail (s)</label><input type="number" id="tw" value="${sp.work}"></div>
+   <div class="field"><label for="tn">Répétitions</label><input type="number" id="tn" value="${sp.reps}"></div>
+   <div class="field"><label for="trr">Repos entre rép. (s)</label><input type="number" id="trr" value="${sp.restRep}"></div>
+   <div class="field"><label for="ts">Séries</label><input type="number" id="ts" value="${sp.sets}"></div>
+   <div class="field"><label for="tss">Repos entre séries (s)</label><input type="number" id="tss" value="${sp.restSet}"></div></div>
+   <label class="toggle"><span>Alterner gauche / droite</span><input type="checkbox" id="ta" ${sp.alt?'checked':''}></label>
+   <div class="field"><label for="tra">Repos entre les deux côtés (s)</label><input type="number" id="tra" value="${sp.restAlt}"></div>`}
+  <button class="btn pri block" id="tsave" style="margin-top:12px">Appliquer</button>`,m=>{
+    $('#tsave',m).onclick=()=>{
+      if(isC){T.spec={...c,cap:Math.max(1,+$('#tc',m).value||c.cap),rest:Math.max(0,+$('#tr',m).value||0)};T.cdTotal=T.spec.rest}
+      else{S.settings.prep=Math.max(0,+$('#tp',m).value||0);saveProfile();
+        const ns={...sp,kind:'hang',work:Math.max(1,+$('#tw',m).value||1),reps:Math.max(1,+$('#tn',m).value||1),restRep:Math.max(0,+$('#trr',m).value||0),sets:Math.max(1,+$('#ts',m).value||1),restSet:Math.max(0,+$('#tss',m).value||0),alt:$('#ta',m).checked,restAlt:Math.max(0,+$('#tra',m).value||0)};
+        if(!T.spec||T.spec.name==='Personnalisé'||T.spec.kind!=='hang'){ns.name='Personnalisé';customSpec=ns;loadSpec(ns)}else loadSpec(ns,T.ctx)}
+      closeModal();renderChrono()};
+  });
+}
+
+/* ---------------- vue : programme ---------------- */
+let progTab='cal';
+function emphHTML(id){const pal=['#264653','#E8572A','#E9A23B','#8E7DBE','#2A9D8F'];return`<div class="emph">${D.emph[id].map((v,i)=>`<i style="width:${v}%;background:${pal[i]}">${v>=10?v+' %':''}</i>`).join('')}</div>`}
+const emphLegend=()=>{const pal=['#264653','#E8572A','#E9A23B','#8E7DBE','#2A9D8F'];return`<div class="legend">${D.emphHead.map((n,i)=>`<span><span class="dot" style="background:${pal[i]}"></span> ${esc(n)}</span>`).join('')}</div>`};
+function tableHTML(head,rows){return`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function renderProg(){
+  let h=`<h1 style="margin:6px 0 12px">Programme</h1>`+segHTML('ptab',['cal','blocs','exos','methode'],progTab,['Calendrier','Blocs','Exercices','Méthode']);
+  const cw=curWeek();
+  if(progTab==='cal'){
+    h+=`<p class="small mut" style="margin-top:12px">Touche une semaine pour voir ses séances.</p>`;
+    D.blocks.forEach(b=>{h+=`<div class="bhead" style="background:${b.color}"><b>${esc(b.name)}</b></div>`;
+      b.weeks.forEach(w=>{const ws=weekStart(w),t=wtype(w);h+=`<div class="wk-row ${w===cw?'cur':''}" data-w="${w}"><span class="s">S${w}</span><div><div style="font-weight:600">${fmtD(ws)} → ${fmtD(addDays(ws,6))}</div><div class="small mut">${esc(D.weekNotes[w]||'')}</div></div><div style="text-align:right"><span class="badge" ${t==='D'?'style="color:var(--rest)"':''}>${TYPE_LABEL[t]}</span>${isFull(w)?'<div class="small" style="color:var(--acc);font-weight:600;margin-top:3px">Tests complets</div>':isQuick(w)?'<div class="small mut" style="margin-top:3px">Tests rapides</div>':''}</div></div>`})});
+  }else if(progTab==='blocs'){
+    h+=`<div style="margin-top:12px">`+emphLegend()+`</div>`;
+    D.blocks.slice(1).forEach(b=>{const d=D.detail[b.id];h+=`<div class="card" style="border-top:6px solid ${b.color}"><div class="small mut">${esc(b.macro)} · ${esc(d.dates)}</div><h2 style="margin:4px 0 8px">${esc(b.name)}</h2><p>${esc(d.goal)}</p>${emphHTML(b.id)}<h3>Progression</h3>${tableHTML(['Sem.','Type','Repères'],d.progression.map(r=>r.map(esc)))}<h3>Indicateurs de fin de bloc</h3><ul>${d.kpi.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>`});
+  }else if(progTab==='exos'){
+    h+=`<div class="field" style="margin-top:12px"><input type="text" id="q" placeholder="Rechercher un exercice" aria-label="Rechercher"></div><div id="lib"></div>`;
+  }else{
+    const sec=(t,b)=>`<details><summary>${t}</summary><div class="dbody">${b}</div></details>`;
+    const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    h+=`<div class="card" style="margin-top:12px;padding-top:4px;padding-bottom:4px">`+
+      sec('Philosophie du programme',D.philo.map(p=>`<p>${p}</p>`).join(''))+
+      sec('Les 10 règles d’or',ul(D.rules.map(r=>`<b>${r[0]}</b> — ${r[1]}`)))+
+      sec('Notations',tableHTML(['Terme','Signification'],D.notation))+
+      sec('Structure de la semaine',tableHTML(['Jour','Séance','Charge','Logique'],D.weekStructure))+
+      sec('Échauffement standard',tableHTML(['Phase','Durée','Contenu'],D.warmup))+
+      sec('Kilter et spray wall',ul(D.spray)+tableHTML(['Angle','Qualité','Utilisation'],D.kilterAngles)+ul(D.kilterRules)+tableHTML(['Cotation','Blocs enchaînés','Rôle'],D.pyramid))+
+      sec('Programme d’engagement',D.mental.map(m=>`<h3>${m[0]}</h3>${ul(m[1])}`).join(''))+
+      sec('Feux vert / orange / rouge',tableHTML(['Feu','Condition','Action'],D.traffic.map(t=>[t[0],t[1],t[2]])))+
+      sec('Règles de décision',tableHTML(['Si…','Alors…'],D.decision))+
+      sec('Bilan de bloc et de macrocycle',`<ol>${D.review.map(q=>`<li>${q}</li>`).join('')}</ol><h3>Bilan semaine 20</h3>${ul(D.macroReview)}`)+
+      sec('Récupération',tableHTML(['Domaine','Recommandation'],D.recovery))+
+      sec('Prévention des blessures',tableHTML(['Zone','Règles'],D.prevention))+
+      sec('Plan B',tableHTML(['Situation','Adaptation'],D.planB))+`</div>`;
+  }
+  $('#view').innerHTML=h;
+  bindSegs($('#view'),(n,v)=>{progTab=v;renderProg()});
+  $('#view').onclick=e=>{const r=e.target.closest('[data-w]');if(r){VW=+r.dataset.w;VD='Lundi';if(VW===curWeek()){VW=null;VD=null}location.hash='today'}};
+  if(progTab==='exos'){const draw=q=>{q=(q||'').toLowerCase();$('#lib').innerHTML=D.library.map(c=>{const items=c[1].filter(x=>!q||(x.join(' ').toLowerCase().includes(q)));if(!items.length)return'';return`<h2>${esc(c[0])}</h2><div class="card" style="padding-top:4px;padding-bottom:4px">${items.map(x=>`<details ${q?'open':''}><summary>${esc(x[0])}</summary><div class="dbody"><p><b>Objectif.</b> ${esc(x[1])}</p><p><b>Exécution.</b> ${esc(x[2])}</p><p><b>Progression.</b> ${esc(x[3])}</p></div></details>`).join('')}</div>`}).join('')||'<div class="empty">Aucun exercice trouvé.</div>'};draw('');$('#q').addEventListener('input',e=>draw(e.target.value))}
+}
+
+/* ---------------- vue : tests ---------------- */
+const TF=[['bw','Poids de corps','kg'],['T1','T1 · deux bras demi-arqué','kg total'],['T1bL','T1b · un bras gauche','kg net'],['T1bR','T1b · un bras droit','kg net'],['T2','T2 · trois doigts tendus','kg total'],['T3','T3 · traction 2RM','kg total'],['T7L','T7 · blocage 90° gauche','s'],['T7R','T7 · blocage 90° droit','s'],['T4l','T4 · front lever, niveau','1 à 5'],['T4s','T4 · durée au niveau','s'],['T5','T5 · dragon flag','rép.'],['T6L','T6 · saut gauche','cm'],['T6R','T6 · saut droit','cm'],['T8','T8 · liste témoin','/30'],['T9f','T9 · flashs','/5'],['T9e','T9 · essais engagés','/5'],['sleep','Sommeil la veille','h']];
+const QUICK=['bw','T1','T1bL','T1bR','T4l','T4s','T6L','T6R','T8','sleep'];
+let testSel=null,chartF='T1bL';
+function renderTests(){
+  const cw=curWeek();if(!testSel)testSel='S'+(TEST_WEEKS.find(x=>x>=cw)||39);
+  const done=Object.keys(S.tests);
+  const ist=injState(today());
+  let h=`<h1 style="margin:6px 0 12px">Tests</h1>${ist&&!ist.done?`<div class="alert">Mode doigt actif (${esc(zoneLabel(S.injury.zone))}) : reporte T1 deux bras, T1b ${injSide()} et la liste témoin. T2 seulement si 0/10 à l'échauffement.</div>`:''}<div class="chips">${TEST_WEEKS.map(w=>`<button class="chip ${testSel==='S'+w?'on':''}" data-t="S${w}">S${w}<small>${done.includes('S'+w)?'fait':(isFull(w)?'complets':'rapides')}</small></button>`).join('')}</div>`;
+  const w=+testSel.slice(1);const e=S.tests[testSel]||{};const fields=isFull(w)?TF:TF.filter(f=>QUICK.includes(f[0]));
+  h+=`<div class="card"><div class="row2" style="justify-content:space-between"><div><b>Tests ${isFull(w)?'complets':'rapides'} · S${w}</b><div class="small mut">${testDays(w).map(fmtD).join(' et ')}</div></div>${e.date?`<span class="badge">Saisi le ${fmtD(parseISO(e.date))}</span>`:''}</div>
+    <div class="grid2" style="margin-top:6px">${fields.map(f=>`<div class="field"><label for="f_${f[0]}">${esc(f[1])} <span class="mut" style="font-weight:400">(${esc(f[2])})</span></label><input type="number" inputmode="decimal" step="0.5" id="f_${f[0]}" data-f="${f[0]}" value="${esc(e[f[0]]??'')}"></div>`).join('')}</div>
+    <div id="derived" class="small mut"></div>
+    <button class="btn pri block" id="tsave" style="margin-top:10px">Enregistrer les tests S${w}</button></div>`;
+  // résultats
+  const keys=Object.keys(S.tests).sort((a,b)=>+a.slice(1)-+b.slice(1));
+  h+=`<h2>Progression</h2>`;
+  if(!keys.length)h+=`<div class="card empty">Aucun test saisi. Commence par les tests de la semaine 0 (S1).</div>`;
+  else{
+    const base=S.tests[keys[0]];
+    h+=`<div class="card" style="padding:8px"><div class="scroll"><table><thead><tr><th>Test</th>${keys.map(k=>`<th class="n">${k}</th>`).join('')}<th class="n">Δ</th></tr></thead><tbody>${TF.filter(f=>f[0]!=='sleep').map(f=>{const vals=keys.map(k=>num(S.tests[k][f[0]]));if(vals.every(v=>v==null))return'';const b0=num(base[f[0]]);const last=[...vals].reverse().find(v=>v!=null);const dl=b0&&last!=null&&keys.length>1?((last/b0-1)*100):null;return`<tr><td>${esc(f[1])}</td>${vals.map(v=>`<td class="n">${v==null?'·':fmtN(v)}</td>`).join('')}<td class="n ${dl==null?'':(dl>=0?'pos':'neg')}">${dl==null?'':(dl>=0?'+':'')+fmtN(dl)+' %'}</td></tr>`}).join('')}</tbody></table></div></div>`;
+    h+=`<div class="card"><div class="field" style="margin-top:0"><label for="cf">Courbe</label><select id="cf">${TF.filter(f=>f[0]!=='sleep').map(f=>`<option value="${f[0]}" ${chartF===f[0]?'selected':''}>${esc(f[1])}</option>`).join('')}</select></div><div class="fig"><svg id="chart"></svg></div></div>`;
+  }
+  // charges
+  const B=bw();const L=latestTest('T1bL'),R=latestTest('T1bR'),t1=latestTest('T1'),t2=latestTest('T2'),t3=latestTest('T3');
+  h+=`<h2>Calcul des charges</h2><div class="card" style="padding:8px">${B?`<div class="small mut" style="padding:4px 6px">Poids de corps utilisé : ${fmtN(B)} kg (modifiable dans Réglages). Assist. = assistance sur la poulie ; lest = charge ajoutée.</div>
+  <div class="scroll"><table class="tight"><thead><tr><th class="n">%</th><th class="n">1 bras G</th><th class="n">1 bras D</th><th class="n">T1</th><th class="n">T2</th><th class="n">Tract.</th></tr></thead><tbody>${[75,80,85,88,90,92,95,97,100].map(p=>{const one=m=>{if(m==null)return'·';const d=B-m*p/100;return d>=0?'−'+fmtN(r05(d)):'+'+fmtN(r05(-d))};const two=m=>{if(m==null)return'·';const d=m*p/100-B;return(d>=0?'+':'−')+fmtN(r05(Math.abs(d)))};return`<tr><td class="n"><b>${p} %</b></td><td class="n">${one(L)}</td><td class="n">${one(R)}</td><td class="n">${two(t1)}</td><td class="n">${two(t2)}</td><td class="n">${two(t3!=null?t3/0.95:null)}</td></tr>`}).join('')}</tbody></table></div><div class="small mut" style="padding:4px 6px">− = assistance, + = lest (kg).</div>`:'<div class="empty">Saisis ton poids de corps et tes tests pour calculer les charges.</div>'}</div>`;
+  // cibles & protocoles
+  h+=`<h2>Cibles de saison</h2><div class="card" style="padding:8px">${tableHTML(['Test','S20','S39'],D.testTargets.map(r=>r.map(esc)))}</div>`;
+  h+=`<h2>Protocoles</h2><div class="card" style="padding-top:4px;padding-bottom:4px"><details><summary>Conditions de test</summary><div class="dbody"><ul>${D.testConditions.map(c=>`<li>${c}</li>`).join('')}</ul></div></details>${D.tests.map(t=>`<details><summary>${esc(t[0])} · ${esc(t[1])}</summary><div class="dbody"><p class="mut">${esc(t[2])}</p><p>${t[3]}</p><p><b>Mesure :</b> ${esc(t[4])}</p></div></details>`).join('')}</div>`;
+  $('#view').innerHTML=h;
+  const v=$('#view');
+  v.onclick=e=>{const c=e.target.closest('[data-t]');if(c){testSel=c.dataset.t;renderTests()}};
+  const derive=()=>{const g=f=>num(($(`[data-f="${f}"]`,v)||{}).value);const o=[];const b=g('bw');
+    if(g('T1')&&b)o.push('T1 : '+fmtN(g('T1')/b*100)+' % du PdC');
+    if(g('T1bL')&&g('T1bR'))o.push('Asymétrie T1b : '+fmtN(Math.abs(g('T1bL')-g('T1bR'))/Math.max(g('T1bL'),g('T1bR'))*100)+' %');
+    if(g('T3'))o.push('1RM traction estimé : '+fmtN(g('T3')/0.95)+' kg');
+    if(g('T6L')&&g('T6R'))o.push('Asymétrie saut : '+fmtN(Math.abs(g('T6L')-g('T6R'))/Math.max(g('T6L'),g('T6R'))*100)+' %');
+    $('#derived').textContent=o.join(' · ')};
+  v.addEventListener('input',e=>{if(e.target.dataset.f)derive()});derive();
+  $('#tsave').onclick=()=>{const o={date:iso(today())};fields.forEach(f=>{const x=$(`[data-f="${f[0]}"]`,v).value;if(x!=='')o[f[0]]=num(x)});S.tests[testSel]={...(S.tests[testSel]||{}),...o};if(o.bw)S.settings.bw='';saveProfile();toast('Tests S'+w+' enregistrés');renderTests()};
+  const cf=$('#cf');if(cf){cf.onchange=()=>{chartF=cf.value;drawChart()};drawChart()}
+}
+let chartRO=null;
+function drawChart(){
+  const s=$('#chart');if(!s)return;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const keys=Object.keys(S.tests).sort((a,b)=>+a.slice(1)-+b.slice(1));
+    const pts=keys.map(k=>[+k.slice(1),num(S.tests[k][chartF])]).filter(p=>p[1]!=null);
+    if(!pts.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".5" font-size="14">Pas encore de données</text>`;return}
+    const m={l:44,r:14,t:16,b:28};const xs=w=>m.l+(w-1)/38*(W-m.l-m.r);let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));if(lo===hi){lo-=1;hi+=1}const pd=(hi-lo)*.15;lo-=pd;hi+=pd;const ys=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+    let g='';[lo+(hi-lo)*.25,lo+(hi-lo)*.75].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmtN(v)}</text>`});
+    TEST_WEEKS.forEach(w=>{g+=`<text x="${xs(w)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${W<420&&![1,10,20,30,39].includes(w)?'':'S'+w}</text>`});
+    g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${pts.map(p=>xs(p[0])+','+ys(p[1])).join(' ')}"/>`;
+    pts.forEach(p=>{g+=`<circle cx="${xs(p[0])}" cy="${ys(p[1])}" r="5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/><text x="${xs(p[0])}" y="${ys(p[1])-10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${fmtN(p[1])}</text>`});
+    s.innerHTML=g};
+  if(chartRO)chartRO.disconnect();chartRO=new ResizeObserver(draw);chartRO.observe(s);draw();
+}
+
+/* ---------------- vue : suivi ---------------- */
+let revSel=null;
+function renderSuivi(){
+  const cw=curWeek();const J=journalSorted();const L=weekLoad(cw),Lp=weekLoad(cw-1);
+  const wkE=J.filter(e=>+e.w===cw);const eng=wkE.filter(e=>num(e.engag)!=null);
+  let h=`<h1 style="margin:6px 0 12px">Suivi</h1>
+  <div class="card"><div class="small mut">Semaine ${cw} · ${esc(blockOf(cw).name)}</div>
+   <div class="grid2" style="margin-top:8px">
+    <div><div style="font:34px/1 Anton,sans-serif">${wkE.length}<span class="mut" style="font-size:18px">/5</span></div><div class="small mut">séances notées</div></div>
+    <div><div style="font:34px/1 Anton,sans-serif">${L||0}</div><div class="small mut">charge (UA)${Lp?` · <span class="${L>Lp*1.15?'neg':''}">${L>=Lp?'+':''}${Math.round((L/Lp-1)*100)} %</span>`:''}</div></div>
+    <div><div style="font:34px/1 Anton,sans-serif">${eng.length?fmtN(eng.reduce((a,e)=>a+num(e.engag),0)/eng.length):'—'}</div><div class="small mut">engagement moyen</div></div>
+    <div><div style="font:34px/1 Anton,sans-serif">${(()=>{const v=[...Array(7)].map((_,i)=>S.ready[iso(addDays(weekStart(cw),i))]).filter(Boolean);return v.length?fmtN(v.reduce((a,e)=>a+e.score,0)/v.length):'—'})()}</div><div class="small mut">forme moyenne /25</div></div>
+   </div></div>`;
+  const A=alerts();if(A.length)h+=A.map(a=>`<div class="alert ${a[0]==='r'?'r':''}">${esc(a[1])}</div>`).join('');
+  // charge hebdo
+  const loads=[...Array(39)].map((_,i)=>weekLoad(i+1));const mx=Math.max(1,...loads);
+  h+=`<h2>Charge hebdomadaire</h2><div class="card"><div class="bars">${loads.map((l,i)=>`<div class="${wtype(i+1)==='D'?'d':''} ${i+1===cw?'cur':''}" style="height:${l/mx*100}%" title="S${i+1} : ${l}"></div>`).join('')}</div><div class="row2 small mut" style="justify-content:space-between;margin-top:6px"><span>S1</span><span>S20</span><span>S39</span></div><div class="legend" style="margin-top:6px"><span><span class="dot" style="background:var(--acc)"></span> charge</span><span><span class="dot" style="background:var(--rest)"></span> deload</span></div></div>`;
+  // forme 21 jours
+  h+=`<h2>Forme · 21 derniers jours</h2><div class="card"><div style="display:flex;gap:3px;align-items:flex-end;height:70px">${[...Array(21)].map((_,i)=>{const d=iso(addDays(today(),i-20));const e=S.ready[d];const f=feu(e);const c=f?feuData(f)[3]:'var(--line)';return`<div title="${d}" style="flex:1;height:${e?e.score/25*100:8}%;background:${c};border-radius:3px"></div>`}).join('')}</div></div>`;
+  h+=painSectionHTML();
+  // journal
+  h+=`<div class="row2" style="justify-content:space-between;margin-top:22px"><h2 style="margin:0">Journal</h2><button class="btn" data-a="add">+ Ajouter</button></div><div class="card">${J.length?J.slice(0,60).map(e=>`<div class="jl"><div class="row2" style="justify-content:space-between"><div><b>${esc(e.title||'Séance')}</b><div class="small mut">${fmtD(parseISO(e.date))} · S${esc(e.w)} · RPE ${esc(e.rpe)} · ${esc(e.dur)} min · charge ${esc(e.load)}${e.engag?' · engag. '+esc(e.engag):''}${num(e.pain)?' · douleur '+esc(e.pain):''}</div></div><div class="row2"><button class="btn ghost" data-edit="${esc(e.id)}" style="min-height:36px;padding:4px 10px">Modifier</button><button class="btn ghost" data-del="${esc(e.id)}" style="min-height:36px;padding:4px 10px">Suppr.</button></div></div>${e.sensor?`<div class="small">Capteur : ${esc(e.sensor)}</div>`:''}${e.climbs?`<div class="small" style="white-space:pre-wrap">${esc(e.climbs)}</div>`:''}${e.hes?`<div class="small mut">Hésitation : ${esc(e.hes)}</div>`:''}${e.notes?`<div class="small mut" style="white-space:pre-wrap">${esc(e.notes)}</div>`:''}</div>`).join(''):'<div class="empty">Aucune séance notée. Termine une séance depuis « Aujourd’hui » pour la retrouver ici.</div>'}</div>`;
+  // bilan de bloc
+  if(!revSel)revSel=blockOf(cw).id==='T0'?'B1':blockOf(cw).id;const rv=S.reviews[revSel]||{};
+  h+=`<h2>Bilan de bloc</h2><div class="card"><div class="chips">${D.blocks.slice(1).map(b=>`<button class="chip ${revSel===b.id?'on':''}" data-rb="${b.id}">${b.id}<small>${S.reviews[b.id]?'fait':esc(b.short)}</small></button>`).join('')}</div>
+   <p class="small mut">À faire le dimanche qui suit les tests, puis recalculer les charges.</p>
+   ${D.review.map((q,i)=>`<div class="field"><label for="rq${i}">${i+1}. ${esc(q)}</label><textarea id="rq${i}" data-rq="${i}">${esc(rv['q'+i]||'')}</textarea></div>`).join('')}
+   <div class="field"><label for="rprio">Nouvel ordre des priorités</label><input type="text" id="rprio" value="${esc(rv.prio||'')}" placeholder="1. gainage 2. jambes 3. engagement 4. doigts"></div>
+   <button class="btn pri block" data-a="rsave">Enregistrer le bilan ${revSel}</button></div>`;
+  $('#view').innerHTML=h;
+  bindSegs($('#view'),(n,v)=>{if(n==='pview'){painView=v;renderSuivi()}});
+  $('#view').onclick=e=>{const z=e.target.closest('[data-z]');if(z){openPain(z.dataset.z);return}const t=e.target.closest('[data-a],[data-edit],[data-del],[data-rb]');if(!t)return;
+    if(t.dataset.a==='add')openJournal({date:iso(today()),w:cw,title:''});
+    else if(t.dataset.edit)openJournal(null,t.dataset.edit);
+    else if(t.dataset.del){if(t.dataset.armed){delete S.journal[t.dataset.del];saveJournal(t.dataset.del);toast('Séance supprimée');renderSuivi()}else{t.dataset.armed='1';t.textContent='Confirmer';t.style.color='var(--red)'}}
+    else if(t.dataset.rb){revSel=t.dataset.rb;renderSuivi()}
+    else if(t.dataset.a==='rsave'){const o={date:iso(today()),prio:$('#rprio').value};$$('[data-rq]').forEach(x=>o['q'+x.dataset.rq]=x.value);S.reviews[revSel]=o;saveProfile();toast('Bilan enregistré');renderSuivi()}};
+}
+
+/* ---------------- coach (Claude) ---------------- */
+const trim=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
+function coachContext(){
+  const td=today();const w=curWeek();const b=blockOf(w);const day=DAYS[td.getDay()];const P=plannedWeek(w);const L=[];
+  L.push('Tu es mon coach d’escalade. Voici le contexte de mon programme « Objectif 8B » (Kilter Board, objectif 8b en août 2027, 5 séances/semaine).');
+  L.push(`Date : ${day} ${fmtD(td)} · semaine ${w}/39 · ${b.name} · ${TYPE_LABEL[wtype(w)]} · repère : ${D.weekNotes[w]||'—'} · Kilter visé : ${D.kilter[w]}`);
+  const list=P.out[day]||[];
+  if(list.length)list.forEach(x=>{L.push(`Séance du jour : ${x.s[1]} (${x.s[2]}, ${x.s[3]})${x.orig!==day?' — déplacée du '+x.orig.toLowerCase():''}`);rowsFor(w,x.s).forEach(r=>{const ll=loadLine(r,w);L.push(`- ${r[0]} · ${r[1]} · ${r[2]}${r[3]&&r[3]!=='—'?' · repos '+r[3]:''}${ll?' → '+ll:''}`)})});
+  else L.push('Aujourd’hui : repos.');
+  if(S.plan[w]){const pl=S.plan[w];L.push(`Semaine adaptée : indispo ${pl.off.join(', ')||'—'} ; ${Object.entries(pl.assign).map(([a,b])=>a+' → '+(b==='skip'?'non faite':b)).join(', ')}`)}
+  const ist=injState(td);if(ist&&!ist.done)L.push(`Mode doigt actif : ${zoneLabel(S.injury.zone)}, semaine ${ist.k}/${ist.weeks}, palier ${ist.pal}/4 (${PALIERS[ist.pal-1].t}, ${PALIERS[ist.pal-1].pct.join('-')} % du T1b ${healthySide()}). Côté ${healthySide()} : programme normal.`);
+  const e=S.ready[iso(td)];if(e)L.push(`Forme du jour : ${e.score}/25 (${feu(e)}) · sommeil ${e.sleep}/5, fatigue ${e.fatigue}/5, doigts ${e.fingers}/5, courbatures ${e.soreness}/5, motivation ${e.motivation}/5`);
+  const keys=Object.keys(S.tests).sort((a,b)=>+a.slice(1)-+b.slice(1));
+  if(keys.length){const f=[['bw','PdC'],['T1','T1 deux bras'],['T1bL','T1b G'],['T1bR','T1b D'],['T2','T2'],['T3','T3 2RM'],['T4l','FL niveau'],['T6L','Saut G'],['T6R','Saut D'],['T8','Liste témoin']];
+    L.push('Tests ('+keys.join(', ')+') : '+f.map(([k,n])=>{const v=keys.map(s=>num(S.tests[s][k])).filter(x=>x!=null);return v.length?n+' '+v.map(fmtN).join(' → '):null}).filter(Boolean).join(' ; '))}
+  const J=journalSorted().slice(0,4);if(J.length){L.push('Dernières séances :');J.forEach(j=>L.push(`- ${j.date} ${trim(j.title,40)} · RPE ${j.rpe} · ${j.dur} min${j.engag?' · engagement '+j.engag:''}${num(j.pain)?' · douleur '+j.pain+' '+trim(j.zone,20):''}${j.climbs?' · '+trim(j.climbs,90):''}${j.notes?' · '+trim(j.notes,90):''}`))}
+  const pains=Object.values(S.pains).filter(p=>(td-parseISO(p.date))/864e5<=21&&+p.int>0).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  if(pains.length)L.push('Douleurs (21 j) : '+pains.map(p=>`${zoneLabel(p.zone)} ${p.int}/10 (${p.ctx}, ${p.date})`).join(' ; '));
+  const pr=projects().filter(p=>!p.sent).slice(0,3);if(pr.length)L.push('Projets : '+pr.map(p=>`${p.name} ${p.grade} ${p.angle}° (${p.sessions} séance${p.sessions>1?'s':''}, ${p.attempts} essais${p.hp?', highpoint '+trim(p.hp,30):''})`).join(' ; '));
+  const py=pyramid();const pyl=GRADES.slice().reverse().filter(g=>py[g]).map(g=>g+' ×'+py[g]);if(pyl.length)L.push('Blocs enchaînés : '+pyl.join(', '));
+  return L.join('\n');
+}
+function openCoach(){
+  const ctx=coachContext();
+  openModal(`<h2 style="margin-top:0">Demander au coach</h2><p class="small mut">Ta question part vers Claude avec tout ton contexte : semaine, séance du jour et charges, forme, tests, dernières séances, douleurs et projets.</p>
+   <div class="field"><label for="cq">Ta question</label><textarea id="cq" placeholder="ex. Je bosse demain, je peux décaler la séance de jeudi ? / Douleur au majeur gauche, j'adapte comment ?"></textarea></div>
+   <div class="chips">${['Comment adapter ma séance du jour ?','Je suis fatigué, on allège comment ?','Analyse mes derniers tests','Conseils pour mon projet en cours'].map(q=>`<button class="chip" data-q="${esc(q)}" style="flex-direction:row">${esc(q)}</button>`).join('')}</div>
+   <details style="margin:8px 0"><summary>Voir le contexte envoyé</summary><div class="dbody"><pre style="white-space:pre-wrap;font-size:13px;margin:0">${esc(ctx)}</pre></div></details>
+   <button class="btn pri block" id="cgo">Ouvrir Claude</button>
+   <p class="small mut" style="margin-top:8px">Le message est aussi copié : si la conversation s'ouvre vide, colle-le simplement.</p>`,m=>{
+    m.addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)$('#cq',m).value=c.dataset.q});
+    $('#cgo',m).onclick=async()=>{const q=$('#cq',m).value.trim();if(!q){toast('Écris ta question');return}
+      const txt=ctx+'\n\nMa question : '+q;
+      try{await navigator.clipboard.writeText(txt)}catch(e){}
+      const url='https://claude.ai/new?q='+encodeURIComponent(txt.length>6000?txt.slice(0,6000):txt);
+      const w2=window.open(url,'_blank');closeModal();if(!w2)location.href=url;
+    };
+  });
+}
+
+/* ---------------- carnet Kilter ---------------- */
+const GRADES=['6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c','8c+'];
+const SUPPORTS=['Kilter','Spray wall','Salle','Extérieur'];
+const climbKey=c=>(String(c.name||'').trim().toLowerCase()+'|'+(c.support||'')+'|'+(c.angle||''));
+const climbsSorted=()=>Object.values(S.climbs).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+function projects(){const g={};climbsSorted().slice().reverse().forEach(c=>{const k=climbKey(c);const p=g[k]||(g[k]={name:c.name,support:c.support,angle:c.angle,grade:c.grade,sessions:0,attempts:0,sent:null,hp:'',last:c.date,witness:false});p.sessions++;p.attempts+=(+c.attempts||0);if(c.sent&&!p.sent)p.sent=c.date;if(c.hp)p.hp=c.hp;p.last=c.date;p.grade=c.grade||p.grade;if(c.witness)p.witness=true});return Object.values(g).sort((a,b)=>b.last.localeCompare(a.last))}
+function pyramid(){const r={};projects().filter(p=>p.sent).forEach(p=>{r[p.grade]=(r[p.grade]||0)+1});return r}
+function openClimb(id,pre){
+  const c=id?S.climbs[id]:{date:iso(today()),support:'Kilter',angle:40,grade:'7c',attempts:1,sent:false,project:false,...(pre||{})};
+  const names=[...new Set(Object.values(S.climbs).map(x=>x.name).filter(Boolean))];
+  openModal(`<h2 style="margin-top:0">${id?'Modifier le bloc':'Ajouter un bloc'}</h2>
+   <div class="field"><label for="cn">Nom du bloc</label><input type="text" id="cn" list="cnl" value="${esc(c.name||'')}" placeholder="nom exact du benchmark ou du bloc"><datalist id="cnl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+   <div class="field"><label>Support</label>${segHTML('sup',SUPPORTS,c.support)}</div>
+   <div class="grid2"><div class="field"><label for="ca">Angle (°)</label><input type="number" inputmode="numeric" id="ca" value="${esc(c.angle??'')}"></div><div class="field"><label for="cg">Cotation</label><select id="cg">${GRADES.map(g=>`<option ${c.grade===g?'selected':''}>${g}</option>`).join('')}</select></div>
+   <div class="field"><label for="cd">Date</label><input type="date" id="cd" value="${esc(c.date)}"></div><div class="field"><label for="ce">Essais</label><input type="number" inputmode="numeric" id="ce" value="${esc(c.attempts??1)}"></div></div>
+   <label class="toggle"><span>Enchaîné</span><input type="checkbox" id="cs" ${c.sent?'checked':''}></label>
+   <label class="toggle"><span>Projet</span><input type="checkbox" id="cp" ${c.project?'checked':''}></label>
+   <label class="toggle"><span>Bloc de la liste témoin</span><input type="checkbox" id="cw" ${c.witness?'checked':''}></label>
+   <div class="field"><label for="ch">Highpoint / section passée</label><input type="text" id="ch" value="${esc(c.hp||'')}" placeholder="ex. jusqu'à la pince du milieu, crux isolé OK"></div>
+   <div class="field"><label for="cno">Notes</label><textarea id="cno">${esc(c.notes||'')}</textarea></div>
+   <button class="btn pri block" id="csave">Enregistrer</button>${id?'<button class="btn block" id="cdel" style="margin-top:8px;color:var(--red)">Supprimer</button>':''}`,m=>{
+    bindSegs(m,(n,v)=>{if(n==='sup'&&v!=='Kilter'&&$('#ca',m).value==='40')$('#ca',m).value=''});
+    $('#cn',m).addEventListener('change',()=>{const v=$('#cn',m).value.trim().toLowerCase();const prev=climbsSorted().find(x=>String(x.name).toLowerCase()===v);if(prev&&!id){$('#ca',m).value=prev.angle??'';$('#cg',m).value=prev.grade;$('#cp',m).checked=!!prev.project;$('#cw',m).checked=!!prev.witness;$$('[data-seg="sup"] button',m).forEach(b=>b.classList.toggle('on',b.dataset.val===prev.support))}});
+    $('#csave',m).onclick=()=>{const name=$('#cn',m).value.trim();if(!name){toast('Donne un nom au bloc');return}
+      const nid=id||('c'+Date.now().toString(36));
+      S.climbs[nid]={id:nid,ts:String(Date.now()),date:$('#cd',m).value||iso(today()),name,support:segVal(m,'sup')||'Kilter',angle:num($('#ca',m).value),grade:$('#cg',m).value,attempts:num($('#ce',m).value)||0,sent:$('#cs',m).checked,project:$('#cp',m).checked,witness:$('#cw',m).checked,hp:$('#ch',m).value,notes:$('#cno',m).value};
+      saveProfile();closeModal();toast(S.climbs[nid].sent?'Enchaîné, bravo !':'Bloc noté');render()};
+    const del=$('#cdel',m);if(del)del.onclick=()=>{if(del.dataset.armed){delete S.climbs[id];saveProfile();closeModal();toast('Bloc supprimé');render()}else{del.dataset.armed='1';del.textContent='Confirmer la suppression'}};
+  });
+}
+let carnetTab='proj';
+function renderCarnet(){
+  const P=projects();const py=pyramid();
+  let h=`<div class="row2" style="justify-content:space-between;margin:6px 0 12px"><h1>Carnet</h1><button class="btn pri" data-a="add">+ Ajouter un bloc</button></div>`;
+  const tgt={};D.pyramid.forEach(r=>tgt[r[0]]=r[1]);
+  const show=GRADES.slice(6).reverse();const mx=Math.max(10,...show.map(g=>py[g]||0));
+  h+=`<div class="card"><b>Pyramide des blocs enchaînés</b><div class="small mut" style="margin-bottom:8px">Cibles pour août : 8b ×1 · 8a+ ×3-5 · 8a ×6-8 · 7c+ ×10+</div>${show.map(g=>{const n=py[g]||0;const t=tgt[g];return`<div style="display:grid;grid-template-columns:44px 1fr 64px;gap:8px;align-items:center;margin:4px 0"><b>${g}</b><div style="background:var(--card2);border-radius:6px;height:22px;overflow:hidden"><div style="width:${n/mx*100}%;height:100%;background:${['8b','8b+','8c','8c+'].includes(g)?'#9B2226':g.startsWith('8a')?'var(--acc)':'var(--rest)'}"></div></div><span class="small" style="text-align:right">${n}${t?' / '+esc(t):''}</span></div>`}).join('')}</div>`;
+  h+=segHTML('ctab',['proj','sent','hist'],carnetTab,['Projets','Enchaînés','Historique']);
+  if(carnetTab==='proj'){const L=P.filter(p=>!p.sent);h+=`<div class="card">${L.length?L.map(p=>`<div class="jl"><div class="row2" style="justify-content:space-between"><div><b>${esc(p.name)}</b> <span class="badge">${esc(p.grade)}</span>${p.witness?' <span class="badge acc">témoin</span>':''}<div class="small mut">${esc(p.support)}${p.angle?' · '+esc(p.angle)+'°':''} · ${p.sessions} séance${p.sessions>1?'s':''} · ${p.attempts} essais · dernière ${fmtD(parseISO(p.last))}</div>${p.hp?`<div class="small">Highpoint : ${esc(p.hp)}</div>`:''}${p.sessions>=3?'<div class="small" style="color:var(--prep);font-weight:600">3 séances ou plus : si le highpoint ne progresse plus, change de projet.</div>':''}</div><button class="btn" data-again="${esc(p.name)}" style="min-height:36px;padding:4px 10px">+ Séance</button></div></div>`).join(''):'<div class="empty">Aucun projet en cours. Ajoute un bloc et coche « Projet ».</div>'}</div>`}
+  else if(carnetTab==='sent'){const L=P.filter(p=>p.sent).sort((a,b)=>GRADES.indexOf(b.grade)-GRADES.indexOf(a.grade));h+=`<div class="card">${L.length?L.map(p=>`<div class="jl"><b>${esc(p.name)}</b> <span class="badge">${esc(p.grade)}</span><div class="small mut">${esc(p.support)}${p.angle?' · '+esc(p.angle)+'°':''} · enchaîné le ${fmtD(parseISO(p.sent))} · ${p.sessions} séance${p.sessions>1?'s':''}, ${p.attempts} essais</div></div>`).join(''):'<div class="empty">Pas encore de bloc enchaîné.</div>'}</div>`}
+  else{const L=climbsSorted().slice(0,80);h+=`<div class="card">${L.length?L.map(c=>`<div class="jl" data-edit="${esc(c.id)}" style="cursor:pointer"><div class="row2" style="justify-content:space-between"><div><b>${esc(c.name)}</b> <span class="badge">${esc(c.grade)}</span>${c.sent?' <span class="badge" style="color:var(--rest)">enchaîné</span>':''}<div class="small mut">${fmtD(parseISO(c.date))} · ${esc(c.support)}${c.angle?' · '+esc(c.angle)+'°':''} · ${esc(c.attempts)} essais${c.hp?' · '+esc(c.hp):''}</div></div><span class="mut">›</span></div></div>`).join(''):'<div class="empty">Aucun bloc noté.</div>'}</div>`}
+  $('#view').innerHTML=h;
+  bindSegs($('#view'),(n,v)=>{carnetTab=v;renderCarnet()});
+  $('#view').onclick=e=>{const t=e.target.closest('[data-a],[data-again],[data-edit]');if(!t)return;
+    if(t.dataset.a==='add')openClimb(null);
+    else if(t.dataset.again!==undefined){const p=P.find(x=>x.name===t.dataset.again);openClimb(null,{name:p.name,support:p.support,angle:p.angle,grade:p.grade,project:true,witness:p.witness,attempts:''})}
+    else if(t.dataset.edit)openClimb(t.dataset.edit)};
+}
+
+/* ---------------- carte des douleurs ---------------- */
+const FINGERS={index:'Index',majeur:'Majeur',annulaire:'Annulaire',auriculaire:'Auriculaire'};
+const BODY_Z={nuque:'Nuque',dos:'Haut du dos',lombaires:'Lombaires','epaule-G':'Épaule G','epaule-D':'Épaule D','coude-G':'Coude G','coude-D':'Coude D','poignet-G':'Poignet G','poignet-D':'Poignet D','hanche-G':'Hanche G','hanche-D':'Hanche D','genou-G':'Genou G','genou-D':'Genou D','cheville-G':'Cheville G','cheville-D':'Cheville D'};
+function zoneLabel(z){if(BODY_Z[z])return BODY_Z[z];const p=z.split('-');if(p[0]==='h'){const side=p[1];if(FINGERS[p[2]])return FINGERS[p[2]]+' '+side+(p[3]==='p1'?' · base (A2)':' · haut (A3-A4)');if(p[2]==='pouce')return'Pouce '+side;if(p[2]==='paume')return'Paume '+side;if(p[2]==='poignet')return'Poignet '+side+' (main)'}return z}
+function zoneLevel(z){const L=Object.values(S.pains).filter(p=>p.zone===z&&(today()-parseISO(p.date))/864e5<=21).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));return L.length?+L[0].int:null}
+const lvlCol=v=>v==null||v===0?'var(--zone)':v<=2?'#E9C46A':v<=4?'#E9A23B':'#C8553D';
+function handSVG(){
+  const hand=(c,side)=>{let g='';const order=side==='G'?['auriculaire','annulaire','majeur','index']:['index','majeur','annulaire','auriculaire'];const H={index:78,majeur:88,annulaire:80,auriculaire:62};
+    order.forEach((f,i)=>{const x=c-35+i*18;const h=H[f];const yb=112;const split=yb-h*.45;
+      [['p2',yb-h,split-(yb-h)],['p1',split,yb-split]].forEach(([seg,y,hh])=>{const z=`h-${side}-${f}-${seg}`;g+=`<rect class="zone" data-z="${z}" x="${x}" y="${y}" width="15" height="${hh-1}" rx="6" fill="${lvlCol(zoneLevel(z))}"><title>${zoneLabel(z)}</title></rect>`})});
+    const z2=`h-${side}-paume`;g+=`<rect class="zone" data-z="${z2}" x="${c-36}" y="113" width="72" height="66" rx="14" fill="${lvlCol(zoneLevel(z2))}" stroke="var(--card)" stroke-width="2"><title>${zoneLabel(z2)}</title></rect>`;
+    const tx=side==='G'?c+30:c-46;const rot=side==='G'?38:-38;const z1=`h-${side}-pouce`;g+=`<rect class="zone" data-z="${z1}" x="${tx}" y="122" width="16" height="48" rx="8" transform="rotate(${rot} ${tx+8} 170)" fill="${lvlCol(zoneLevel(z1))}" stroke="var(--card)" stroke-width="2"><title>${zoneLabel(z1)}</title></rect>`;
+    const z3=`h-${side}-poignet`;g+=`<rect class="zone" data-z="${z3}" x="${c-27}" y="181" width="54" height="20" rx="6" fill="${lvlCol(zoneLevel(z3))}"><title>${zoneLabel(z3)}</title></rect>`;
+    g+=`<text x="${c}" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Main ${side}</text>`;return g};
+  return`<svg viewBox="0 0 340 230" style="width:100%;max-width:440px;display:block;margin:0 auto">${hand(88,'G')+hand(252,'D')}</svg><p class="small mut" style="text-align:center;margin:2px 0 0">Paumes face à toi. Base du doigt = zone de la poulie A2, haut = A3-A4.</p>`;
+}
+function bodySVG(){
+  let g=`<g fill="var(--line)" stroke="none"><circle cx="110" cy="34" r="22"/><rect x="100" y="54" width="20" height="14" rx="4"/><rect x="74" y="68" width="72" height="124" rx="22"/><rect x="48" y="76" width="22" height="72" rx="11"/><rect x="150" y="76" width="22" height="72" rx="11"/><rect x="42" y="148" width="19" height="74" rx="9"/><rect x="159" y="148" width="19" height="74" rx="9"/><rect x="80" y="188" width="27" height="160" rx="13"/><rect x="113" y="188" width="27" height="160" rx="13"/></g>`;
+  const P={nuque:[110,62],dos:[110,105],lombaires:[110,168],'epaule-G':[66,82],'epaule-D':[154,82],'coude-G':[56,148],'coude-D':[164,148],'poignet-G':[51,222],'poignet-D':[169,222],'hanche-G':[92,196],'hanche-D':[128,196],'genou-G':[93,270],'genou-D':[127,270],'cheville-G':[93,340],'cheville-D':[127,340]};
+  for(const z in P){const v=zoneLevel(z);g+=`<circle class="zone" data-z="${z}" cx="${P[z][0]}" cy="${P[z][1]}" r="12" fill="${v?lvlCol(v):'var(--card)'}" stroke="${v?'var(--card)':'var(--mut)'}" stroke-width="2"><title>${BODY_Z[z]}</title></circle>`}
+  return`<svg viewBox="0 0 220 360" style="width:100%;max-width:240px;display:block;margin:0 auto">${g}</svg><p class="small mut" style="text-align:center;margin:2px 0 0">Vue de dos : ta gauche est à gauche.</p>`;
+}
+function openPain(z){
+  const hist=Object.values(S.pains).filter(p=>p.zone===z).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+  openModal(`<h2 style="margin-top:0">${esc(zoneLabel(z))}</h2>
+   <div class="field"><label>Intensité aujourd'hui (0 = plus rien)</label>${segHTML('pi',[0,1,2,3,4,5,6,7,8,9,10],'')}</div>
+   <div class="field"><label>Quand</label>${segHTML('pc',['effort','repos','raideur','après'],'effort',['À l’effort','Au repos','Raideur','Après séance'])}</div>
+   <div class="grid2"><div class="field"><label for="pd">Date</label><input type="date" id="pd" value="${iso(today())}"></div><div class="field"><label for="pn">Note</label><input type="text" id="pn" placeholder="ex. prise arquée, réglette 20 mm"></div></div>
+   <button class="btn pri block" id="psave">Enregistrer</button>
+   ${/^h-/.test(z)&&!(S.injury&&S.injury.active)?'<button class="btn block" id="pinj" style="margin-top:8px">Activer le mode doigt sur cette zone (4 semaines)</button>':''}
+   <h3>Historique</h3>${hist.length?hist.slice(0,15).map(p=>`<div class="jl row2" style="justify-content:space-between"><div><b style="color:${lvlCol(+p.int)==='var(--zone)'?'var(--rest)':lvlCol(+p.int)}">${esc(p.int)}/10</b> · ${fmtD(parseISO(p.date))} · ${esc(p.ctx)}${p.note?'<div class="small mut">'+esc(p.note)+'</div>':''}</div><button class="btn ghost" data-pdel="${esc(p.id)}" style="min-height:34px;padding:4px 10px">Suppr.</button></div>`).join(''):'<div class="small mut">Aucune entrée.</div>'}`,m=>{
+    bindSegs(m);
+    const pj=$('#pinj',m);if(pj)pj.onclick=()=>{S.injury={active:true,zone:z,start:iso(today()),weeks:4,offset:0};saveProfile();closeModal();toast('Mode doigt activé');location.hash='today';render()};
+    $('#psave',m).onclick=()=>{const v=segVal(m,'pi');if(v===''){toast('Choisis une intensité');return}const id='p'+Date.now().toString(36);S.pains[id]={id,ts:String(Date.now()),zone:z,date:$('#pd',m).value||iso(today()),int:+v,ctx:({effort:'à l’effort',repos:'au repos',raideur:'raideur','après':'après séance'})[segVal(m,'pc')]||'',note:$('#pn',m).value};saveProfile();closeModal();toast('Douleur notée');render()};
+    m.addEventListener('click',e=>{const d=e.target.closest('[data-pdel]');if(!d)return;if(d.dataset.armed){delete S.pains[d.dataset.pdel];saveProfile();openPain(z)}else{d.dataset.armed='1';d.textContent='Confirmer'}});
+  });
+}
+function painAlerts(){const A=[];const by={};Object.values(S.pains).filter(p=>(today()-parseISO(p.date))/864e5<=7&&+p.int>=3).forEach(p=>{(by[p.zone]=by[p.zone]||[]).push(p)});for(const z in by)if(by[z].length>=2)A.push(['r',`Douleur ≥ 3/10 répétée sur ${zoneLabel(z)} cette semaine : adapte (charge, prise, volume) et fais un bilan si ça persiste.`]);return A}
+let painView='mains';
+function painSectionHTML(){
+  const recent=Object.values(S.pains).filter(p=>(today()-parseISO(p.date))/864e5<=21&&+p.int>0);
+  const zones=[...new Set(recent.map(p=>p.zone))];
+  return`<h2>Carte des douleurs</h2><div class="card">${segHTML('pview',['mains','corps'],painView,['Mains & doigts','Corps'])}<div style="margin-top:12px">${painView==='mains'?handSVG():bodySVG()}</div>
+   <div class="legend" style="justify-content:center;margin-top:8px"><span><span class="dot" style="background:#E9C46A"></span> 1-2</span><span><span class="dot" style="background:#E9A23B"></span> 3-4</span><span><span class="dot" style="background:#C8553D"></span> 5+</span><span>dernière valeur sur 21 jours</span></div>
+   <p class="small mut" style="text-align:center">Touche une zone pour noter ou voir l'historique.</p>
+   ${zones.length?'<h3>Zones actives</h3>'+zones.map(z=>`<div class="jl row2" style="justify-content:space-between" data-z="${esc(z)}"><span><span class="dot" style="background:${lvlCol(zoneLevel(z))}"></span> ${esc(zoneLabel(z))}</span><b>${zoneLevel(z)??'—'}/10</b></div>`).join(''):''}</div>`;
+}
+
+/* ---------------- mode blessure doigt ---------------- */
+const PALIERS=[
+  {t:'Main ouverte sans douleur',ex:'Main ouverte 4 doigts sur 20-25 mm',pct:[30,40],grimpe:'Grimpe : main gauche sur bacs, plats et pinces uniquement.'},
+  {t:'Main ouverte qui progresse + demi-arqué léger',ex:'Main ouverte 20 mm (+5 à 10 % par séance), puis demi-arqué',pct:[40,50],grimpe:'Grimpe : toujours pas de réglettes de la main gauche.'},
+  {t:'Demi-arqué modéré',ex:'Demi-arqué 20 mm',pct:[60,70],grimpe:'Grimpe : réglettes moyennes autorisées si ≤ 2/10.'},
+  {t:'Demi-arqué soutenu',ex:'Demi-arqué 20 mm',pct:[75,85],grimpe:'Grimpe : programme normal, sauf arqué fermé et réglettes au max.'},
+];
+const injSide=()=>(S.injury&&S.injury.zone||'').split('-')[1]||'G';
+const healthySide=()=>injSide()==='G'?'D':'G';
+function injWeek(d){const I=S.injury;if(!I||!I.active)return null;const k=Math.floor(Math.round((d-parseISO(I.start))/864e5)/7)+1;if(k<1)return null;return k}
+function injState(d){const k=injWeek(d);if(k==null)return null;const I=S.injury;const done=k>(+I.weeks||4);const pal=Math.min(4,Math.max(1,(done?4:Math.ceil(k*4/(+I.weeks||4)))+(+I.offset||0)));return{k,done,pal,weeks:+I.weeks||4}}
+const FINGER_ZONES=(()=>{const r=[];['G','D'].forEach(s=>{['index','majeur','annulaire','auriculaire'].forEach(f=>{['p1','p2'].forEach(p=>r.push(`h-${s}-${f}-${p}`))});r.push(`h-${s}-pouce`)});return r})();
+function injSpec(){return{kind:'hang',name:'Protocole doigt '+zoneLabel(S.injury.zone),reps:5,work:10,restRep:90,alt:false,restAlt:0,altLabel:'bras',sets:1,restSet:0}}
+function injLoad(pal){
+  const B=bw();const R=latestTest('T1b'+(healthySide()==='D'?'R':'L'));const P=PALIERS[pal-1].pct;
+  if(!B)return'Renseigne ton poids de corps pour calculer la charge.';
+  if(R==null)return`${P[0]}-${P[1]} % du T1b ${healthySide()} : fais d'abord le test T1b côté ${healthySide()==='D'?'droit':'gauche'}.`;
+  const f=p=>{const t=R*p/100,d=B-t;return d>=0?'assist. '+fmtN(r05(d))+' kg':'lest +'+fmtN(r05(-d))+' kg'};
+  return`${P[0]}-${P[1]} % du T1b ${healthySide()} → ${f(P[0])} à ${f(P[1])} (une main, côté ${injSide()==='G'?'gauche':'droit'})`;
+}
+function injuryCardHTML(d){
+  const st=injState(d);if(!st)return'';const I=S.injury;
+  if(st.done)return`<div class="card" style="border-left:5px solid var(--rest)"><b>Mode doigt terminé · ${esc(zoneLabel(I.zone))}</b><p class="small">Si tu n'as eu aucune douleur depuis 7 jours, refais le test T1b côté ${injSide()==='G'?'gauche':'droit'} aux prochains tests et reprends le programme normal.</p><button class="btn" data-inj="off">Désactiver le mode doigt</button></div>`;
+  const P=PALIERS[st.pal-1];const end=addDays(parseISO(I.start),st.weeks*7-1);
+  return`<div class="card" style="border-left:5px solid var(--prep)">
+   <div class="row2" style="justify-content:space-between"><div><div class="small mut">Mode doigt · jusqu'au ${fmtD(end)}</div><b>${esc(zoneLabel(I.zone))} · semaine ${st.k}/${st.weeks}</b></div><span class="tag" style="background:var(--prep)">PALIER ${st.pal}/4</span></div>
+   <h3 style="margin-top:10px">${esc(P.t)}</h3>
+   <div class="exm" style="margin:0"><span><b>2 à 4 fois / semaine</b></span><span>5 × 10 s</span><span>repos 1-2 min</span></div>
+   <div class="small" style="margin-top:4px">${esc(P.ex)}</div>
+   <div class="exl">${esc(injLoad(st.pal))}</div>
+   <div class="small" style="margin-top:8px">${esc(P.grimpe)} Jamais d'arqué fermé ni de jeté rattrapé sur réglette de ce côté.</div>
+   <div class="small mut" style="margin-top:4px">Pour progresser : ≤ 2/10 pendant, et normal le lendemain matin. Sinon, reste au même palier ou recule. Collagène + vitamine C 1 h avant.</div>
+   <div class="grid2" style="margin-top:10px"><button class="btn pri" data-inj="timer">▶ Chrono protocole</button><button class="btn" data-inj="pain">Noter la douleur</button></div>
+   <div class="grid2" style="margin-top:8px"><button class="btn" data-inj="down" ${st.pal<=1?'disabled':''}>− Reculer d'un palier</button><button class="btn" data-inj="up" ${st.pal>=4?'disabled':''}>+ Avancer d'un palier</button></div>
+  </div>`;
+}
+function injHandle(a){
+  if(a==='timer'){loadSpec(injSpec());location.hash='chrono'}
+  else if(a==='pain')openPain(S.injury.zone);
+  else if(a==='up'||a==='down'){S.injury.offset=(+S.injury.offset||0)+(a==='up'?1:-1);saveProfile();render()}
+  else if(a==='off'){S.injury={};saveProfile();toast('Mode doigt désactivé');render()}
+}
+function injRowNote(r,w,d){
+  if(!injState(d)||injState(d).done)return null;
+  const n=r[0];const side=injSide()==='G'?'gauche':'droite';
+  if(/Campus|No-hangs/i.test(n))return{note:'Supprimé pendant le mode doigt.',drop:true};
+  if(/Un bras assisté/i.test(n))return{note:`Côté ${injSide()==='G'?'droit':'gauche'} seulement. Main ${side} : protocole de la carte « Mode doigt ».`,side:true};
+  if(/Max hangs|trois doigts/i.test(n))return{note:`Remplacé : côté ${injSide()==='G'?'droit':'gauche'} à un bras, main ${side} en protocole.`,noload:true};
+  if(/Répétition des protocoles/.test(n))return{note:`Répète seulement T3 et T1b côté ${injSide()==='G'?'droit':'gauche'}.`};
+  if(/^T1 →|Tests complets : T1|Tests rapides : T1/.test(n))return{note:`Reporter T1 (deux bras), T1b ${injSide()} et la liste témoin (T8). T2 seulement si 0/10 à l'échauffement.`};
+  if(/^T6 →|Tests complets : T6|Tests rapides : T6/.test(n))return{note:'Reporter la liste témoin (T8) : choisis tes blocs, teste-les plus tard.'};
+  if(/Kilter|Projet|projet|flash|Salle|Grimpe|limite|Cut & catch/i.test(n))return{note:`Main ${side} : ni arqué fermé, ni petites réglettes, ni jeté rattrapé sur réglette. Privilégie pinces, plats et bacs.`};
+  return null;
+}
+function injurySettingsHTML(){
+  const I=S.injury||{};
+  if(I.active){const st=injState(today());return`<h3 style="margin-top:22px">Mode doigt</h3><p class="small">${esc(zoneLabel(I.zone))} · depuis le ${fmtD(parseISO(I.start))} · ${I.weeks} semaines${st?' · palier '+st.pal+'/4':''}</p><button class="btn block" id="injoff">Désactiver le mode doigt</button>`}
+  return`<h3 style="margin-top:22px">Mode doigt (sensibilité de poulie)</h3><p class="small mut">Adapte le programme pendant quelques semaines : remise en charge progressive du doigt touché, l'autre côté continue normalement.</p>
+   <div class="field"><label for="injz">Zone</label><select id="injz">${FINGER_ZONES.map(z=>`<option value="${z}" ${z==='h-G-majeur-p1'?'selected':''}>${esc(zoneLabel(z))}</option>`).join('')}</select></div>
+   <div class="grid2"><div class="field"><label for="injd">Début</label><input type="date" id="injd" value="${iso(today())}"></div><div class="field"><label for="injw">Durée</label><select id="injw">${[2,3,4,6].map(n=>`<option value="${n}" ${n===4?'selected':''}>${n} semaines</option>`).join('')}</select></div></div>
+   <button class="btn block" id="injon">Activer le mode doigt</button>`;
+}
+function bindInjurySettings(m){
+  const on=$('#injon',m);if(on)on.onclick=()=>{S.injury={active:true,zone:$('#injz',m).value,start:$('#injd',m).value||iso(today()),weeks:+$('#injw',m).value||4,offset:0};saveProfile();closeModal();toast('Mode doigt activé');render()};
+  const off=$('#injoff',m);if(off)off.onclick=()=>{S.injury={};saveProfile();closeModal();toast('Mode doigt désactivé');render()};
+}
+
+/* ---------------- réglages ---------------- */
+function openSettings(){
+  const s=S.settings;
+  openModal(`<h2 style="margin-top:0">Réglages</h2>
+   <div class="field"><label for="sst">Début du programme (lundi de la semaine 0)</label><input type="date" id="sst" value="${esc(s.start)}"></div>
+   <div class="field"><label for="sbw">Poids de corps du moment (kg)</label><input type="number" inputmode="decimal" step="0.1" id="sbw" value="${esc(s.bw)}" placeholder="sinon : dernier poids des tests"></div>
+   <div class="field"><label for="sov">Semaine affichée</label><select id="sov"><option value="0">Automatique (selon la date)</option>${[...Array(39)].map((_,i)=>`<option value="${i+1}" ${+s.override===i+1?'selected':''}>Semaine ${i+1}</option>`).join('')}</select></div>
+   <div class="field"><label for="spr">Préparation avant suspension (s)</label><input type="number" id="spr" value="${esc(s.prep)}"></div>
+   <label class="toggle"><span>Sons du chrono</span><input type="checkbox" id="sso" ${s.sound?'checked':''}></label>
+   <label class="toggle"><span>Vibrations</span><input type="checkbox" id="svi" ${s.vib?'checked':''}></label>
+   <button class="btn pri block" id="ssave" style="margin-top:14px">Enregistrer</button>
+   ${injurySettingsHTML()}
+   <h3 style="margin-top:22px">Données</h3>
+   <p class="small mut">${cloud?'Tes données sont enregistrées sur ton compte Claude et suivent ce lien sur tous tes appareils.':'Tes données sont enregistrées sur cet appareil uniquement. Télécharge une sauvegarde au moins à chaque bilan de bloc : elle permet de tout restaurer sur un autre téléphone.'}${s.lastBackup?' Dernière sauvegarde : '+fmtD(parseISO(s.lastBackup))+'.':''}</p>
+   <div class="grid2"><button class="btn" id="sdl">Télécharger la sauvegarde</button><button class="btn" id="sexp">Copier la sauvegarde</button></div>
+   <div class="grid2" style="margin-top:10px"><label class="btn" style="display:grid;place-items:center">Importer un fichier<input type="file" id="sfile" accept=".json,application/json" hidden></label><button class="btn" id="simp">Coller une sauvegarde</button></div>
+   <div id="sarea"></div>
+   <h3 style="margin-top:22px">Réinitialiser</h3><p class="small mut">Efface tests, journal, forme, carnet, douleurs et bilans. Tape EFFACER pour confirmer.</p><div class="row2"><input type="text" id="sdel" placeholder="EFFACER" style="flex:1"><button class="btn" id="sreset" style="color:var(--red)">Effacer</button></div>`,m=>{
+    $('#ssave',m).onclick=()=>{s.start=$('#sst',m).value||D.start;s.bw=$('#sbw',m).value;s.override=+$('#sov',m).value;s.prep=Math.max(0,+$('#spr',m).value||0);s.sound=$('#sso',m).checked;s.vib=$('#svi',m).checked;VW=null;VD=null;saveProfile();closeModal();toast('Réglages enregistrés');render()};
+    bindInjurySettings(m);
+    $('#sdl',m).onclick=downloadBackup;
+    $('#sfile',m).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyImport(String(r.result));r.readAsText(f)};
+    $('#sexp',m).onclick=async()=>{const txt=backupText();try{await navigator.clipboard.writeText(txt);markBackup();toast('Sauvegarde copiée')}catch(e){$('#sarea',m).innerHTML=`<p class="small mut">Copie manuelle :</p><textarea readonly style="min-height:120px">${esc(txt)}</textarea>`}};
+    $('#simp',m).onclick=()=>{$('#sarea',m).innerHTML=`<div class="field"><label for="simt">Colle ta sauvegarde</label><textarea id="simt" style="min-height:120px"></textarea></div><button class="btn pri block" id="simgo">Importer et remplacer</button>`;$('#simgo',m).onclick=()=>applyImport($('#simt',m).value)};
+    $('#sreset',m).onclick=()=>{if($('#sdel',m).value.trim()!=='EFFACER'){toast('Tape EFFACER pour confirmer');return}const ids=Object.keys(S.journal),rd=Object.keys(S.ready);S={...JSON.parse(JSON.stringify(DEF))};ids.forEach(saveJournal);if(cloud)rd.forEach(d=>writeDoc(cloud.rcol.doc(d),()=>cloud.rcol.doc(d).delete()));saveProfile();closeModal();toast('Données effacées');render()};
+  });
+}
+$('#gear').addEventListener('click',openSettings);
+$('#coachbtn').addEventListener('click',openCoach);
+
+/* ---------------- routeur ---------------- */
+let curView='today';
+const VIEWS={today:renderToday,prog:renderProg,chrono:renderChrono,carnet:renderCarnet,tests:renderTests,suivi:renderSuivi};
+function render(){const h=(location.hash||'').slice(1);curView=VIEWS[h]?h:'today';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===curView));VIEWS[curView]();}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+setInterval(()=>{if(curView==='today'){const el=$('#elapsed');const dk=iso(today());if(el&&S.sessionStart[dk])el.textContent='En cours · '+Math.round((Date.now()-S.sessionStart[dk])/60000)+' min'}},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(T.running||T.cdRun))reqWake()});
+render();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+let deferredInstall=null;const ib=$('#inst');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;ib.hidden=false;$('#sync').hidden=true});
+ib.addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;ib.hidden=true;$('#sync').hidden=false});
+window.addEventListener('appinstalled',()=>{ib.hidden=true;$('#sync').hidden=false;toast('Appli installée')});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!hadCtl)return;reloaded=true;location.reload()})}
+}
+</script>
+</body>
+</html>
